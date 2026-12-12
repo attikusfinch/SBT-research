@@ -1,6 +1,6 @@
 # TON Society и TON ID · исследование SBT
 
-**[Итоговый отчёт на русском](final/TON-SBT-Report-RU.pdf)** · [English report](final/TON-SBT-Report-EN.pdf) · [Данные и расчёт выплат в Excel](final/TON-SBT-Data.xlsx)
+**[Сайт исследования](https://attikusfinch.github.io/SBT-research/)** · [Итоговый отчёт на русском](final/TON-SBT-Report-RU.pdf) · [English report](final/TON-SBT-Report-EN.pdf) · [Данные и расчёт выплат в Excel](final/TON-SBT-Data.xlsx)
 
 Независимое исследование @fiscalforever и [@d1therer](https://github.com/d1therer). Срез на 12 декабря 2026 года.
 
