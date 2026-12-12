@@ -1,0 +1,27 @@
+# Keep local API configuration, logs, caches and generated reports private.
+*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/nft_items.json
+!/*.py
+!/activity/
+!/activity/*.py
+!/activity/book/
+!/activity/book/*.py
+!/activity/book/*.inc
+!/activity/book/addresses.mjs
+!/activity/book/*_test.js
+!/activity/book/*_template.html
+!/activity/book/ton-logo.png
+!/activity/book/ton-logo.svg
+!/activity/book/OFL.txt
+!/activity/book/cyr.woff2
+!/activity/book/sans*.woff2
+*secret*
+*credential*
+*token*
+.env*
+*.local.*
+*.key
+*.pem

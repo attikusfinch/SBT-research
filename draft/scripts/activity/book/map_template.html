@@ -1,0 +1,88 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TON · SBT | @fiscalforever</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6fa;color:#15202f;font:14px/1.42 "Google Sans","Segoe UI",sans-serif;font-variant-numeric:tabular-nums}header{background:#10161f;color:#fff;border-bottom:3px solid #1eaefb;padding:17px 3%;display:flex;align-items:center;gap:18px;font-size:13px}header img{width:70px}button,input,select{font:inherit;cursor:pointer;background:white;color:inherit;border:1px solid #cedae5;border-radius:7px;padding:8px 10px}button:hover,select:hover{border-color:#0076b9}#language{margin-left:auto;background:#1d2633;border-color:#415972}main{max-width:1440px;margin:auto;padding:20px 3%}h1{font-size:clamp(22px,2vw,30px);letter-spacing:-.65px;margin:0 0 6px}p{margin:4px 0 14px;color:#42566e}h2{font-size:18px;margin:0 0 5px;line-height:1.26}h3{font-size:13px;color:#4a6177;font-weight:500;margin:14px 0 5px}.grid{display:grid;grid-template-columns:223px minmax(350px,1fr) 310px;gap:13px;align-items:start}section,aside,details{background:white;border:1px solid #dce6ef;border-radius:11px;padding:16px}#list{overflow-y:auto;max-height:540px;margin-top:8px}#list button{text-align:left;display:block;width:100%;border-radius:6px;border:0;margin:2px 0}small{display:block;color:#52647a;font-size:12px}#list button:hover,#list .active{background:#e5f4ff;color:#005d9c}#search,#filter{width:100%;margin-bottom:6px;font-size:13px}#search{cursor:text}#network{margin:10px auto;display:block;width:100%;max-height:560px}svg text{font:600 12px "Segoe UI",sans-serif;pointer-events:none}svg .tap{cursor:pointer}svg .tap:hover rect,svg .tap:focus rect{stroke:#10161f;stroke-width:2}.meta{font-size:12px;color:#53697c;display:flex;flex-wrap:wrap;gap:8px 16px;margin:6px 0 10px}.meta span:before{content:"";display:inline-block;width:16px;height:3px;vertical-align:middle;background:#0087d5;margin-right:6px}.meta span+span:before{background:#c57a25}#step{display:flex;gap:6px}#pick{min-width:0;flex:1;font-size:13px}a{color:#0066ac;text-decoration:underline;text-underline-offset:2px}a:hover{color:#111}.result{background:#eaf6ff;padding:12px;border-radius:7px;margin:14px 0;color:#084c79}.result.weak{background:#fff4df;color:#80520b}.row{display:flex;justify-content:space-between;align-items:baseline;gap:6px;border-bottom:1px solid #e5edf4;padding:7px 0;font-size:13px}.row b{white-space:nowrap}.address{display:block;overflow-wrap:anywhere;font:11px/1.5 Consolas,monospace}.jump{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin-top:12px}.amount{font-size:23px;font-weight:600;margin:6px 0}#figure p{font-size:13px}#figure small{overflow-wrap:anywhere}details{margin-top:13px}summary{cursor:pointer;font-weight:600}details p{margin:12px 0 2px}#list b{font-size:13px}button:disabled{opacity:.4}footer{margin:15px 1px;font-size:12px;color:#53697c}
+@media(max-width:1100px){.grid{grid-template-columns:195px 1fr}#side{grid-column:2}#nav{grid-row:1/3}}@media(max-width:720px){.grid{display:block}#list{max-height:118px}section,aside{margin-bottom:10px;padding:12px}header{font-size:11px;gap:10px}main{padding-top:14px}}
+</style>
+<header><img src="data:image/png;base64,@@LOGO@@" alt="TON"><span id="by"></span><button id="language">English</button></header>
+<main><h1 id="title"></h1><p id="intro"></p><div class="grid">
+<aside id="nav"><input id="search" type="search"><select id="filter"></select><small id="count"></small><div id="list"></div></aside>
+<section id="figure"><h2 id="heading"></h2><small id="when"></small><p id="description"></p><div class="meta" id="legend"></div><svg id="network" xmlns="http://www.w3.org/2000/svg"></svg><small id="hint"></small></section>
+<aside id="side"><h2 id="details"></h2><div id="step"><button id="prev" aria-label="previous">‹</button><select id="pick"></select><button id="next" aria-label="next">›</button></div><div id="detail"></div></aside></div>
+<details><summary id="method"></summary><p id="how"></p></details><footer id="foot"></footer></main>
+<script type="application/json" id="d">@@DATA@@</script>
+<script>
+const D=JSON.parse(document.getElementById('d').textContent),$=id=>document.getElementById(id),M=Object.fromEntries(D.members.map(m=>[m.id,m]));
+let en=location.hash==='#en', current=3,index=0,links=[],group;
+const t=(r,e)=>en?e:r,set=(id,r,e)=>$(id).textContent=t(r,e),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),num=v=>(v/1e9).toFixed(9).replace(/0+$/,'').replace(/\.$/,'').replace('.',t(',','.')),time=ts=>new Date(ts*1000).toISOString().replace('T',' ').slice(0,19),url=(path,txt)=>'<a target="_blank" rel="noopener noreferrer" href="https://tonviewer.com/'+path+'">'+esc(txt)+'</a>';
+function menu(){
+ const q=$('search').value.trim().toLowerCase(),k=$('filter').value;
+ let list=D.groups.filter(m=>(k==='all'||(k==='3'&&m.n>=3)||(k==='path'&&m.maxrun>=3)||(k==='checked'&&m.checked>=3)||(k==='strict'&&m.strict>0)||(k==='full'&&m.strict===m.edges))&&(!q||String(m.id)===q||m.name.toLowerCase().includes(q)||m.addrs.some(i=>String(i)===q||M[i].address.toLowerCase().includes(q))));
+ $('count').textContent=t('Групп','Groups')+' · '+list.length+' / 191';
+ $('list').innerHTML=list.map(m=>'<button data-n="'+m.id+'" class="'+(current===m.id?'active':'')+'"><b>#'+m.id+' · '+t('Адресов','Addresses')+' '+m.n+'</b><small>'+esc(m.name.length>38?m.name.slice(0,36)+'…':m.name)+'</small></button>').join('');
+ $('list').querySelectorAll('button').forEach(b=>b.onclick=()=>selectGroup(+b.dataset.n));
+ $('figure').hidden=$('side').hidden=!list.length;
+ if(list.length&&!list.some(m=>m.id===current))selectGroup(list[0].id);else if(list.length&&k==='checked'&&group&&!group.steps.includes(index))choose(group.steps[0]);
+}
+function selectGroup(n){current=n;group=D.groups[n-1];links=D.links.filter(e=>e.group===n);index=0;
+ $('list').querySelectorAll('button').forEach(b=>b.classList.toggle('active',+b.dataset.n===n));
+ $('heading').textContent=t('Группа','Group')+' #'+n+'   ·   '+group.name;
+ $('when').textContent=time(group.start)+' — '+time(group.end)+' UTC';
+ $('description').textContent=t('Адресов','Addresses')+' '+group.n+'   /   '+t('Переводов','Transfers')+' '+group.edges+'   /   '+t('Оба признака','Both checks')+' '+group.strict;
+ if(group.checked>=3){
+  const shortcut=document.createElement('button');
+  shortcut.style.cssText='display:block;margin-top:9px;font-size:13px';
+  shortcut.textContent=t('К цепочке с обоими признаками · адресов ','Longest chain passing both checks · wallets ')+group.checked+' →';
+  shortcut.onclick=()=>choose(group.steps[0]);$('description').appendChild(shortcut)
+ }
+ $('pick').innerHTML=links.map((e,i)=>'<option value="'+i+'">'+(i+1)+'. '+e.sender+' → '+e.recipient+(group.checked>=3&&group.steps.includes(i)?'  ✓':'')+'</option>').join('');
+ choose($('filter').value==='checked'?group.steps[0]:0)
+}
+function draw(){
+ const simple=!!group.order,n=group.n,cols=Math.min(5,n),R=Math.ceil(n/cols),pos={};let w=540,hgt=0;
+ if(simple){w=Math.max(345,cols*108);hgt=R===1?110:R*78;group.order.forEach((id,j)=>{const r=Math.floor(j/cols),c=r%2?cols-1-j%cols:j%cols;pos[id]=[w*(c+.5)/cols,hgt*(r+.5)/R]})}
+ else if(group.id===2){
+  w=564;hgt=404;
+  const grid=[[47833,31676,58949,66656,77864,35355],[72058,51049,74748,65291,29929,32353],[0,38307,67832,35498,78058,52505],[77324,54901,54754,30327,75957,0],[49835,29381]];
+  grid.forEach((row,r)=>row.forEach((id,c)=>{if(id)pos[id]=[47+c*94,37+82*r]}));
+ }
+ else{
+  const pts=Object.values(group.layout),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+  hgt=n<6?300:480;for(const [key,p] of Object.entries(group.layout)){pos[key]=[45+(p[0]-minX)*450/(maxX-minX||1),35+(p[1]-minY)*(hgt-70)/(maxY-minY||1)]}
+ }
+ const svg=$('network');svg.setAttribute('viewBox','0 0 '+w+' '+hgt);
+ let buf='<defs>'+['#0087d5','#c57a25','#10161f'].map((c,i)=>'<marker id="a'+i+'" orient="auto" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8Z" fill="'+c+'"/></marker>').join('')+'</defs>';
+ const active=links[index];
+ for(const [i,e] of links.entries()){
+  const [x,y]=pos[e.sender],[X,Y]=pos[e.recipient],a=X-x,b=Y-y,F=1/Math.max(Math.abs(a)/32,Math.abs(b)/16),v=index===i?2:e.strong?0:1;
+  const path='M'+(x+a*F)+' '+(y+b*F)+' L'+(X-a*F)+' '+(Y-b*F);
+  buf+='<g data-index="'+i+'" class="tap"><path d="'+path+'" marker-end="url(#a'+v+')" stroke="'+['#0087d5','#c57a25','#10161f'][v]+'" stroke-width="'+(i===index?3.8:2)+'"/><path d="'+path+'" stroke="transparent" stroke-width="16"/></g>'
+ }
+ for(const [id,[x,y]] of Object.entries(pos)){
+  const high=+id===active.sender||+id===active.recipient,k=links.findIndex(e=>e.recipient===+id);
+  buf+='<g class="tap" role="button" tabindex="0" data-index="'+(high&&+id===active.sender?index:(k<0?links.findIndex(e=>e.sender===+id):k))+'"><rect x="'+(x-29)+'" y="'+(y-14)+'" width="58" height="28" rx="7" fill="'+(high?'#10161f':'#eef6fc')+'" stroke="'+(high?'#10161f':'#c1daec')+'"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" fill="'+(high?'#fff':'#152536')+'">'+id+'</text></g>'
+ }
+ svg.innerHTML=buf;svg.querySelectorAll('[data-index]').forEach(el=>{el.onclick=()=>choose(+el.dataset.index);el.onkeydown=e=>{if(e.key==='Enter')el.onclick()}})
+}
+function choose(i){
+ index=i;let e=links[i];$('pick').value=i;$('prev').disabled=i===0;$('next').disabled=i===links.length-1;
+ const row=(l,v)=>'<div class="row"><span>'+l+'</span><b>'+v+'</b></div>',addr=id=>'<h3>ID '+id+' · '+M[id].sbt+' SBT</h3><small>'+t('Исходящих транзакций за всё время','Lifetime outgoing transactions')+' · '+(M[id].minimum?'≥ ':'')+M[id].nt+'</small><div class="address">'+url(M[id].address,M[id].address)+'</div>';
+ $('detail').innerHTML='<div class="amount">'+num(e.amount)+' TON</div><small>'+time(e.at)+' UTC</small><div class="result '+(e.strong?'':'weak')+'">'+(e.strong?t('До перевода денег на выпуск не хватало. Следующей операцией стал запрос на SBT.','The balance was too low to mint. The next transaction requested an SBT.'):t('Есть связь по времени. Хотя бы одно из двух условий не выполнено.','The timing matches. At least one check failed.'))+'</div>'+
+ row(t('Баланс до','Balance before'),num(e.pre)+' TON')+row(t('Баланс после','Balance after'),num(e.post)+' TON')+row(t('До запроса SBT','Time to request'),e.delay+t(' с',' s'))+row(t('Запрос был следующим','Request was next'),e.next?t('Да','Yes'):t('Нет','No'))+
+ '<h3>'+t('Выпуск у отправителя','Sender minted')+'</h3>'+esc(e.source_name)+'<small>'+time(e.source_time)+' UTC</small><h3>'+t('Выпуск у получателя','Recipient minted')+'</h3>'+esc(e.destination_name)+'<small>'+time(e.destination_time)+' UTC</small>'+
+ '<div class="jump">'+url('transaction/'+e.source_tx,t('Выпуск A','Mint A'))+url('transaction/'+e.tx,t('Перевод','Transfer'))+url('transaction/'+e.rx,t('Получение','Receipt'))+url('transaction/'+e.destination_tx,t('Выпуск B','Mint B'))+'</div>'+addr(e.sender)+addr(e.recipient);draw()
+}
+function init(){
+ document.documentElement.lang=en?'en':'ru';set('language','English','Русский');set('by','Независимый обзор  /  @fiscalforever','Independent review  /  @fiscalforever');
+ set('title','Как TON переходили между кошельками','TON transfers between badge holders');
+ set('intro','602 адреса · 445 переводов между выпусками SBT. В 323 случаях перевод покрыл нехватку TON, и следующей операцией получателя стал запрос на выпуск.','602 addresses · 445 transfers between SBT mints. In 323 cases the payment covered a shortfall and the recipient’s next transaction requested a badge.');
+ $('search').placeholder=t('ID, адрес или коллекция','ID, address or collection');$('filter').innerHTML=['all','3','path','checked','strict','full'].map((v,i)=>'<option value="'+v+'">'+t(['Все группы','От трёх адресов','Цепочка от 3 адресов','3+ · оба признака','Есть совпадение','Все переводы'],['All groups','3 or more addresses','Chain of 3+ wallets','3+ · both checks','Any match','Every transfer'])[i]+'</option>').join('');
+ $('legend').innerHTML='<span>'+t('Оба признака','Both checks')+'</span><span>'+t('Только по времени','Timing only')+'</span>';
+ set('hint','Числа — ID из реестра. Стрелки показывают направление TON. Чёрным выделен выбранный перевод. Нажмите на стрелку или выберите перевод в списке. Галочка в списке отмечает шаги самой длинной цепочки из трёх или более адресов с обоими признаками.','Numbers are register IDs. Arrows show the direction of TON. Black marks the selected payment. Select an arrow or use the transfer list. Check marks in the list identify the longest chain of at least three wallets that passed both checks at each step.');
+ set('details','Проверка перевода','Transfer details');set('method','Как построена карта','How the map works');
+ set('how','Для проверки баланса смотрели, было ли до перевода меньше 0,085 TON и стало ли после него не менее 0,085 TON. Взяты прямые переводы от 0,085 TON между адресами выборки. У отправителя SBT появился не более чем за час до отправки, у получателя — в течение часа после неё. Проверены зачисление, два запроса по 0,085 TON и оба выпуска. Группа объединяет все адреса, связанные такими переводами напрямую или через другие адреса. Для части кошельков исходная история неполная, поэтому могут быть и другие связи.','We checked whether the payment raised the balance from below 0.085 TON to at least 0.085 TON. We selected direct payments of at least 0.085 TON. The sender minted within one hour before sending and the recipient within one hour after. We verified the credit, both 0.085 TON requests and both mints. Each group includes all directly and indirectly connected addresses. Partial transaction histories may leave other links unseen.');
+ set('foot','Период по 11.12.2026 UTC · Финансовая связь сама по себе не доказывает общего владельца или автоматизацию. Ссылки ведут на Tonviewer.','Through 11 Dec 2026 UTC · A transfer does not establish common ownership or automation. Links open Tonviewer.');
+ menu();selectGroup(current)
+}
+$('language').onclick=()=>{const f=$('filter').value,i=index;en=!en;init();$('filter').value=f;menu();if(i<links.length)choose(i)};$('prev').onclick=()=>choose(index-1);$('next').onclick=()=>choose(index+1);$('pick').onchange=e=>choose(+e.target.value);$('search').oninput=menu;$('filter').onchange=menu;init()
+</script></html>

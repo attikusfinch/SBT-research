@@ -1,0 +1,187 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>TON · SBT | @fiscalforever</title>
+
+<style>
+
+*{box-sizing:border-box}body{margin:0;background:#f2f6fa;color:#15202f;font:14px/1.42 "Google Sans","Segoe UI",sans-serif;font-variant-numeric:tabular-nums}header{background:#10161f;color:#fff;border-bottom:3px solid #1eaefb;padding:17px 3%;display:flex;align-items:center;gap:18px;font-size:13px}header img{width:70px}button,input,select{font:inherit;cursor:pointer;background:white;color:inherit;border:1px solid #cedae5;border-radius:7px;padding:8px 10px}button:hover,select:hover{border-color:#0076b9}#language{margin-left:auto;background:#1d2633;border-color:#415972}main{max-width:1440px;margin:auto;padding:20px 3%}h1{font-size:clamp(22px,2vw,30px);letter-spacing:-.65px;margin:0 0 6px}p{margin:4px 0 14px;color:#42566e}h2{font-size:18px;margin:0 0 5px;line-height:1.26}h3{font-size:13px;color:#4a6177;font-weight:500;margin:14px 0 5px}.grid{display:grid;grid-template-columns:223px minmax(350px,1fr) 310px;gap:13px;align-items:start}section,aside,details{background:white;border:1px solid #dce6ef;border-radius:11px;padding:16px}#list{overflow-y:auto;max-height:540px;margin-top:8px}#list button{text-align:left;display:block;width:100%;border-radius:6px;border:0;margin:2px 0}small{display:block;color:#52647a;font-size:12px}#list button:hover,#list .active{background:#e5f4ff;color:#005d9c}#search,#filter{width:100%;margin-bottom:6px;font-size:13px}#search{cursor:text}#network{margin:10px auto;display:block;width:100%;max-height:560px}svg text{font:600 12px "Segoe UI",sans-serif;pointer-events:none}svg .tap{cursor:pointer}svg .tap:hover rect,svg .tap:focus rect{stroke:#10161f;stroke-width:2}.meta{font-size:12px;color:#53697c;display:flex;flex-wrap:wrap;gap:8px 16px;margin:6px 0 10px}.meta span:before{content:"";display:inline-block;width:16px;height:3px;vertical-align:middle;background:#0087d5;margin-right:6px}.meta span+span:before{background:#c57a25}#step{display:flex;gap:6px}#pick{min-width:0;flex:1;font-size:13px}a{color:#0066ac;text-decoration:underline;text-underline-offset:2px}a:hover{color:#111}.result{background:#eaf6ff;padding:12px;border-radius:7px;margin:14px 0;color:#084c79}.result.weak{background:#fff4df;color:#80520b}.row{display:flex;justify-content:space-between;align-items:baseline;gap:6px;border-bottom:1px solid #e5edf4;padding:7px 0;font-size:13px}.row b{white-space:nowrap}.address{display:block;overflow-wrap:anywhere;font:11px/1.5 Consolas,monospace}.jump{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin-top:12px}.amount{font-size:23px;font-weight:600;margin:6px 0}#figure p{font-size:13px}#readout{background:#f1f7fc;padding:8px 11px;border-radius:6px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:13px;gap:5px;color:#124870}#figure small{overflow-wrap:anywhere}details{margin-top:13px}summary{cursor:pointer;font-weight:600}details p{margin:12px 0 2px}#list b{font-size:13px}button:disabled{opacity:.4}footer{margin:15px 1px;font-size:12px;color:#53697c}
+
+@media(max-width:1100px){.grid{grid-template-columns:195px 1fr}#side{grid-column:2}#nav{grid-row:1/3}}@media(max-width:720px){.grid{display:block}#list{max-height:118px}section,aside{margin-bottom:10px;padding:12px}header{font-size:11px;gap:10px}main{padding-top:14px}}
+
+</style><style>
+@font-face{font-family:"Google Sans";src:url(data:font/ttf;base64,@@F400@@)}@font-face{font-family:"Google Sans";font-weight:600 900;src:url(data:font/ttf;base64,@@F600@@)}
+:root{--ink:#10161f;--main:#006ca6;--wash:#e8f6ff;--line:#dce6ef;accent-color:var(--main);scrollbar-color:#b4cadc transparent}
+::selection{background:#c6edff;color:#112536}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #0087d5;outline-offset:2px}button:hover{background:var(--wash)}button:disabled{cursor:default}input{cursor:text;caret-color:var(--main)}input::placeholder{color:#516980}#language:hover{background:#37485a}
+#look,#control,#subs,#form{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#look{justify-content:space-between;padding:4px 0 14px;margin-bottom:12px;border-bottom:1px solid #ccdbe7}#look h1{font-size:24px;margin:0}#form input{width:clamp(180px,23vw,358px);min-width:0;flex:1}
+#control{margin-bottom:8px}#progress{flex:1;min-width:50px}#play,#find{color:white;background:#006ca6;border-color:#006ca6;font-weight:600}#play:hover,#find:hover{background:#004d7e}#subs{margin:12px 0}#subs button,.thin{font-size:12px;padding:5px 9px}#subs button.active{color:#fff;background:var(--ink);border-color:var(--ink)}
+#count{margin:6px 0 10px}#list{max-height:665px}#list button{padding:9px}#list button small{line-height:1.6}#list button.active{border-left:3px solid #007cbd}#nav{padding:12px}
+#figure,#side,#lookup{min-width:0}#figure h2,#side h2,#lookup h2{overflow-wrap:anywhere}#figure h2{font-size:20px}#figure #description{color:#203748;margin-bottom:8px}#figure small{line-height:1.5}#network{max-height:445px}#network text{font-family:"Google Sans",sans-serif}#sources details{border:0;border-top:1px solid var(--line);padding:12px 0 0;border-radius:0}#sources h3{color:#182836;font-weight:600}.smalltxt{font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+#lookup{margin-bottom:16px}#close{float:right;margin-left:12px}#card .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}.scroll{max-height:270px;overflow:auto}.scroll div{border-top:1px solid var(--line);padding:7px 1px;overflow-wrap:anywhere}.scroll small{display:inline-block;width:90px}.go{padding:0 3px;font-size:inherit;cursor:pointer;color:#005f96;border:0;text-decoration:underline;text-underline-offset:3px}.block{margin-top:9px;line-height:1.6}.txs{padding:8px 0}
+@media(min-width:1101px){.grid{grid-template-columns:240px minmax(380px,1fr) 310px}}
+@media(max-width:1100px){.grid{grid-template-columns:218px minmax(0,1fr)}}
+@media(max-width:720px){#list{max-height:140px}#form{width:100%}#card .cols{grid-template-columns:1fr;gap:8px}#look h1{font-size:21px}#control button{padding:6px 8px}#figure h2{font-size:17px}#nav{margin-bottom:10px}#by{max-width:132px}#intro{font-size:13px}}
+</style></head>
+
+<header><img src="data:image/png;base64,@@LOGO@@" alt="TON"><span id="by"></span><button id="language">English</button></header>
+
+<main><div id="look"><h1 id="title"></h1><form id="form"><input id="query" required aria-label="Wallet"><button id="find"></button></form></div><section id="lookup" hidden><button id="close" aria-label="Close">×</button><div id="card"></div></section><p id="intro"></p><div class="grid">
+
+<aside id="nav"><input id="search" type="search"><select id="filter"></select><small id="count"></small><div id="list"></div></aside>
+
+<section id="figure"><h2 id="heading"></h2><small id="when"></small><p id="description"></p><div id="subs"></div><div id="control"><button id="play"></button><input aria-label="Step" id="progress" type="range" min="0" value="0"><span id="counter"></span></div><div class="meta" id="legend"></div><div id="readout" aria-live="polite"></div><svg id="network" xmlns="http://www.w3.org/2000/svg"></svg><small id="hint"></small><div id="sources"></div></section>
+
+<aside id="side"><h2 id="details"></h2><div id="step"><button id="prev" aria-label="previous">‹</button><select id="pick"></select><button id="next" aria-label="next">›</button></div><div id="detail"></div></aside></div>
+
+<details><summary id="method"></summary><p id="how"></p></details><footer id="foot"></footer></main>
+
+<script type="application/json" id="d">@@DATA@@</script>
+
+<script>
+
+const D=JSON.parse(document.getElementById('d').textContent),$=id=>document.getElementById(id),M=Object.fromEntries(D.members.map(m=>[m.id,m]));
+
+let en=location.hash==='#en', current=3,index=0,links=[],group;
+
+const t=(r,e)=>en?e:r,set=(id,r,e)=>$(id).textContent=t(r,e),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),num=v=>(v/1e9).toFixed(9).replace(/0+$/,'').replace(/\.$/,'').replace('.',t(',','.')),time=ts=>new Date(ts*1000).toISOString().replace('T',' ').slice(0,19),url=(path,txt)=>'<a target="_blank" rel="noopener noreferrer" href="https://tonviewer.com/'+path+'">'+esc(txt)+'</a>';
+
+const N=Object.fromEntries(D.nets.map(n=>[n.id,n])),S=D.sources,rootData=D.roots;
+let timer=null,db=null,loaded=null,lastLookup='';
+const groupNet=g=>N[g.net],vid=i=>'<button class="go" onclick="lookup('+i+')">ID '+i+'</button>',ton=n=>num(n)+' TON',ad=a=>url(a,a.slice(0,10)+'…'+a.slice(-6)),txlink=(h,s)=>url('transaction/'+h,s);
+function menu(){
+ const q=$('search').value.toLowerCase().trim(),k=$('filter').value;
+ const matches=g=>!q||String(g.id)===q||g.name.toLowerCase().includes(q)||g.net?.toLowerCase()===q||g.addrs.some(i=>String(i)===q||M[i].address.toLowerCase()===q);
+ const arr=k==='all'?D.groups.filter(matches).map(g=>({g})):D.nets.filter(f=>(k==='nets'||(k==='primary'&&f.size>=5)||(k==='extra'&&f.size<5)||(k==='merge'&&f.gs.length>1))&&f.gs.some(i=>matches(D.groups[i-1]))).map(f=>({f,g:D.groups[f.gs.find(i=>matches(D.groups[i-1]))-1]}));
+ $('count').textContent=arr.length?(k==='all'?t('Групп','Groups'):t('Сетей','Networks'))+' · '+arr.length:t('Совпадений нет. Сбросьте фильтр.','No matches. Clear the filter.');
+ $('list').innerHTML=arr.map(({f,g})=>'<button data-n="'+g.id+'" data-f="'+(f?.id||'')+'"><b>'+(f?f.id:'#'+g.id)+' · '+(f?.n||g.n)+t(' адр.',' wallets')+' · '+(f?.sbt||g.addrs.reduce((s,i)=>s+M[i].sbt,0))+' SBT</b><small>'+esc(g.name.length>28?g.name.slice(0,26)+'…':g.name)+'</small></button>').join('');
+ $('list').querySelectorAll('button').forEach(b=>b.onclick=()=>selectGroup(+b.dataset.n));
+ $('figure').hidden=$('side').hidden=!arr.length;
+ if(!arr.length){stop();return}
+ const keep=arr.some(({f,g})=>g.id===current||(f?.gs.includes(current)&&matches(D.groups[current-1])));
+ selectGroup(keep?current:arr[0].g.id)
+}
+function selectGroup(n){
+ stop();current=n;group=D.groups[n-1];links=D.links.filter(e=>e.group===n);index=0;
+ const f=groupNet(group);
+ $('list').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.f?b.dataset.f===group.net:+b.dataset.n===n));
+ $('heading').textContent=(f?f.id+'  /  ':'')+(group.name.length>85?group.name.slice(0,83)+'…':group.name);
+ $('when').textContent=time(group.start)+' — '+time(group.end)+' UTC';
+ $('description').textContent=f?(f.size>=5?t('Основной список','Main list'):t('Короткие цепочки','Short chains'))+' · '+f.n+t(' адресов',' wallets')+' · '+f.sbt+t(' SBT всего · ',' SBTs held · ')+f.mint+t(' в цепочках',' in chains'):t('Вне списка сетей','Outside the network list');
+ $('subs').innerHTML=(f?.gs||[n]).map(j=>'<button class="'+(j===n?'active':'')+'" onclick="selectGroup('+j+')">'+t('Группа ','Group ')+j+' · '+D.groups[j-1].n+t(' адр.',' wallets')+'</button>').join('');
+ $('pick').innerHTML=links.map((e,i)=>'<option value="'+i+'">'+(i+1)+'. '+e.sender+' → '+e.recipient+(group.checked>=3&&group.steps.includes(i)?'  ✓':'')+'</option>').join('');
+ $('progress').max=links.length-1;$('play').disabled=links.length<2;
+ const source=rootData.filter(r=>r.group===n),shared=S.filter(s=>s.net===f?.id);
+ const entry=(x,tag)=>'<div class="smalltxt">'+tag+' · '+txlink(x.h,ton(x.v))+' · '+(x.id?vid(x.id):ad(x.src))+' · '+esc(x.type)+'<small>'+time(x.at)+' UTC · '+ad(x.src)+'</small></div>';
+ $('sources').innerHTML=source.map(r=>'<details open><summary>'+t('Стартовый кошелёк ','Starting wallet ')+r.id+'</summary>'+entry(r.initial,t('Первое от 0,085 TON','First ≥ 0.085 TON'))+entry(r.latest,t('Последнее от 0,085 TON до SBT','Last ≥ 0.085 TON before SBT'))+'<small>'+t('До запроса ','Time to request ')+r.gap+t(' с',' s')+' · '+txlink(r.tx,t('Запрос SBT','SBT request'))+'</small>'+(r.up?entry(r.up,t('Ранее у отправителя','Earlier receipt at sender')):'')+r.extra.map(x=>entry(x,t('Уже после запроса','After request'))).join('')+'</details>').join('')+shared.map(s=>'<details><summary>'+t('Общий отправитель','Shared sender')+' · '+(s.id?'ID '+s.id:s.a.slice(0,9)+'…')+' → '+s.people.length+t(' адр.',' wallets')+'</summary><div class="smalltxt">'+ad(s.a)+' · '+s.groups.map(j=>'#'+j).join(', ')+'</div><div class="scroll">'+s.tx.map(([i,at,v,h,pre])=>'<div><small>'+time(at).slice(0,10)+'</small> '+vid(i)+' · '+txlink(h,ton(v))+' · '+t('до ','before ')+ton(pre)+'</div>').join('')+'</div></details>').join('');
+ choose(0)
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent=t('▶ Показать путь','▶ Play route')}
+function play(){if(timer){stop();return}if(index===links.length-1)choose(0);$('play').textContent=t('Ⅱ Пауза','Ⅱ Pause');draw();timer=setInterval(()=>{if(index===links.length-1){stop();return}choose(index+1)},2050)}
+function draw(){
+
+ const simple=!!group.order,n=group.n,cols=Math.min(5,n),R=Math.ceil(n/cols),pos={};let w=540,hgt=0;
+
+ if(simple){w=Math.max(345,cols*108);hgt=R===1?110:R*78;group.order.forEach((id,j)=>{const r=Math.floor(j/cols),c=r%2?cols-1-j%cols:j%cols;pos[id]=[w*(c+.5)/cols,hgt*(r+.5)/R]})}
+
+ else if(group.id===2){
+
+  w=564;hgt=404;
+
+  const grid=[[47833,31676,58949,66656,77864,35355],[72058,51049,74748,65291,29929,32353],[0,38307,67832,35498,78058,52505],[77324,54901,54754,30327,75957,0],[49835,29381]];
+
+  grid.forEach((row,r)=>row.forEach((id,c)=>{if(id)pos[id]=[47+c*94,37+82*r]}));
+
+ }
+
+ else{
+
+  const pts=Object.values(group.layout),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+
+  hgt=n<6?300:480;for(const [key,p] of Object.entries(group.layout)){pos[key]=[45+(p[0]-minX)*450/(maxX-minX||1),35+(p[1]-minY)*(hgt-70)/(maxY-minY||1)]}
+
+ }
+
+ const svg=$('network');svg.setAttribute('viewBox','0 0 '+w+' '+hgt);
+
+ let buf='<defs>'+['#0087d5','#c57a25','#10161f'].map((c,i)=>'<marker id="a'+i+'" orient="auto" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8Z" fill="'+c+'"/></marker>').join('')+'</defs>';
+
+ const active=links[index];
+
+ for(const [i,e] of links.entries()){
+
+  const [x,y]=pos[e.sender],[X,Y]=pos[e.recipient],a=X-x,b=Y-y,F=1/Math.max(Math.abs(a)/32,Math.abs(b)/16),v=index===i?2:e.strong?0:1;
+
+  const path='M'+(x+a*F)+' '+(y+b*F)+' L'+(X-a*F)+' '+(Y-b*F);
+
+  buf+='<g data-index="'+i+'" class="tap"><path d="'+path+'" marker-end="url(#a'+v+')" stroke="'+['#0087d5','#c57a25','#10161f'][v]+'" stroke-width="'+(i===index?3.8:2)+'"/><path d="'+path+'" stroke="transparent" stroke-width="16"/></g>'
+
+ }
+
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let [x,y]=pos[active.sender],[X,Y]=pos[active.recipient];buf+='<circle r="5" fill="#0087d5" stroke="white" stroke-width="1.6" pointer-events="none"><animateMotion dur="1.65s" fill="freeze" path="M'+x+' '+y+' L'+X+' '+Y+'"/></circle>'}
+ for(const [id,[x,y]] of Object.entries(pos)){
+
+  const high=+id===active.sender||+id===active.recipient,k=links.findIndex(e=>e.recipient===+id);
+
+  buf+='<g class="tap" role="button" tabindex="0" data-index="'+(high&&+id===active.sender?index:(k<0?links.findIndex(e=>e.sender===+id):k))+'"><rect x="'+(x-29)+'" y="'+(y-14)+'" width="58" height="28" rx="7" fill="'+(high?'#10161f':'#eef6fc')+'" stroke="'+(high?'#10161f':'#c1daec')+'"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" fill="'+(high?'#fff':'#152536')+'">'+id+'</text></g>'
+
+ }
+
+ svg.innerHTML=buf;svg.querySelectorAll('[data-index]').forEach(el=>{el.onclick=()=>{stop();choose(+el.dataset.index)};el.onkeydown=e=>{if(e.key==='Enter')el.onclick()}})
+
+}
+
+function choose(i){
+
+ index=i;$('progress').value=i;$('counter').textContent=(i+1)+' / '+links.length;let e=links[i];$('pick').value=i;$('prev').disabled=i===0;$('next').disabled=i===links.length-1;
+
+ $('readout').innerHTML='<b>'+e.sender+' → '+e.recipient+' · '+ton(e.amount)+'</b><span>'+time(e.at).slice(11)+' UTC · '+e.delay+t(' с до запроса',' s to request')+'</span>';const row=(l,v)=>'<div class="row"><span>'+l+'</span><b>'+v+'</b></div>',addr=id=>'<h3>'+vid(id)+' · '+M[id].sbt+' SBT</h3><small>'+t('Исходящих транзакций за всё время','Lifetime outgoing transactions')+' · '+(M[id].minimum?'≥ ':'')+M[id].nt+'</small><div class="address">'+url(M[id].address,M[id].address)+'</div>';
+
+ $('detail').innerHTML='<div class="amount">'+num(e.amount)+' TON</div><small>'+time(e.at)+' UTC</small><div class="result '+(e.strong?'':'weak')+'">'+(e.strong?t('До перевода денег на выпуск не хватало. Следующей операцией стал запрос на SBT.','The balance was too low to mint. The next transaction requested an SBT.'):t('Есть связь по времени. Хотя бы одно из двух условий не выполнено.','The timing matches. At least one check failed.'))+'</div>'+
+
+ row(t('Баланс до','Balance before'),num(e.pre)+' TON')+row(t('Баланс после','Balance after'),num(e.post)+' TON')+row(t('До запроса SBT','Time to request'),e.delay+t(' с',' s'))+row(t('Запрос был следующим','Request was next'),e.next?t('Да','Yes'):t('Нет','No'))+
+
+ '<h3>'+t('Выпуск у отправителя','Sender minted')+'</h3>'+esc(e.source_name)+'<small>'+time(e.source_time)+' UTC</small><h3>'+t('Выпуск у получателя','Recipient minted')+'</h3>'+esc(e.destination_name)+'<small>'+time(e.destination_time)+' UTC</small>'+
+
+ '<div class="jump">'+url('transaction/'+e.source_tx,t('Выпуск A','Mint A'))+url('transaction/'+e.tx,t('Перевод','Transfer'))+url('transaction/'+e.rx,t('Получение','Receipt'))+url('transaction/'+e.destination_tx,t('Выпуск B','Mint B'))+'</div>'+addr(e.sender)+addr(e.recipient);draw()
+
+}
+
+function openDB(){
+ if(!loaded)loaded=(async()=>{
+ const raw=atob($('packed').textContent.trim()),bytes=new Uint8Array(raw.length);
+ for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+ db=await new Response(stream).json();return db
+ })();return loaded
+}
+function rawAddress(a){if(a.length!==48)return a.toUpperCase();try{const u=atob(a.replaceAll('-','+').replaceAll('_','/'));let crc=0;for(let j=0;j<34;j++){crc^=u.charCodeAt(j)<<8;for(let k=0;k<8;k++)crc=((crc<<1)^((crc&32768)?4129:0))&65535}if(crc!==u.charCodeAt(34)*256+u.charCodeAt(35)||![17,81].includes(u.charCodeAt(0)))return '';return (u.charCodeAt(1)===255?-1:u.charCodeAt(1))+':'+Array.from(u.slice(2,34),c=>c.charCodeAt(0).toString(16).padStart(2,'0')).join('').toUpperCase()}catch{return ''}}
+async function lookup(id){
+ stop();$('lookup').hidden=false;const card=$('card');lastLookup=String(id).trim();$('query').value=lastLookup;card.textContent=t('Открываю реестр…','Opening register…');
+ try{await openDB()}catch{card.textContent=t('Откройте файл в современной версии Chrome, Edge или Firefox.','Open this file in a recent Chrome, Edge or Firefox.');return}
+ const q=rawAddress(lastLookup);id=/^\d+$/.test(q)?Number(q):db.reg.findIndex(r=>r&&r[0]===q);
+ if(!db.reg[id]){card.textContent=t('Кошелёк не найден. Введите ID от 1 до 78 277 или адрес TON.','No match. Enter ID 1 to 78,277 or a TON address.');return}
+ const [a,n,low,tokens]=db.reg[id],m=M[id],g=m&&D.groups[m.group-1],txs=db.moves.filter(v=>v[0]===id||v[1]===id);
+ card.innerHTML='<h2>ID '+id+' · '+tokens.length+' SBT · '+(n?(low?'≥ ':'')+n+t(' исходящих транзакций',' outgoing transactions'):t('Нет истории','No history'))+'</h2><div class="address">'+url(a,a)+'</div>'+(g?'<button class="thin block" onclick="reveal('+m.group+')">'+t('Показать на карте','Open map')+' · '+(g.net||'')+' #'+m.group+'</button>':'')+'<div class="cols"><div><h3>'+t('Бейджи · дата и коллекция','Badges · date and collection')+'</h3><div class="scroll">'+tokens.map(([at,j,b])=>'<div><small>'+time(at).slice(0,10)+'</small> '+url(b,db.catalog[j][0])+'</div>').join('')+'</div></div><div><h3>'+t('Прямые переводы в выборке','Direct transfers in sample')+' · '+txs.length+'</h3><div class="scroll">'+(txs.map(([a,b,at,v,h])=>'<div><small>'+time(at).slice(0,10)+'</small> '+(a===id?'→ '+vid(b):'← '+vid(a))+' · '+txlink(h,ton(v))+'</div>').join('')||t('В исходной выгрузке совпадений нет.','No matches in the original sample.'))+'</div></div></div>';
+ $('lookup').scrollIntoView({block:'nearest'})
+}
+function reveal(n){$('lookup').hidden=true;$('filter').value='all';$('search').value='';current=n;menu();$('list').querySelector('.active')?.scrollIntoView({block:'nearest'});$('figure').scrollIntoView({block:'nearest'})}
+function init(){
+ document.documentElement.lang=en?'en':'ru';set('language','English','Русский');set('by','Независимый обзор  /  @fiscalforever','Independent review  /  @fiscalforever');
+ set('title','Кошельки и выпуск SBT','Wallets and SBT issuance');
+ set('intro','78 277 кошельков · 226 432 SBT · 13 сетей с длинными цепочками и ещё 21 с короткими. Принадлежность одному владельцу не установлена.','78,277 wallets · 226,432 SBTs · 13 networks with long chains and 21 with shorter chains. Shared control is unconfirmed.');
+ $('search').placeholder=t('Сеть, ID или коллекция','Network, ID or collection');$('query').placeholder=t('ID или адрес TON','Wallet ID or TON address');set('find','Найти кошелёк','Find wallet');
+ const k=$('filter').value;
+ $('filter').innerHTML=['nets','primary','extra','merge','all'].map((v,i)=>'<option value="'+v+'">'+t(['Все 34 сети','Основные · 13','Короткие цепочки · 21','Общие источники · 4','Все 191 группа'],['All 34 networks','Main list · 13','Short chains · 21','Shared sources · 4','All 191 groups'])[i]+'</option>').join('');
+ if(k)$('filter').value=k;
+ $('legend').innerHTML='<span>'+t('Перевод покрыл нехватку, далее запрос SBT','Shortfall covered, SBT requested next')+'</span><span>'+t('Только по времени','Timing only')+'</span>';
+ set('hint','Стрелки показывают переводы TON. Выберите шаг или запустите показ в порядке отправки. Галочкой отмечен самый длинный непрерывный путь от трёх адресов с обоими признаками.','Arrows represent TON payments. Pick a step or play in time order. Ticks mark the longest path of three or more wallets passing both checks.');
+ set('details','Выбранный перевод','Selected payment');set('method','Как читать данные','Reading the data');
+ set('how','Для карты проверены 445 переводов от 0,085 TON в пределах часа от выпусков на обоих концах. Из 191 группы в 39 есть путь минимум через три кошелька. Группы объединены, если один обычный кошелёк без метки сервиса до запросов пополнял минимум два адреса в каждой на сумму от 0,085 TON за раз. В основном списке есть путь минимум через пять адресов. Пополнения показаны по времени, их конкретное назначение неизвестно. Поиск кошельков охватывает 57 901 прямой перевод между адресами реестра. История для поиска связей неполная у 17 430 адресов. Знак ≥ означает, что подсчёт остановлен после 1 000 транзакций.','The map covers 445 payments of at least 0.085 TON within an hour of both mints. Of 191 groups, 39 contain paths through at least three wallets. We merged groups when an unlabelled ordinary wallet credited at least two addresses in each with at least 0.085 TON before their requests. The main list requires at least five wallets in sequence. Funding history shows timing, not intent. Search covers 57,901 direct payments between registry addresses. Link histories are partial for 17,430 addresses. The ≥ symbol marks counts stopped above 1,000.');
+ set('foot','По 11.12.2026 UTC · Ссылки на операции ведут на Tonviewer · @fiscalforever','Through 11 Dec 2026 UTC · Transaction links open Tonviewer · @fiscalforever');
+ menu()
+}
+$('language').onclick=()=>{const i=index;en=!en;init();if(i<links.length)choose(i);if(!$('lookup').hidden)lookup(lastLookup)};
+$('play').onclick=play;$('progress').oninput=e=>{stop();choose(+e.target.value)};
+$('prev').onclick=()=>{stop();choose(index-1)};$('next').onclick=()=>{stop();choose(index+1)};$('pick').onchange=e=>{stop();choose(+e.target.value)};$('search').oninput=menu;$('filter').onchange=menu;
+$('form').onsubmit=e=>{e.preventDefault();lookup($('query').value)};$('close').onclick=()=>$('lookup').hidden=true;init()
+</script><script type="text/plain" id="packed">@@DB@@</script></html>
