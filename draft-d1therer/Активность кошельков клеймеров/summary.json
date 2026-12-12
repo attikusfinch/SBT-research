@@ -1,0 +1,26 @@
+{
+  "period_msk": [
+    "2026-01-01T00:00:00+03:00",
+    "2026-12-12T21:11:00+03:00"
+  ],
+  "total_cohort": 78291,
+  "active_with_outgoing": 46084,
+  "no_qualifying_outgoing": 32207,
+  "unknown": 0,
+  "complete": true,
+  "active_percent_of_cohort": "58.862449",
+  "counts_by_evidence": {
+    "verified_2026_csbt_claim": 20220,
+    "wallet_head_before_year": 28669,
+    "external_in": 25681,
+    "wallet_v5_internal_signed": 183,
+    "previous_lt_before_year": 3537,
+    "history_exhausted": 1
+  },
+  "indexed_history_opt_stats": {
+    "checked": 92455,
+    "other_successful_out": 218
+  },
+  "backend_errors_seen_during_checks": {},
+  "max_history_length_read": 816
+}

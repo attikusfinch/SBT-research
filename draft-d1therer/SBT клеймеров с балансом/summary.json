@@ -1,0 +1,18 @@
+{
+  "active_wallets": 46084,
+  "wallets_over_0_1_gram": 26077,
+  "wallets_equal_0_1_gram": 0,
+  "all_claims_active_wallets": 165177,
+  "claims_wallets_over_0_1_gram": 113331,
+  "claims_wallets_below_0_1_gram": 51846,
+  "claims_over_0_1_by_year_msk": {
+    "2024": 77954,
+    "2025": 18103,
+    "2026": 17274
+  },
+  "wallets_over_0_1_with_claim_by_year": {
+    "2024": 9468,
+    "2025": 7894,
+    "2026": 11290
+  }
+}

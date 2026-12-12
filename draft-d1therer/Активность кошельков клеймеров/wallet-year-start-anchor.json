@@ -1,0 +1,86 @@
+{
+  "timezone": "Europe/Moscow",
+  "year_start_unixtime": 1767214800,
+  "last_full_basechain_block_before_start": {
+    "workchain": 0,
+    "shard": "8000000000000000",
+    "seqno": 60494199,
+    "root_hash": "eyOdt+KLdtUJo9BSpya5RvJ+KPKCGWogoxzOhYMU3NI=",
+    "file_hash": "HXO89kZjxxS6/eJ02cTt0FkBrWcvBYojSI4SAnsUNQ4=",
+    "global_id": -239,
+    "version": 0,
+    "after_merge": false,
+    "before_split": false,
+    "after_split": false,
+    "want_merge": true,
+    "want_split": false,
+    "key_block": false,
+    "vert_seqno_incr": false,
+    "flags": 1,
+    "gen_utime": "1767214799",
+    "start_lt": "65283065000000",
+    "end_lt": "65283065000016",
+    "validator_list_hash_short": 1577006318,
+    "gen_catchain_seqno": 773576,
+    "min_ref_mc_seqno": 55637870,
+    "prev_key_block_seqno": 55630849,
+    "vert_seqno": 1,
+    "master_ref_seqno": 55637870,
+    "rand_seed": "11yZBxVRf62TtVfVb+puYHK8/FgZRberBC2/cShsr/4=",
+    "created_by": "Egd1voESfaE8kjlaQbmwqIyEv3URa8yjikRcf1Qc3So=",
+    "tx_count": 44,
+    "masterchain_block_ref": {
+      "workchain": -1,
+      "shard": "8000000000000000",
+      "seqno": 55637874
+    },
+    "prev_blocks": [
+      {
+        "workchain": 0,
+        "shard": "8000000000000000",
+        "seqno": 60494198
+      }
+    ]
+  },
+  "first_full_basechain_block_in_year": {
+    "workchain": 0,
+    "shard": "8000000000000000",
+    "seqno": 60494200,
+    "root_hash": "wK5xxj6MuVoMWArUzigDXs6OxHkcee8KA+Q/GMnjaY0=",
+    "file_hash": "gF+STTsy6vpjGdI75g/pvKJzxBUPzMTg57wrmD+jYHw=",
+    "global_id": -239,
+    "version": 0,
+    "after_merge": false,
+    "before_split": false,
+    "after_split": false,
+    "want_merge": true,
+    "want_split": false,
+    "key_block": false,
+    "vert_seqno_incr": false,
+    "flags": 1,
+    "gen_utime": "1767214802",
+    "start_lt": "65283067000000",
+    "end_lt": "65283067000028",
+    "validator_list_hash_short": 1577006318,
+    "gen_catchain_seqno": 773576,
+    "min_ref_mc_seqno": 55637872,
+    "prev_key_block_seqno": 55630849,
+    "vert_seqno": 1,
+    "master_ref_seqno": 55637872,
+    "rand_seed": "lNUxmYCFq4Jzt3XsEbc2ajlMTFcN2IEgeinYaYFO5bM=",
+    "created_by": "UoiI4iAKw0unYFjovbjcLHP221pPtOkZYfhZvNZ8rUw=",
+    "tx_count": 140,
+    "masterchain_block_ref": {
+      "workchain": -1,
+      "shard": "8000000000000000",
+      "seqno": 55637875
+    },
+    "prev_blocks": [
+      {
+        "workchain": 0,
+        "shard": "8000000000000000",
+        "seqno": 60494199
+      }
+    ]
+  }
+}

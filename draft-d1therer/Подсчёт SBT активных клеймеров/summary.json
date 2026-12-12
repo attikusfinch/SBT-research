@@ -1,0 +1,24 @@
+{
+  "cohort": 78291,
+  "active_wallets_2026": 46084,
+  "all_audited_claims": 226594,
+  "claims_from_active_wallets": 165177,
+  "unique_sbts_from_active_wallets": 165177,
+  "share_percent": "72.895575",
+  "claims_from_other_wallets": 61417,
+  "active_claims_by_year_msk": {
+    "2024": 106058,
+    "2025": 28784,
+    "2026": 30335
+  },
+  "active_claimers_by_claim_year": {
+    "2024": 16182,
+    "2025": 13742,
+    "2026": 20220
+  },
+  "all_claims_by_year_msk": {
+    "2024": 154666,
+    "2025": 41593,
+    "2026": 30335
+  }
+}
