@@ -2,14 +2,14 @@ const page = document.documentElement;
 const nav = document.querySelector('#nav');
 const menu = document.querySelector('.menu');
 const language = document.querySelector('.language');
-const labels = Array.from(document.querySelectorAll('[data-en]'), node => ({
-  node, ru: node.textContent, en: node.dataset.en,
+const labels = Array.from(document.querySelectorAll('[data-ru]'), node => ({
+  node, en: node.textContent, ru: node.dataset.ru,
 }));
-const ruTitle = document.title;
+const enTitle = document.title;
 const switcher = document.querySelector('.switch');
 const series = Array.from(document.querySelectorAll('.bars li'), li => ({
   li,
-  values: [Number(li.querySelector('b').textContent.replace(/\s/g, '')), Number(li.dataset.sbt)],
+  values: [Number(li.querySelector('b').textContent.replace(/[,\s]/g, '')), Number(li.dataset.sbt)],
 }));
 const buttons = [...switcher.querySelectorAll('button')];
 
@@ -29,9 +29,10 @@ function setLanguage(lang) {
   const en = lang === 'en';
   const pdf = 'final/TON-SBT-Report-' + lang.toUpperCase() + '.pdf';
   for (const entry of labels) entry.node.textContent = entry[lang];
-  document.title = en ? 'SBT badges on TON — Independent research' : ruTitle;
+  document.title = en ? enTitle : 'Бейджи SBT в сети TON — независимое исследование';
   document.querySelector('#report').href = pdf;
   document.querySelector('#scenarios').href = pdf + '#page=3';
+  for (const link of document.querySelectorAll('[data-atlas]')) link.href = en ? 'map.html' : 'map.html?lang=ru';
   language.querySelector('span').textContent = lang.toUpperCase();
   language.setAttribute('aria-label', en ? 'Переключить на русский' : 'Switch to English');
   language.title = language.getAttribute('aria-label');
@@ -62,12 +63,12 @@ language.addEventListener('click', () => {
   const lang = page.lang === 'ru' ? 'en' : 'ru';
   setLanguage(lang);
   const url = new URL(location.href);
-  if (lang === 'en') url.searchParams.set('lang', 'en');
+  if (lang === 'ru') url.searchParams.set('lang', 'ru');
   else url.searchParams.delete('lang');
   history.replaceState(null, '', url);
 });
 buttons.forEach((button, index) => button.addEventListener('click', () => showDistribution(index)));
-setLanguage(new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ru');
+setLanguage(new URLSearchParams(location.search).get('lang') === 'ru' ? 'ru' : 'en');
 language.hidden = switcher.hidden = menu.hidden = false;
 
 // 36 views of the same model, rendered in Blender. Load them only on interaction.
