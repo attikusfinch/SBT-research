@@ -142,3 +142,7 @@ h3{font-size:17px;margin:22px 0 10px;border-top:1px solid var(--edge);padding-to
  .network,.wallet{animation:appear .28s ease-out}
  @keyframes appear{from{opacity:.25;scale:.85}}
 }
+
+.scope-note{display:flex;align-items:center;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;margin-top:20px;font-size:15px}
+.scope-note p{max-width:80ch;flex:1 1 430px}
+.scope-note .link{margin:0;font-size:15px}

@@ -299,7 +299,7 @@ function showGroup(groupIndex, index) {
   caption.id = 'transfer';
   field.classList.toggle('compact', chain.wallets.length < 7);
   field.append(caption);
-  $('#hint').textContent = tr('Each circle shows the SBT count for one wallet.', 'Число в круге — сколько SBT у кошелька.');
+  $('#hint').textContent = tr('Each circle counts TON Society and TON ID badges in one wallet.', 'В круге — число SBT от TON Society и TON ID на одном кошельке.');
   goTo(index);
 }
 
@@ -335,7 +335,7 @@ function render() {
   if (selected.collections.length <= 3) collections.textContent = selected.collections.join(' · ');
   else {
     const more = el('details');
-    more.append(el('summary', tr('Collections', 'Коллекции') + ' (' + selected.collections.length + ')'),
+    more.append(el('summary', tr('Collections held', 'Коллекции на кошельках') + ' (' + selected.collections.length + ')'),
       el('p', selected.collections.join(' · ')));
     collections.append(more);
   }

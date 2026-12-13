@@ -1,6 +1,8 @@
 """Export the 34 networks from the original atlas for the lightweight map."""
 from pathlib import Path
 import json
+import csv
+from collections import defaultdict
 
 root = Path(__file__).resolve().parents[1]
 text = (root / 'draft/TON-SBT-Atlas.html').read_text(encoding='utf8')
@@ -8,6 +10,11 @@ data = json.loads(text.split('id="d">', 1)[1].split('</script>', 1)[0])
 members = {m['id']: m for m in data['members']}
 groups = {g['id']: g for g in data['groups']}
 networks = []
+holdings = defaultdict(list)
+with (root / 'final/Map-badges.csv').open(encoding='utf8') as f:
+    for row in csv.DictReader(f):
+        if row['in_report'] == 'yes':
+            holdings[row['wallet']].append(row['collection'])
 
 for net in data['nets']:
     chains = []
@@ -24,8 +31,10 @@ for net in data['nets']:
     ids = [w['id'] for c in chains for w in c['wallets']]
     assert sorted(ids) == sorted(net['ids'])
     assert sum(members[w]['sbt'] for w in ids) == net['sbt']
+    assert all(len(holdings[members[w]['address']]) == members[w]['sbt'] for w in ids)
+    collections = sorted({c for w in ids for c in holdings[members[w]['address']]})
     networks.append(dict(id=net['id'], count=net['n'], sbt=net['sbt'], longest=net['size'],
-                         collections=net['collection'], chains=chains))
+                         collections=collections, chains=chains))
 
 assert len(networks) == 34
 assert len({w['id'] for n in networks for c in n['chains'] for w in c['wallets']}) == 260

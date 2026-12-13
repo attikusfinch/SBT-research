@@ -23,6 +23,7 @@ svg{width:1.2em;height:1.2em;stroke:currentColor;stroke-width:1.8;fill:none;stro
 ::selection{background:#62caff;color:#04182b}
 :focus-visible{outline:3px solid #8fe0ff;outline-offset:5px;border-radius:4px}
 .skip{position:fixed;left:15px;top:-120px;background:var(--panel);padding:12px;z-index:10}
+.skip:not(:focus){clip-path:inset(50%)}
 .skip:focus{top:14px}
 .wrap{width:min(1192px,88%);margin-inline:auto}
 header{position:relative;z-index:5}
@@ -95,14 +96,20 @@ figure small,.clusters figcaption{color:var(--soft);font-size:14px;display:block
 .clusters{order:-1;text-align:center}
 .clusters img{width:100%;height:auto;margin-bottom:16px}
 #payments{padding-block:clamp(56px,6.3vw,92px)}
-#payments .split{padding-block:40px}
-#payments .split+.split{border-top:1px solid var(--edge);padding-bottom:0}
+#payments .split{padding-block:28px;grid-template-columns:48% 49%}
+#payments .total{padding-block:36px}
+#payments .total h3{color:var(--sky)}
+#payments .method,#networks .scope{font-size:15px;color:var(--soft)}
+#payments .split:last-child{padding-bottom:0}
+#payments .split+.split{border-top:1px solid var(--edge)}
 #payments h3{margin:0;font-size:clamp(24px,2.25vw,32px);font-weight:500;letter-spacing:-.025em}
 #payments .split p{margin-top:10px}
 #payments .link{margin-top:13px}
 .evidence{display:flex;align-items:center;gap:0 24px;flex-wrap:wrap}
 .paid{display:grid;justify-content:end;text-align:right}
-.paid strong{font-size:clamp(38px,5.65vw,76px);line-height:1;letter-spacing:-.04em;font-weight:600}
+.usd{color:#53dfa2;font-size:clamp(21px,2.4vw,32px);font-weight:500;line-height:1.25;margin-top:8px;letter-spacing:-.02em}
+.total .paid strong{font-size:clamp(38px,5.4vw,72px)}
+.paid strong{font-size:clamp(35px,4.4vw,58px);line-height:1;letter-spacing:-.04em;font-weight:600}
 
 #reports{border-top:1px solid var(--edge);align-items:start}
 .resources a{display:grid;align-items:center;grid-template-columns:auto 1fr auto auto;gap:18px;padding:20px 0;font-weight:500;font-size:18px;border-bottom:1px solid var(--edge)}
@@ -151,8 +158,8 @@ footer>span{color:var(--soft)}
   .split,.split#activity,#networks .split{grid-template-columns:1fr;padding-block:56px;gap:30px}
   .split h2{font-size:clamp(32px,7vw,42px)}.split p{margin-top:16px;font-size:17px}.link{margin-top:14px;font-size:16px}
   .clusters{order:0}.clusters img{max-width:460px;margin-inline:auto}.distribution{padding:24px 21px}.distribution figcaption{font-size:19px}
-  #payments .split{gap:18px;padding-block:28px}
-  .paid{justify-content:start;text-align:left}.paid strong{font-size:clamp(34px,10.5vw,55px)}.paid p{font-size:15px}
+  #payments .split{gap:16px;padding-block:26px;grid-template-columns:1fr}
+  .paid{justify-content:start;text-align:left}.paid strong,.total .paid strong{font-size:clamp(32px,10vw,50px)}.paid p{font-size:15px}
   .evidence{gap:0 15px}#payments .link{font-size:15px}
   .resources a{padding:17px 0}.resources small{font-size:13px}
   footer{flex-wrap:wrap;gap:10px 14px;font-size:14px}footer>span{width:100%}
