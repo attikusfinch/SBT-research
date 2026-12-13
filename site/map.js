@@ -14,6 +14,8 @@ const plural = (n, one, few, many) => ({one, few, many})[new Intl.PluralRules('r
 const wallets = n => n + ' ' + tr(n === 1 ? 'wallet' : 'wallets', plural(n, 'кошелёк', 'кошелька', 'кошельков'));
 const badges = n => n + ' ' + tr(n === 1 ? 'SBT' : 'SBTs', 'SBT');
 const stats = n => wallets(n.count) + ' · ' + badges(n.sbt);
+const linkedMints = n => tr('Mints linked to transfers · ' + n.linked + ' of ' + n.sbt,
+  'Выпуски в цепочках · ' + n.linked + ' из ' + n.sbt);
 const isMain = n => n.longest >= 5;
 
 function el(tag, text, className) {
@@ -154,6 +156,7 @@ function overview() {
   const name = tr(count === 1 ? 'network' : 'networks', plural(count, 'сеть', 'сети', 'сетей'));
   const sum = key => items.reduce((total, n) => total + n[key], 0);
   $('#totals').textContent = count + ' ' + name + ' · ' + stats({count: sum('count'), sbt: sum('sbt')});
+  if (count) $('#totals').append(el('br'), linkedMints({linked: sum('linked'), sbt: sum('sbt')}));
   $('#empty').hidden = count > 0;
   $('#hint').hidden = !count;
   for (const b of document.querySelectorAll('[data-scope]')) b.setAttribute('aria-pressed', b.dataset.scope === scope);
@@ -330,6 +333,7 @@ function render() {
   $('#totals').textContent = id + ' · ' + stats(selected);
   const total = selected.chains.reduce((sum, c) => sum + c.links.length, 0);
   $('#counts').textContent = total + ' ' + tr('transfers', plural(total, 'перевод', 'перевода', 'переводов'));
+  $('#counts').append(el('br'), linkedMints(selected));
   const collections = $('#collections');
   collections.replaceChildren();
   if (selected.collections.length <= 3) collections.textContent = selected.collections.join(' · ');

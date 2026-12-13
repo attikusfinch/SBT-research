@@ -72,11 +72,16 @@
     </div>
     <noscript>Enable JavaScript to explore the network map.</noscript>
     <div class="scope-note">
-      <p data-ru="Считаем только SBT из коллекций TON Society и TON ID. В 13 основных сетях у 169 адресов по одному SBT, у остальных четырёх — 2, 2, 3 и 5.">Only TON Society and TON ID badges count. In the 13 main networks, 169 addresses hold one SBT each. The remaining four hold 2, 2, 3 and 5.</p>
+      <p data-ru="Круг кошелька показывает все его SBT от TON Society и TON ID. С переводами связаны 173 из 181 выпуска в основных сетях и 296 из 737 на всей карте. Связи не доказывают фарминг.">Each wallet circle counts all its TON Society and TON ID badges. Transfers link 173 of 181 mints in the main networks and 296 of 737 across the map. These links alone do not prove farming.</p>
       <a class="link" href="final/Map-badges.csv" download><span data-ru="Бейджи по адресам (CSV)">Badges by address (CSV)</span></a>
     </div>
     <div class="notes">
-      <p data-ru="В основных сетях есть цепочки от пяти кошельков, в остальных — из трёх или четырёх. Связи не доказывают автоматизацию.">Main networks have chains of five or more wallets. Shorter chains have three or four. Transfers alone do not prove automation.</p>
+      <details>
+        <summary data-ru="Как считали выпуски и объединяли кошельки">How we counted mints and grouped wallets</summary>
+        <p data-ru="В 13 основных сетях у 169 кошельков по одному SBT, у остальных четырёх — 2, 2, 3 и 5. В CSV поле linked_mint отмечает выпуски, связанные с переводами. Каждый SBT учтён один раз.">In the 13 main networks, 169 wallets hold one SBT each. The other four hold 2, 2, 3 and 5. The CSV field linked_mint flags mints linked by transfers. Each SBT counts once.</p>
+        <p data-ru="В течение часа после выпуска SBT кошелёк отправлял минимум 0,085 TON другому кошельку. В течение часа после отправки второй кошелёк получал свой SBT. Длину цепочки определяют последовательные выпуски на разных адресах. В основных сетях их минимум пять, в остальных три или четыре.">Within an hour of receiving an SBT, a wallet sent at least 0.085 TON to another wallet. The second wallet received its SBT within an hour of the transfer. Chain length counts consecutive mints on distinct wallets. Main networks have chains of at least five. Shorter chains have three or four.</p>
+        <p data-ru="Из 39 групп получили 34 сети. Группы объединяли, если один кошелёк v3–v5 без метки пополнил хотя бы два разных адреса в каждой группе до их запросов на выпуск.">We grouped 39 clusters into 34 networks. We merged clusters when the same unlabelled v3–v5 wallet funded at least two distinct addresses in each cluster before their mint requests.</p>
+      </details>
       <a class="link" id="archive" href="draft/TON-SBT-Atlas.html#en" target="_blank" rel="noopener"><span data-ru="Все 78 277 адресов и переводы">All 78,277 addresses and transfers</span><svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </div>
   </main>
