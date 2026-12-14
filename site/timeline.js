@@ -62,3 +62,18 @@ function restore(){
 window.addEventListener('popstate',restore);
 restore();
 lang.hidden=menu.hidden=$('events').hidden=false;
+
+// The MP4 fragment remains usable when scripts are disabled.
+const keynote = $('keynote');
+document.querySelectorAll('[data-seek]').forEach(link => {
+  link.addEventListener('click', event => {
+    if (event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    keynote.currentTime = Number(link.dataset.seek);
+    keynote.scrollIntoView({block:'center'});
+    keynote.focus({preventScroll:true});
+    keynote.play().catch(() => {
+      if (keynote.error) location.assign(link.href);
+    });
+  });
+});

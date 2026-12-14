@@ -1,2 +1,7 @@
 final/*.pdf binary
 final/*.xlsx binary
+
+archive/video/*.mp4 binary
+archive/video/*.jpg binary
+archive/video/*.vtt text eol=lf
+archive/video/SHA256SUMS text eol=lf

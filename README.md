@@ -8,6 +8,10 @@
 
 Реестр успешных запросов охватывает 78 291 отправителя и 226 594 клейма. Разницу в 162 записи объясняют 151 бейдж без указанного адреса владельца и 11 выпусков в тестовых коллекциях. Отправитель запроса и получатель бейджа могут различаться.
 
+## Видеоархив
+
+[Смотреть на сайте](https://attikusfinch.github.io/SBT-research/timeline.html?lang=ru#sources) · [Источники и файлы](archive/video/README.md) · [Контрольные суммы SHA-256](archive/video/SHA256SUMS)
+
 ## Хронология и ончейн-каталог
 
 [Заявления о SBT и XP](https://attikusfinch.github.io/SBT-research/timeline.html?lang=ru) собраны в 14 этапов. Для проверки доступны [расхождения](https://attikusfinch.github.io/SBT-research/timeline.html?lang=ru&view=diff#events) и [события с публикациями Telegram](https://attikusfinch.github.io/SBT-research/timeline.html?lang=ru&view=tg#events). Дата 31 марта 2025 года взята из предложения TON.Vote. Реализация обмена и остаток XP по этим источникам не установлены.
