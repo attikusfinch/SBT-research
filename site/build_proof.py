@@ -33,13 +33,15 @@ def sources(item):
         yield "Wayback" if "web.archive.org" in url else "GramNews", url
     else:
         channel = {"pdf": "Google", "profile": "X", "x": "X"}.get(item["type"])
+        if item["type"] == "proposal":
+            channel = "TON.Vote"
         yield channel or item["type"].title(), url
     yield from other.items()
 
 
 def groups():
     for key, heading in [
-        ("pdf", "PDF"), ("video", "Видео и расшифровки / Video and transcripts"),
+        ("pdf", "PDF"), ("proposal", "TON.Vote"), ("video", "Видео и расшифровки / Video and transcripts"),
         ("x", "X / Twitter"), ("profile", "Профиль / Profile"),
         ("telegraph", "Telegraph"), ("blog", "TON Blog"), ("telegram", "Telegram")
     ]:
@@ -69,8 +71,12 @@ def groups():
                     title = r["author"] + " · " + title
                 local = [("PDF" if key == "pdf" else "HTML", SRC / r["file"])]
                 local.extend((f"IMG {i}", SRC / p) for i, p in enumerate(r["images"], 1))
-                if key == "pdf" and checksum(local[0][1]) != r["sha256"]:
-                    raise ValueError("PDF does not match manifest")
+                if key == "proposal":
+                    local = [("TXT", SRC / r["file"]), ("JSON", SRC / r["state_file"])]
+                    if checksum(local[1][1]) != r["state_sha256"]:
+                        raise ValueError("Contract state does not match manifest")
+                if key in ("pdf", "proposal") and checksum(local[0][1]) != r["sha256"]:
+                    raise ValueError("Document does not match manifest")
                 rows.append((date + " · " + title, list(sources(r)), local))
         yield key, heading, rows
 
@@ -88,10 +94,10 @@ def table():
         "", "Откройте оригинал у автора и копию с GitHub Pages. Ссылка на файл в репозитории находится рядом. "
         "Недоступные оригиналы сохранены в списке для проверки адресов. Для изображений указан пост или статья, где они опубликованы. "
         "Даты приведены по UTC. Для профиля указана дата снимка.",
-        "", "PDF сохранён без изменений. HTML содержит текст и доступные иллюстрации без скриптов платформ. "
+        "", "PDF сохранены без изменений. В TON.Vote доступны английский текст предложения и состояние контракта. HTML содержит текст и доступные иллюстрации без скриптов платформ. "
         "Видео перекодированы. Субтитры и переводы подготовлены по записи выступления.",
         "", "Compare the publisher’s link with the archived copy. Images link back to their source publication. "
-        "The PDF retains its original bytes. HTML is sanitized and video is transcoded. "
+        "PDFs retain their original bytes. TON.Vote includes the English proposal and contract state. HTML is sanitized and video is transcoded. "
         "The profile date is the capture date. All dates use UTC.",
         "", "[Статьи и посты · SHA-256](archive/sources/SHA256SUMS) · [Видео · SHA-256](archive/video/SHA256SUMS) · [JSON](archive/sources/manifest.json)",
     ]
@@ -127,8 +133,8 @@ def table():
         for p in folder.rglob("*"):
             if p.is_file() and p.name not in {"README.md", "SHA256SUMS", "proof.html", "index.html", "manifest.json", "archive.css"} and p not in included:
                 raise ValueError(f"Unlisted file: {p}")
-    report = next(r for r in records if r["type"] == "pdf")
-    md.extend(["", "## PDF · SHA-256", "", "\x60" + report["sha256"] + "\x60", "",
+    report = next(r for r in records if "archive_digest_sha1_base32" in r)
+    md.extend(["", "## TON in 2024 · SHA-256", "", "\x60" + report["sha256"] + "\x60", "",
                "Контрольная сумма оригинала в Wayback Machine (SHA-1, Base32) — \x60" + report["archive_digest_sha1_base32"] + "\x60."])
     write(ROOT / "PROOF.md", "\n".join(md))
     write(SRC / "proof.html", f"""<!doctype html>
@@ -140,9 +146,9 @@ def table():
 <a href="{REPO}blob/main/PROOF.md">PROOF.md ↗</a></header>
 <main><h1>Сверить источники<br><span lang="en">Compare sources</span></h1>
 <p>Откройте оригинал и копию в соседних вкладках. Если оригинал удалён, выберите копию или снимок Wayback.
-PDF сохранён без изменений. В HTML убраны скрипты, видео перекодированы. IMG ведёт к иллюстрациям из публикации.</p>
+PDF сохранены без изменений. В TON.Vote доступны английский текст предложения и состояние контракта. В HTML убраны скрипты, видео перекодированы. IMG ведёт к иллюстрациям из публикации.</p>
 <p lang="en">Open the original and the copy side by side. Use a mirror if the original is unavailable.
-The PDF is unchanged. HTML is sanitized and video is transcoded. IMG opens images from each publication.</p>
+PDFs are unchanged. TON.Vote includes the English proposal and contract state. HTML is sanitized and video is transcoded. IMG opens images from each publication.</p>
 <nav class="jump">{''.join(nav)}</nav>
 {''.join(sections)}
 </main><footer><a href="index.html">Архив / Archive</a><a href="manifest.json">JSON</a><a href="SHA256SUMS">SHA-256</a>

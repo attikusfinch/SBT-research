@@ -4,9 +4,9 @@
 
 Откройте оригинал у автора и копию с GitHub Pages. Ссылка на файл в репозитории находится рядом. Недоступные оригиналы сохранены в списке для проверки адресов. Для изображений указан пост или статья, где они опубликованы. Даты приведены по UTC. Для профиля указана дата снимка.
 
-PDF сохранён без изменений. HTML содержит текст и доступные иллюстрации без скриптов платформ. Видео перекодированы. Субтитры и переводы подготовлены по записи выступления.
+PDF сохранены без изменений. В TON.Vote доступны английский текст предложения и состояние контракта. HTML содержит текст и доступные иллюстрации без скриптов платформ. Видео перекодированы. Субтитры и переводы подготовлены по записи выступления.
 
-Compare the publisher’s link with the archived copy. Images link back to their source publication. The PDF retains its original bytes. HTML is sanitized and video is transcoded. The profile date is the capture date. All dates use UTC.
+Compare the publisher’s link with the archived copy. Images link back to their source publication. PDFs retain their original bytes. TON.Vote includes the English proposal and contract state. HTML is sanitized and video is transcoded. The profile date is the capture date. All dates use UTC.
 
 [Статьи и посты · SHA-256](archive/sources/SHA256SUMS) · [Видео · SHA-256](archive/video/SHA256SUMS) · [JSON](archive/sources/manifest.json)
 
@@ -15,6 +15,13 @@ Compare the publisher’s link with the archived copy. Images link back to their
 | Материал / Item | Источник / Original | Копия / Copy |
 |---|---|---|
 | 2025-01-22 · TON Ecosystem · 2024 Year-End Report | [Google](https://storage.googleapis.com/ton-strapi/TON_in_2024_92c6d5e1d5/TON_in_2024_92c6d5e1d5.pdf) · [Wayback Machine](https://web.archive.org/web/20250123162939id_/https://storage.googleapis.com/ton-strapi/TON_in_2024_92c6d5e1d5/TON_in_2024_92c6d5e1d5.pdf) | [PDF](https://attikusfinch.github.io/SBT-research/archive/sources/TON_in_2024_92c6d5e1d5.pdf) · [GitHub](https://github.com/attikusfinch/SBT-research/blob/main/archive/sources/TON_in_2024_92c6d5e1d5.pdf) |
+| 2023-11-16 · The Open League · TON Gateway | [Google](https://drive.google.com/file/d/1gKuzQJjoC1sfsbY1GNTvNWeg1Eya5ua3/view) | [PDF](https://attikusfinch.github.io/SBT-research/archive/sources/Open-League-Gateway.pdf) · [GitHub](https://github.com/attikusfinch/SBT-research/blob/main/archive/sources/Open-League-Gateway.pdf) |
+
+## TON.Vote
+
+| Материал / Item | Источник / Original | Копия / Copy |
+|---|---|---|
+| 2023-11-20 · The Open League · Community Proposal | [TON.Vote](https://ton.vote/EQCb8dxevgHhBnsTodJKXaCrafplHzAHf1V2Adj0GVlhA5xI/proposal/EQA5eyWDAAegbL5Ay1CfelGG3yY9Ow7bgpfocTV6KDt9zeIl) · [Tonviewer](https://tonviewer.com/EQA5eyWDAAegbL5Ay1CfelGG3yY9Ow7bgpfocTV6KDt9zeIl) · [TonAPI](https://tonapi.io/v2/blockchain/accounts/0:397b25830007a06cbe40cb509f7a5186df263d3b0edb8297e871357a283b7dcd) | [TXT](https://attikusfinch.github.io/SBT-research/archive/sources/The-Open-League-vote.txt) · [JSON](https://attikusfinch.github.io/SBT-research/archive/sources/vote-state.json) · [GitHub](https://github.com/attikusfinch/SBT-research/blob/main/archive/sources/The-Open-League-vote.txt) |
 
 ## Видео и расшифровки / Video and transcripts
 
@@ -111,7 +118,7 @@ Compare the publisher’s link with the archived copy. Images link back to their
 | 2026-06-04 · rengev\_crypto/1484 · 👀 TON ID завершает свою работу | [Telegram](https://t.me/rengev_crypto/1484) | [HTML](https://attikusfinch.github.io/SBT-research/archive/sources/rengev-crypto-1484.html) · [IMG 1](https://attikusfinch.github.io/SBT-research/archive/sources/media/d5c24e2017192e4308.jpg) · [GitHub](https://github.com/attikusfinch/SBT-research/blob/main/archive/sources/rengev-crypto-1484.html) |
 | 2026-07-09 · toncommunitychannel/1196 · Ethena Points: claim your rewards in $ENA | [Telegram](https://t.me/toncommunitychannel/1196) | [HTML](https://attikusfinch.github.io/SBT-research/archive/sources/toncommunitychannel-1196.html) · [IMG 1](https://attikusfinch.github.io/SBT-research/archive/sources/media/78d27f41601fc23b51.jpg) · [GitHub](https://github.com/attikusfinch/SBT-research/blob/main/archive/sources/toncommunitychannel-1196.html) |
 
-## PDF · SHA-256
+## TON in 2024 · SHA-256
 
 `8295e9054599b62705f3eb4e4d1afcd30902e72aba971b13a4e27b9bc8cceb6a`
 

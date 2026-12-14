@@ -8,6 +8,15 @@
 
 Реестр успешных запросов охватывает 78 291 отправителя и 226 594 клейма. Разницу в 162 записи объясняют 151 бейдж без указанного адреса владельца и 11 выпусков в тестовых коллекциях. Отправитель запроса и получатель бейджа могут различаться.
 
+Для [итоговой таблицы](final/TON-SBT-Data.xlsx) пересчитали успешные клеймы по отправителям из wallet-transaction-ledger.csv.gz и сверили с debits-by-sender.csv. Четыре дополнительных выпуска на другой адрес изменили значения у шести отправителей. Всего подтверждён 51 случай несовпадения отправителя с получателем. Повторные клеймы есть у 27 097 адресов. Первичные выгрузки по кошелькам не публикуются.
+
+При наличии исходных файлов запустите [проверку](site/verify_snapshot.py) командой `python site/verify_snapshot.py "Полный расчёт расходов на клеймы.zip" sbt_owner_collections.sqlite`. Она сверяет Excel с реестром транзакций и проверяет всех получателей New Year в исходной базе по адресу коллекции. Контрольные суммы SHA-256 входов приведены для сверки версий.
+
+| Файл | SHA-256 |
+|---|---|
+| Полный расчёт расходов на клеймы.zip | `73557208d6e091c16bd73d76e802df574d3776549f7974ed9a1ec509da42aafc` |
+| sbt_owner_collections.sqlite | `cf8d44d5e8cd902b68f32b62b63af6c0a8f50c3324c694eec729dca44ed10b20` |
+
 ## Архив источников
 
 **[PROOF.md · Оригиналы и копии](PROOF.md)** · [Сверить на сайте](https://attikusfinch.github.io/SBT-research/archive/sources/proof.html) · [Отчёт TON за 2024 год · PDF](archive/sources/TON_in_2024_92c6d5e1d5.pdf)
@@ -15,7 +24,7 @@
 [Заявления Джека Бута](https://attikusfinch.github.io/SBT-research/timeline.html?lang=ru&view=jack#events) · [Годовой отчёт в хронологии](https://attikusfinch.github.io/SBT-research/timeline.html?lang=ru#report-2024)
 
 
-[57 источников, включая PDF, статьи и посты Telegram и X](https://attikusfinch.github.io/SBT-research/archive/sources/index.html) · [ZIP для чтения без интернета](https://attikusfinch.github.io/SBT-research/archive/sources.zip) · [Реестр источников](archive/sources/manifest.json) · [Контрольные суммы](archive/sources/SHA256SUMS)
+[59 источников, включая PDF, статьи и посты Telegram и X](https://attikusfinch.github.io/SBT-research/archive/sources/index.html) · [ZIP для чтения без интернета](https://attikusfinch.github.io/SBT-research/archive/sources.zip) · [Реестр источников](archive/sources/manifest.json) · [Контрольные суммы](archive/sources/SHA256SUMS)
 
 Снимок от 14 декабря 2026 года. В архиве сохранены исходные тексты, время публикации в UTC, ссылки и иллюстрации. Служебная разметка, сценарии, счётчики и элементы навигации удалены. Видео хранятся отдельно. После распаковки откройте index.html. Для обновления таблицы, контрольных сумм и ZIP после добавления материалов в реестр запустите `python site/build_proof.py`. В манифесте указаны SHA-256 полученных HTML и текста публикаций без пробельных символов. В SHA256SUMS приведены контрольные суммы распространяемых копий.
 
@@ -35,9 +44,11 @@
 
 [Отдельная страница cSBT](https://attikusfinch.github.io/SBT-research/csbt.html?lang=ru) показывает 3 575 525 адресов и 18 365 202 пары из 3 811 коллекций. В реестре нет метки типа токена, 225 794 пары совпали с ончейн-выборкой. Ещё 256 пар, найденных только в ончейн-срезе, в раздел cSBT не включены.
 
+В [TON Helsinki Meetup 5](https://tonviewer.com/EQDaWdROvfQwggeZBA4a8plcZkv_3S10Qo-cM0OReLG_lGtw) у 1 636 адресов в архиве Getgems видны 1 170 записей только с типом SyntheticSbt, 411 только с SbtItem и 55 пар с обоими типами. Все 466 адресов с ончейн-бейджем есть в реестре. Для сверки группировали по адресу владельца и контракту коллекции, исключали сожжённые предметы. Доли одной коллекции нельзя переносить на весь набор.
+
 В реестре cSBT кандидаты на проверку отмечены по названию и числу владельцев. Полная выборка открыта по умолчанию. Исключение этих 53 коллекций убирает 77 пар и 7 адресов. Статус active и баланс относятся к моменту запроса. Пропущенные ответы не приравнены к нулю.
 
-Для локальной сборки site/export_csbt.py принимает три файла по порядку. Это сверенная база sbt_verified.sqlite, ZIP с csbt-balances.csv и HTML карты активации. Данные по отправителям ончейн-запросов проверяет отдельный site/check_claimers.py по cohort_wallet_interactions.json.gz и onchain_activity.html. Нужны Python 3.11+ и NumPy. Скрипт проверяет контрольные значения среза. В site/csbt-data.js попадают агрегаты и обезличенная структура сетей. Исходные записи балансов и данные отдельных переводов не публикуются.
+Для локальной сборки site/export_csbt.py принимает три файла по порядку. Это сверенная база sbt_verified.sqlite, ZIP с csbt-balances.csv и HTML карты активации. Данные по отправителям ончейн-запросов проверяет отдельный site/check_claimers.py по cohort_wallet_interactions.json.gz и onchain_activity.html. Нужны Python 3.11+ и NumPy. Скрипт проверяет контрольные значения среза. Агрегаты записываются в site/csbt-data.js, обезличенная структура сетей для страницы On-chain — в site/activation-data.js. Исходные записи балансов и данные отдельных переводов не публикуются.
 
 ## Как пользоваться данными
 
@@ -76,7 +87,7 @@
 
 - [Junior Pilot](https://t.me/gram/1199). Пять отправителей, комментарий «Thank You Open League Believers.». Каждый перевод составил 10 TON. В объявлении за 22 марта указано 16 222 TON, а в реестре за тот день — 16 190 TON. Причина разницы в 32 TON неизвестна. 28 марта отправили ещё 1 230 TON. Обе даты вошли в итог 17 420 TON.
 - [Degen и Normie](https://t.me/gram/1695). У 2 378 переводов есть комментарий «Bravo, Degens! The Open League». Среди получателей 416 адресов получили два перевода. В блокчейне 1 962 разных адреса, в итогах TON — 1 947. Причина разницы в 15 адресов неизвестна. Для Normie число адресов совпадает. [Условия сезона](https://gramnews.org/ton-blog/open-league-season-6-recap) требовали для Normie бейдж, операции в двух приложениях и минимум 8 баллов.
-- [New Year](https://t.me/gram/1777). В 24 пакетных транзакциях за 25 декабря с 01:52 до 03:09 UTC нет текста. Связь с кампанией предполагается по общему отправителю с Degen и Normie, дате и точному совпадению числа получателей с объявлением. [Начало](https://tonviewer.com/transaction/1897c12a5a4bd16f4686c740853fc5bb931a51e605358d10327cc692aed9483d) и [конец](https://tonviewer.com/transaction/d1fb1ba707aba9bbdabba24dbee063fbb2d07971902d6f8570faa45da08c473e) серии.
+- [New Year](https://t.me/gram/1777). В 24 пакетных транзакциях за 25 декабря с 01:52 до 03:09 UTC нет текста. Отправитель также платил участникам Degen и Normie. За 25 декабря у него ровно 5 962 исходящих сообщения, число получателей и дата совпадают с объявлением. Все 5 962 адреса есть в реестре [The Open League New Year Airdrop](https://tonviewer.com/EQD-uS9BkGNzZrBKYN-LPKQkGCz2oyIsVQmId4xZhbo4dves) из 499 420 адресов. У 696 из них в срезе есть и отдельный ончейн-бейдж. Это сильное подтверждение связи с кампанией. Снимок реестра сделан позднее выплат, а публикация не содержит ведомости сумм по адресам. [Начало](https://tonviewer.com/transaction/1897c12a5a4bd16f4686c740853fc5bb931a51e605358d10327cc692aed9483d) и [конец](https://tonviewer.com/transaction/d1fb1ba707aba9bbdabba24dbee063fbb2d07971902d6f8570faa45da08c473e) серии.
 
 [Скрипт сверки](draft/scripts/league_payments.py) запускается командой `python draft/scripts/league_payments.py` с Python 3.10+ и requests. Он пересчитывает сводку из локальных CSV. Флаг `--refresh` обновляет реестры из TON Center и курсы из CoinMarketCap. Хеши сообщений, суммы, получателей и транзакции отправки дополнительно сверили с TonAPI.
 

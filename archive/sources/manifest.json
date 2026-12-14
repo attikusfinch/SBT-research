@@ -916,6 +916,38 @@
       "source_html_sha256": "055af97e1a2cc6111ffaaf1078321fb88030f15a617e23211370f07fb87ed4bf",
       "body_text_sha256": "0af1ad5b4fcb4cdd0b784dcdd9fdc143aac99fda17373c5089e6f203c85f40da",
       "captured": "2026-12-14"
+    },
+    {
+      "type": "pdf",
+      "file": "Open-League-Gateway.pdf",
+      "source": "https://drive.google.com/file/d/1gKuzQJjoC1sfsbY1GNTvNWeg1Eya5ua3/view",
+      "other_sources": {},
+      "author": "Jack Booth",
+      "title": "The Open League · TON Gateway",
+      "language": "en",
+      "published": "2023-11-16",
+      "images": [],
+      "video": null,
+      "sha256": "4126edd08d8990aed8602222211d8e02f425928774d469f19c38e571c2de6de6"
+    },
+    {
+      "type": "proposal",
+      "file": "The-Open-League-vote.txt",
+      "source": "https://ton.vote/EQCb8dxevgHhBnsTodJKXaCrafplHzAHf1V2Adj0GVlhA5xI/proposal/EQA5eyWDAAegbL5Ay1CfelGG3yY9Ow7bgpfocTV6KDt9zeIl",
+      "other_sources": {
+        "Tonviewer": "https://tonviewer.com/EQA5eyWDAAegbL5Ay1CfelGG3yY9Ow7bgpfocTV6KDt9zeIl",
+        "TonAPI": "https://tonapi.io/v2/blockchain/accounts/0:397b25830007a06cbe40cb509f7a5186df263d3b0edb8297e871357a283b7dcd"
+      },
+      "author": "TON.Vote",
+      "title": "The Open League · Community Proposal",
+      "language": "en",
+      "published": "2023-11-20",
+      "images": [],
+      "video": null,
+      "sha256": "8efc4257aba1bf3bf004adb2a5efdb63726cb2cd079fac19717cb86a9e01650a",
+      "state_file": "vote-state.json",
+      "state_sha256": "3954dd614c9dd23c9fa95af255b049459e9bb2c7008cdfa8b01a45c748c370f7",
+      "extraction": "English description from the proposal contract data (BOC). The text includes the original video markup."
     }
   ]
 }

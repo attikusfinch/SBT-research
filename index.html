@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="site/favicon.svg">
   <link rel="preload" as="image" href="site/ton.webp">
-  <link rel="stylesheet" href="site/landing.css?v=20261214i">
+  <link rel="stylesheet" href="site/landing.css?v=20261214j">
   <link rel="stylesheet" href="site/catalog.css?v=20261214f">
   <script defer src="site/landing.js?v=20261214g"></script>
   <script defer src="site/catalog-data.js?v=20261214f"></script>
@@ -20,7 +20,7 @@
   <script defer src="site/activation-data.js?v=20261214a"></script>
   <script defer src="site/activation.js?v=20261214a"></script>
   <script defer src="site/activity-data.js?v=20261214a"></script>
-  <script defer src="site/activity-chart.js?v=20261214a"></script>
+  <script defer src="site/activity-chart.js?v=20261214b"></script>
 </head>
 <body id="overview">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -80,14 +80,14 @@
       <div class="activity-head">
         <div>
           <h2 data-ru="Активность кошельков">Wallet activity</h2>
-          <p data-ru="Активность вне клеймов SBT — до начала охоты, между клеймами и долго после окончания эпохи.">Activity beyond SBT claims — before the hunt, between claims and long after the era ended.</p>
+          <p data-ru="Здесь смотрим на 78 291 отправителя запросов на выпуск SBT. Учитываем другие операции до, между и после клеймов.">We track 78,291 addresses that requested SBTs and examine other activity before, between and after claims.</p>
         </div>
         <a class="link" href="final/TON-SBT-Data.xlsx" download><span data-ru="Данные по адресам">Wallet data in Excel</span><svg><use href="#down"/></svg></a>
       </div>
       <div class="act-kpis">
         <div>
           <div class="act-kpi" data-ru="78 285">78,285</div>
-          <p data-ru="100% были активны вне клеймов ещё до своего первого клейма">had non-claim activity before their first claim · 100%</p>
+          <p data-ru="из 78 291 адреса имели другие операции до первого клейма · 99,99%">of 78,291 addresses had other activity before the first claim · 99.99%</p>
         </div>
         <div>
           <div class="act-kpi" data-ru="15 523">15,523</div>
@@ -107,7 +107,7 @@
           <div class="panel-head">
             <h3 data-ru="Динамика по месяцам">Monthly dynamics</h3>
             <ul class="legend">
-              <li><i style="--c:#e5484d"></i><span data-ru="Клеймы SBT">SBT claims</span></li>
+              <li><i style="--c:#e5484d"></i><span data-ru="Сообщения о клеймах">Claim messages</span></li>
               <li><i style="--c:#3fb68b"></i><span data-ru="Исходящие не-клейм">Outgoing non-claim</span></li>
               <li><i style="--c:#4f8ff7"></i><span data-ru="Входящие plain TON">Incoming plain TON</span></li>
               <li><i style="--c:#8b93a7"></i><span data-ru="Уведомления/прочие">Notifications / other</span></li>
@@ -150,7 +150,7 @@
           <div class="act-tablewrap">
             <table class="act-table">
               <thead><tr>
-                <th data-ru="Период">Period</th><th data-ru="Всего">Total</th><th data-ru="Клеймы SBT">SBT claims</th><th data-ru="Исходящие*">Outgoing*</th><th data-ru="Входящие plain">Incoming plain</th><th data-ru="Уведомления">Notifications</th>
+                <th data-ru="Период">Period</th><th data-ru="Всего">Total</th><th data-ru="Сообщения о клеймах">Claim messages</th><th data-ru="Исходящие*">Outgoing*</th><th data-ru="Входящие plain">Incoming plain</th><th data-ru="Уведомления">Notifications</th>
               </tr></thead>
               <tbody>
                 <tr><td data-ru="До первого клейма">Before first claim</td><td>29 032 413</td><td>40 457</td><td>13 444 351</td><td>13 619 786</td><td>1 833 942</td></tr>
@@ -207,7 +207,7 @@
       <div class="wrap split">
         <div>
           <h2 data-ru="Сети активации">Activation networks</h2>
-          <p data-ru="На отдельной карте 1 884 сети объединяют 4 821 адрес. В исходной карте указано 35 823 успешных клейма. В полном реестре нашли 4 819 адресов с карты, из них у 1 076 есть 50 и более коллекций.">A separate map groups 4,821 addresses into 1,884 networks and reports 35,823 successful claims. The full registry includes 4,819 of these addresses, of which 1,076 hold at least 50 collections.</p>
+          <p data-ru="На отдельной карте 1 884 сети объединяют 4 821 адрес. В исходной карте указано 35 823 успешных клейма. В реестре TON Society / TON ID нашли 4 819 адресов с карты, из них у 1 076 есть 50 и более коллекций.">A separate map groups 4,821 addresses into 1,884 networks and reports 35,823 successful claims. The TON Society / TON ID registry includes 4,819 of these addresses, of which 1,076 hold at least 50 collections.</p>
           <p data-ru="Точка обозначает адрес, линия показывает связь при активации. Общий источник средств сам по себе не доказывает фарминг.">Each dot is an address. Lines show activation links. A shared funding source alone does not establish farming.</p>
 
         </div>
@@ -302,7 +302,7 @@
       <article class="split">
         <div>
           <h3>New Year Airdrop</h3>
-          <p data-ru="25 декабря 2024 · 5 962 адреса. В переводах нет комментария. Кампанию определили по отправителю, дате и числу получателей.">25 December 2024 · 5,962 addresses. The transfers had no memo. We matched the campaign by sender, date and recipient count.</p>
+          <p data-ru="25 декабря 2024 · Все 5 962 получателя есть в реестре бейджа New Year. Совпали дата и число награждённых. Отправитель участвовал в выплатах Degen и Normie. В переводах нет комментария.">25 December 2024 · All 5,962 recipients appear in the New Year badge registry. The date and count match the announcement. The sender also paid Degen and Normie recipients. Transfers have no memo.</p>
           <div class="evidence">
             <a class="link" href="final/New-Year-payments.csv" download><span data-ru="Переводы в CSV">Transfers in CSV</span><svg><use href="#down"/></svg></a>
             <a class="link" href="https://t.me/gram/1777" target="_blank" rel="noopener"><span data-ru="Источник">Source</span><svg><use href="#arrow"/></svg></a>

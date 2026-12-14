@@ -14,3 +14,4 @@ archive/sources/media/* binary
 archive/sources.zip binary
 
 archive/sources/*.pdf binary
+archive/sources/*.txt text eol=lf

@@ -11,10 +11,10 @@
   <meta property="og:image" content="https://attikusfinch.github.io/SBT-research/site/share-en.jpg">
   <meta property="og:type" content="website">
   <link rel="icon" href="site/favicon.svg">
-  <link rel="stylesheet" href="site/landing.css?v=20261214i">
+  <link rel="stylesheet" href="site/landing.css?v=20261214j">
   <link rel="stylesheet" href="site/csbt.css?v=20261214g">
   <script defer src="site/csbt-data.js?v=20261214c"></script>
-  <script defer src="site/csbt.js?v=20261214g"></script>
+  <script defer src="site/csbt.js?v=20261214j"></script>
 </head>
 <body id="overview">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -47,7 +47,7 @@
         <div class="hero">
           <div class="copy">
             <h1><span data-ru="Сжатые">Compressed</span> <em>SBT</em></h1>
-            <p class="lead" data-ru="Реестр cSBT учитывает каждый адрес один раз в каждой коллекции.">The cSBT registry counts each address once per collection.</p>
+            <p class="lead" data-ru="Один адрес учитывается один раз в каждой коллекции. Тип бейджа в реестре не указан. Часть записей есть и на странице On-chain SBT.">Each address counts once per collection. The registry omits badge type. Some entries also appear on the On-chain SBT page.</p>
             <div class="actions">
               <a class="button primary" href="#balances"><span data-ru="Балансы">Balances</span><svg><use href="#down"/></svg></a>
               <a class="button secondary" href="index.html#networks" data-ru="Сети активации">Networks</a>
@@ -92,7 +92,9 @@
     </section>
     <section class="wrap chapter" id="method">
       <h2 data-ru="Как мы считали">Method</h2>
-      <p data-ru="Источник — реестр cSBT из 3 811 коллекций. В нём 728 коллекций с одним адресом. У 37 небольших коллекций в названии есть признаки теста, у 16 — шаблонное название. Если их исключить, останется 3 575 518 адресов.">The cSBT registry covers 3,811 collections. Of these, 728 have a single address. We flagged 37 small collections with test terms and 16 with placeholder titles. Excluding them leaves 3,575,518 addresses.</p>
+      <p data-ru="В полном реестре 18 365 202 пары «адрес и коллекция». Из них 225 794 также встречаются в ончейн-каталоге. Складывать итоги страниц нельзя.">The full registry contains 18,365,202 address–collection pairs. Of these, 225,794 also appear in the on-chain catalog. Adding the two page totals would double-count entries.</p>
+      <p data-ru="Пример из архива Getgems по TON Helsinki Meetup 5. Из 1 636 адресов у 1 170 виден только сжатый бейдж, у 411 только ончейн-бейдж, у 55 обе записи. Все 466 адресов с ончейн-бейджем уже учтены в этих 1 636.">For TON Helsinki Meetup 5, the Getgems snapshot shows 1,636 addresses. Of those, 1,170 show only a compressed badge, 411 only an on-chain badge and 55 both records. All 466 on-chain addresses are already included in the 1,636.</p>
+      <p data-ru="Источник — реестр TON Society / TON ID из 3 811 коллекций. В нём 728 коллекций с одним адресом. У 37 небольших коллекций в названии есть признаки теста, у 16 — шаблонное название. Если их исключить, останется 3 575 518 адресов.">The TON Society / TON ID registry covers 3,811 collections. Of these, 728 have a single address. We flagged 37 small collections with test terms and 16 with placeholder titles. Excluding them leaves 3,575,518 addresses.</p>
       <p data-ru="TON Center вернул 2 150 521 запись 14 декабря 2026 года с 08:59 до 09:46 МСК в два приёма. В полном реестре 2 038 331 аккаунт со статусом active, 112 065 uninit и 125 nonexist. Пропуски учитываем отдельно от нулей.">TON Center returned 2,150,521 records on 14 December 2026 in two batches between 08:59 and 09:46 Moscow time. The full registry includes 2,038,331 active, 112,065 uninit and 125 nonexist accounts. Missing records are counted separately from zero balances.</p>
       <p data-ru="Метки проверки ставим только при 10 владельцах или меньше. Ищем слова test, demo, testing, «тест» и шаблоны вроде Activity Title. Малое число владельцев или отсутствие названия не подтверждает тест. При исключении коллекций пересчитываем пары и число оставшихся адресов.">Only collections with up to 10 holders are screened for test, demo, testing, the Russian equivalent and placeholders such as Activity Title. A small audience or missing title alone is inconclusive. Scope changes recalculate pairs and remaining addresses.</p>
     </section>

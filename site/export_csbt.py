@@ -94,5 +94,6 @@ print('net',net,flush=True)
 assert (net['present'],net['heavy'])==(4819,1076)
 assert Counter(c[4] for c in cols)=={'test':37,'placeholder':16,'':3758}
 print('tests',Counter(c[4] for c in cols),flush=True)
-out=dict(views=views,trees=shapes)
+out=dict(views=views)
+(root/'activation-data.js').write_text('window.activationTrees='+json.dumps(shapes,separators=(',',':'))+';\n',encoding='utf8')
 (root/'csbt-data.js').write_text('window.csbtData='+json.dumps(out,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf8')

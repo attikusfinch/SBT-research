@@ -1,4 +1,6 @@
 'use strict';
+// Keep links to the former activation map working after its move.
+if (location.hash === '#activation') location.replace('index.html' + location.search + '#networks');
 const $ = id => document.getElementById(id);
 const {views} = window.csbtData;
 const ru = new URLSearchParams(location.search).get('lang') === 'ru';
