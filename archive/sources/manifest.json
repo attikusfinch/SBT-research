@@ -508,6 +508,41 @@
       "body_text_sha256": "27ab4d3ed8ffa7bde8ac52073afddcc85b7ca39a5784d719bae700a7a1c8e4d8"
     },
     {
+      "type": "pdf",
+      "file": "TON_in_2024_92c6d5e1d5.pdf",
+      "source": "https://storage.googleapis.com/ton-strapi/TON_in_2024_92c6d5e1d5/TON_in_2024_92c6d5e1d5.pdf",
+      "other_sources": {
+        "Wayback Machine": "https://web.archive.org/web/20250123162939id_/https://storage.googleapis.com/ton-strapi/TON_in_2024_92c6d5e1d5/TON_in_2024_92c6d5e1d5.pdf"
+      },
+      "author": "TON",
+      "title": "TON Ecosystem · 2024 Year-End Report",
+      "language": "en",
+      "published": "2025-01-22",
+      "images": [],
+      "video": null,
+      "sha256": "8295e9054599b62705f3eb4e4d1afcd30902e72aba971b13a4e27b9bc8cceb6a",
+      "archive_digest_sha1_base32": "BNCBEBOHAQTPN5EK6YPPYX3WLGJTP333"
+    },
+    {
+      "type": "blog",
+      "file": "report-2024.html",
+      "source": "https://gramnews.org/ton-blog/ton-ecosystem-2024-year-end-report",
+      "other_sources": {
+        "TON Blog": "https://blog.ton.org/ton-ecosystem-2024-year-end-report",
+        "Wayback Machine": "https://web.archive.org/web/20250206195455/https://blog.ton.org/ton-ecosystem-2024-year-end-report"
+      },
+      "author": "TON Society",
+      "title": "TON Ecosystem 2024 Year-End Report",
+      "language": "en",
+      "published": "2025-01-22T17:00:00.000Z",
+      "images": [
+        "media/a1a39060f6edb5bafd.png"
+      ],
+      "video": null,
+      "source_html_sha256": "154fa21110a546b55318c489cd45f6dcfbb34b4336c94e0ee07675193d8116f8",
+      "body_text_sha256": "55e09b3e69820fae870f9d762aa6f632578f5cccad59bdc5cdce1515e0248902"
+    },
+    {
       "type": "blog",
       "file": "sbt-campaigns.html",
       "source": "https://gramnews.org/ton-blog/sbt-campaigns-incentives",
@@ -622,6 +657,38 @@
       "body_text_sha256": "ced77820d68f6d17c784d449145213b763ca59bad8b9dba34be1870574eaaa03"
     },
     {
+      "type": "x",
+      "file": "x-1912515189997531356.html",
+      "source": "https://x.com/jbfxdotme/status/1912515189997531356",
+      "other_sources": {},
+      "author": "Jack Booth · @jbfxdotme",
+      "title": "Builders and badge-based airdrops",
+      "language": "en",
+      "images": [
+        "media/4c0531c565d2a46554.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "799e9c56df01219ca4cc117202a669c288c054d2f983c9b3287fd06ca80599d1",
+      "body_text_sha256": "b4f986e5b3ee0e95451ec2a14bdb5aaf2e78091c76c480abe96e822fc212446e",
+      "published": "2025-04-16T14:35:28+00:00"
+    },
+    {
+      "type": "telegram",
+      "file": "thedailyton-945.html",
+      "source": "https://t.me/thedailyton/945",
+      "other_sources": {},
+      "author": "@thedailyton",
+      "title": "🔥 Rebranding of TON Ecosystem’s social media!",
+      "language": "en",
+      "published": "2025-05-29T16:15:22+00:00",
+      "images": [
+        "media/40cd02a9d93eff63b7.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "acbbb5412127d43b3f9be263a8652afb926719a894ab22f0e9e1ff78e96f4002",
+      "body_text_sha256": "40092e32b7e799f7757bf1f73fd79b6beba2bd959f13be7de2052b8837f4177d"
+    },
+    {
       "type": "blog",
       "file": "channels.html",
       "source": "https://gramnews.org/ton-blog/updated-channels-smarter-communication",
@@ -655,6 +722,156 @@
       "body_text_sha256": "009b5b50da3865cbb798070e8568e3f678d03f48a1375f238b2e5386ccc3a83a"
     },
     {
+      "type": "x",
+      "file": "x-1942600792801960277.html",
+      "source": "https://x.com/TONX_Studio/status/1942600792801960277",
+      "other_sources": {},
+      "author": "TONX · @TONX_Studio",
+      "title": "TON of Alpha · Jack Booth’s role at TON Foundation",
+      "language": "en",
+      "images": [],
+      "video": null,
+      "source_html_sha256": "f1def6b5a6eddfd38454bded07951090629b602dd5734b6994724df02fec6d0f",
+      "body_text_sha256": "a8619c4f15d142b83f89bdd49d01f8e100f74922041044164734f4ef8781dbd5",
+      "published": "2025-07-08T15:04:55+00:00"
+    },
+    {
+      "type": "telegram",
+      "file": "tonipclub-45.html",
+      "source": "https://t.me/tonipclub/45",
+      "other_sources": {},
+      "author": "@tonipclub",
+      "title": "Some personal and positive news, A few weeks ago I resigned from TON Foundation and as of today will become CEO of @Mint the premium…",
+      "language": "en",
+      "published": "2025-10-07T21:23:51+00:00",
+      "images": [],
+      "video": null,
+      "source_html_sha256": "e91ea019f8515f1c162691f4296f98b64301a9d75474eeb17e672c2ef3c20119",
+      "body_text_sha256": "7f1e93b7d97d4a2cd3cbb28c19e10f8942600661a3043334541e59f3e881d386"
+    },
+    {
+      "type": "x",
+      "file": "x-1975676325290778940.html",
+      "source": "https://x.com/jbfxdotme/status/1975676325290778940",
+      "other_sources": {},
+      "author": "Jack Booth · @jbfxdotme",
+      "title": "Leaving TON Foundation and joining Mint",
+      "language": "en",
+      "images": [
+        "media/0bd2bf3933a1ae567a.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "1f13179bed891974279ef794d92f6839e3556b1f72bbaefe9a357b6598e81c70",
+      "body_text_sha256": "4e75002d79a44b35fa496a9db4191596f7da70f3fa576e3af8c443dfef2cb6bd",
+      "published": "2025-10-07T21:35:16+00:00"
+    },
+    {
+      "type": "x",
+      "file": "x-1975676330017497592.html",
+      "source": "https://x.com/jbfxdotme/status/1975676330017497592",
+      "other_sources": {},
+      "author": "Jack Booth · @jbfxdotme",
+      "title": "Personal Telegram channel",
+      "language": "en",
+      "images": [],
+      "video": null,
+      "source_html_sha256": "d15460b8c07e2284d7eed837c1ba56bf1b0fe0a9f5a3090f7c7d02c12f0d1f05",
+      "body_text_sha256": "968288757e04251ed64432abba6b8b2068d01b19c247ed6ad398263ab4235bdd",
+      "published": "2025-10-07T21:35:18+00:00"
+    },
+    {
+      "type": "telegram",
+      "file": "tonipclub-58.html",
+      "source": "https://t.me/tonipclub/58",
+      "other_sources": {},
+      "author": "@tonipclub",
+      "title": "As part of the team that built the SBT platform with TON Society.",
+      "language": "en",
+      "published": "2025-10-25T11:57:15+00:00",
+      "images": [
+        "media/3ccb7884854b4d2306.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "d693bbaacc403b5274e01d111c90f62ffe0da2dcd9886dc50c6e7be54862fe9b",
+      "body_text_sha256": "0dbcb62248f547db229da5f8e86c30da3e971febbc0fbdb91b04ed6dee8cf33d"
+    },
+    {
+      "type": "telegraph",
+      "file": "mint-rules.html",
+      "source": "https://telegra.ph/Snoop-x-BAYC-Avatars-on-Mint-10-29",
+      "other_sources": {},
+      "author": "Mint",
+      "title": "Snoop × BAYC Avatars on Mint",
+      "language": "en",
+      "images": [],
+      "video": null,
+      "source_html_sha256": "b50c3044905c65f661af03979feee1019cd7870c2e73e6419a1d9db45afdd978",
+      "body_text_sha256": "3e3067cae469c4d5bca89e1471d41fb164c601df7fc89c000a5753be2d22010c",
+      "published": "2025-10-29T20:04:14Z"
+    },
+    {
+      "type": "x",
+      "file": "x-1983638003915309249.html",
+      "source": "https://x.com/mintontg/status/1983638003915309249",
+      "other_sources": {
+        "Mint rules": "https://telegra.ph/Snoop-x-BAYC-Avatars-on-Mint-10-29"
+      },
+      "author": "Mint · @mintontg",
+      "title": "Snoop × BAYC · Whitelist announcement",
+      "language": "en",
+      "images": [],
+      "video": null,
+      "source_html_sha256": "6c58f8c503f3eb989e0cc0eb8705b5463270d1a31dbf476e1cc572036fc51637",
+      "body_text_sha256": "9dfc8061f945afdaf7c65c7bf76aea398085fc5f679b3dce7c2fa06d3bfbd4bb",
+      "published": "2025-10-29T20:52:09+00:00"
+    },
+    {
+      "type": "x",
+      "file": "x-1983641031187841385.html",
+      "source": "https://x.com/jbfxdotme/status/1983641031187841385",
+      "other_sources": {},
+      "author": "Jack Booth · @jbfxdotme",
+      "title": "Daily whitelist draw for TON SBT holders",
+      "language": "en",
+      "images": [],
+      "video": null,
+      "source_html_sha256": "00b75b5d0bfd58d8d5a7744e6f51c0c9f6e5a1f27b84ccfd17b0a3f29b6e10d6",
+      "body_text_sha256": "a60d8214f7585a3ec3b44f35ce972eea3785048c992dab00f2f4340ac5ccbaa9",
+      "published": "2025-10-29T21:04:10+00:00"
+    },
+    {
+      "type": "x",
+      "file": "x-2060335218980982995.html",
+      "source": "https://x.com/jbfxdotme/status/2060335218980982995",
+      "other_sources": {},
+      "author": "Jack Booth · @jbfxdotme",
+      "title": "Outcome badges",
+      "language": "en",
+      "images": [
+        "media/0ab07e909cfdd0b03d.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "67189680f0e41cbc531a894baa6b64d3b29a608f43ded45a9a806cf37b9797ef",
+      "body_text_sha256": "e1168cc61253b844485782ae4d01b718ba68fdfc6aa9ebea435f64217a9bd5b6",
+      "published": "2026-05-29T12:19:30+00:00"
+    },
+    {
+      "type": "telegram",
+      "file": "tonipclub-66.html",
+      "source": "https://t.me/tonipclub/66",
+      "other_sources": {},
+      "author": "@tonipclub",
+      "title": "Started working with a prediction market on Hyperliquid.",
+      "language": "en",
+      "published": "2026-05-29T13:09:43+00:00",
+      "images": [
+        "media/506cbfc197a2e64a32.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "952bb41bf9486c62f9fabb7008d53ed93731f4173570c7d6711b470b0555d85c",
+      "body_text_sha256": "779c1d636c9b1e6c3dc3e13c0274a2aab1a855c6234bcd1fa2f5548df4d89ef4"
+    },
+    {
       "type": "telegram",
       "file": "rengev-crypto-1484.html",
       "source": "https://t.me/rengev_crypto/1484",
@@ -685,6 +902,20 @@
       "video": null,
       "source_html_sha256": "c0ba2c71ffa6fc7006c8a89bbf863c3b52032cec8675ba15453aed23133b8b1a",
       "body_text_sha256": "05b3ebf271270f4638a371cc36e91e789fb6b02f4c944b4a8a3c63746628253a"
+    },
+    {
+      "type": "profile",
+      "file": "jack-bio.html",
+      "source": "https://x.com/jbfxdotme",
+      "other_sources": {},
+      "author": "Jack Booth · @jbfxdotme",
+      "title": "X profile · TON Community and TON Society",
+      "language": "en",
+      "images": [],
+      "video": null,
+      "source_html_sha256": "055af97e1a2cc6111ffaaf1078321fb88030f15a617e23211370f07fb87ed4bf",
+      "body_text_sha256": "0af1ad5b4fcb4cdd0b784dcdd9fdc143aac99fda17373c5089e6f203c85f40da",
+      "captured": "2026-12-14"
     }
   ]
 }

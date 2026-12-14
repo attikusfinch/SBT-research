@@ -12,3 +12,5 @@ archive/sources/*.json text eol=lf
 archive/sources/SHA256SUMS text eol=lf
 archive/sources/media/* binary
 archive/sources.zip binary
+
+archive/sources/*.pdf binary

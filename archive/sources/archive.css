@@ -28,3 +28,10 @@ aside{margin:20px 0;padding-left:16px;border-left:2px solid #ffc379;color:#ffe1b
 .scroll{overflow:auto}table{border-collapse:collapse;min-width:680px;font-size:15px}td,th{border:1px solid var(--line);padding:10px;text-align:left}
 @media(max-width:600px){body{padding:0 17px;font-size:16px}header,footer{gap:10px 14px}header a:first-child{width:100%}.row{grid-template-columns:1fr;gap:5px}header,article,section{margin-bottom:24px}.tg>img{max-width:100%}}
 @media print{body{max-width:none}header,footer{display:none}body,article,main,p,a,li,small,b,strong,.tg,h1,h2,h3,.meta,time{color:black;background:white}img{max-height:65vh;break-inside:avoid}}
+
+.jump{display:flex;flex-wrap:wrap;gap:8px}
+.jump a{padding:6px 13px;border-radius:20px;background:#162a42;font-size:15px}
+.item{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;padding:20px 0}
+.item b{grid-column:1/-1;font-weight:550}
+.item small{display:block;margin-bottom:4px}
+@media(max-width:520px){.item{grid-template-columns:1fr;gap:10px}.item small{display:block;margin:0}}
