@@ -5,3 +5,10 @@ archive/video/*.mp4 binary
 archive/video/*.jpg binary
 archive/video/*.vtt text eol=lf
 archive/video/SHA256SUMS text eol=lf
+
+archive/sources/*.html text eol=lf
+archive/sources/*.css text eol=lf
+archive/sources/*.json text eol=lf
+archive/sources/SHA256SUMS text eol=lf
+archive/sources/media/* binary
+archive/sources.zip binary

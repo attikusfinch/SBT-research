@@ -38,6 +38,7 @@ function selectMode(mode, save=false) {
   if (!modes.some(button=>button.dataset.mode===mode)) mode='all';
   for (const button of modes) button.setAttribute('aria-pressed',button.dataset.mode===mode);
   for (const event of events) event.hidden=mode!=='all'&&!event.dataset.topics.split(' ').includes(mode);
+  $('society-note').hidden=mode!=='society';
   const count=events.filter(event=>!event.hidden).length;
   $('counter').textContent=t('Events','Событий')+' · '+count+' / '+events.length;
   if(save){

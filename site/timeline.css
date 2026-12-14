@@ -8,9 +8,7 @@
 .route a:before,.route a:after{content:"";position:absolute;top:34px}
 .route a:before{height:2px;width:100%;background:var(--blue)}
 .route a:last-child:before{display:none}
-.route a:nth-child(3):before{background:none;border-top:2px dashed #6386a8}
 .route a:after{background:var(--blue);border-radius:50%;width:10px;height:10px;top:30px;box-shadow:0 0 0 4px var(--base)}
-.route a:last-child:after{background:var(--base);border:2px solid var(--sky);width:7px;height:7px}
 .route b{font-size:clamp(17px,1.6vw,22px);font-weight:500;color:var(--ink)}
 .route a:hover b,.when a:hover{color:var(--sky)}
 .route small{font-size:14px;line-height:20px;letter-spacing:.04em;font-variant-numeric:tabular-nums}
@@ -51,7 +49,6 @@ article[data-topics~=diff] .entry:before{background:#ffc379}
  .route{display:flex;flex-direction:column;margin-top:28px}
  .route a{display:flex;align-items:center;gap:10px;padding:0 0 18px 24px}
  .route a:before,.route a:nth-child(3):before{top:13px;left:4px;height:100%;width:2px;border:0}
- .route a:nth-child(3):before{border-left:2px dashed #6386a8}
  .route a:after,.route a:last-child:after{top:8px;left:0}
  .route small{min-width:76px}
  .route b{font-size:16px}
@@ -78,3 +75,13 @@ article[data-topics~=diff] .entry:before{background:#ffc379}
   .archive-list>div{grid-template-columns:auto 1fr;gap:8px 24px}
   .archive-list a:first-child{grid-column:1/-1}
 }
+
+.source-links{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px;color:var(--sky);margin:0 0 16px}
+.source-links a:hover{text-decoration:underline;text-underline-offset:4px}
+#society-note{padding:24px 0;border-bottom:1px solid var(--edge)}
+#society-note b{font-size:21px;font-weight:500;color:var(--sky)}
+#society-note p{color:var(--secondary);max-width:76ch;margin-top:8px;font-size:17px}
+.refs .pair{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.refs .pair a:last-child{padding-left:10px;border-left:1px solid #34506b;color:#adbed3;font-size:14px}
+.refs .pair a:last-child:after{content:none}
+@media(max-width:720px){.refs .pair{gap:6px}.refs .pair a:last-child{padding-left:7px}.source-links{margin-top:0}#society-note p{font-size:16px}}

@@ -8,13 +8,21 @@
 
 Реестр успешных запросов охватывает 78 291 отправителя и 226 594 клейма. Разницу в 162 записи объясняют 151 бейдж без указанного адреса владельца и 11 выпусков в тестовых коллекциях. Отправитель запроса и получатель бейджа могут различаться.
 
+## Архив статей и постов
+
+[10 статей и 32 публикации Telegram](https://attikusfinch.github.io/SBT-research/archive/sources/index.html) · [ZIP для чтения без интернета](https://attikusfinch.github.io/SBT-research/archive/sources.zip) · [Реестр источников](archive/sources/manifest.json) · [Контрольные суммы](archive/sources/SHA256SUMS)
+
+Снимок от 14 декабря 2026 года. В архиве сохранены исходные тексты, время публикации в UTC, ссылки и иллюстрации. Служебная разметка, сценарии, счётчики и элементы навигации удалены. Видео хранятся отдельно. После распаковки откройте index.html. В манифесте указаны SHA-256 полученных HTML и текста публикаций без пробельных символов. В SHA256SUMS приведены контрольные суммы распространяемых копий.
+
+[TON Society после объявления о независимости](https://attikusfinch.github.io/SBT-research/timeline.html?lang=ru&view=society#events). В совместном описании Society DAO за TON Society закреплена работа с сообществом. В изученных источниках не найдено подтверждений передачи обязательств по XP или ликвидации организации. Сообщения о работе TON ID приведены с указанием источника.
+
 ## Видеоархив
 
 [Смотреть на сайте](https://attikusfinch.github.io/SBT-research/timeline.html?lang=ru#sources) · [Источники и файлы](archive/video/README.md) · [Контрольные суммы SHA-256](archive/video/SHA256SUMS)
 
 ## Хронология и ончейн-каталог
 
-[Заявления о SBT и XP](https://attikusfinch.github.io/SBT-research/timeline.html?lang=ru) собраны в 14 этапов. Для проверки доступны [расхождения](https://attikusfinch.github.io/SBT-research/timeline.html?lang=ru&view=diff#events) и [события с публикациями Telegram](https://attikusfinch.github.io/SBT-research/timeline.html?lang=ru&view=tg#events). Дата 31 марта 2025 года взята из предложения TON.Vote. Реализация обмена и остаток XP по этим источникам не установлены.
+[Заявления о SBT и XP](https://attikusfinch.github.io/SBT-research/timeline.html?lang=ru) собраны в хронологию из 21 события. Для проверки доступны [расхождения](https://attikusfinch.github.io/SBT-research/timeline.html?lang=ru&view=diff#events) и [события с публикациями Telegram](https://attikusfinch.github.io/SBT-research/timeline.html?lang=ru&view=tg#events). Сроки из предложений приведены внутри самих заявлений. Реализация обмена и остаток XP по этим источникам не установлены.
 
 [Ончейн-каталог](https://attikusfinch.github.io/SBT-research/index.html?lang=ru#catalog) содержит 1 817 коллекций с известными владельцами. Для генерации site/catalog-data.js запустите site/export_catalog.py с путём к sbt_verified.sqlite. Учитываются только пары с society_tokens > 0. Метки возможных тестов зависят от названия и охвата именно в этой выборке.
 

@@ -1,0 +1,30 @@
+:root{color-scheme:dark;--blue:#6ecaff;--muted:#a6bad2;--line:#26374e;background:#080e17;color:#f1f6fd;font:17px/1.65 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{max-width:850px;margin:auto;padding:0 24px;overflow-wrap:anywhere}
+a{color:var(--blue);text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+header,footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:20px 0;font-size:15px}
+header{border-bottom:1px solid var(--line);margin-bottom:40px}
+footer{margin:40px 0 16px;border-top:1px solid var(--line)}
+header a:first-child,footer a:first-child{color:white;font-weight:650;margin-right:auto}
+h1,h2,h3,h4{letter-spacing:-.025em;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(30px,4.2vw,46px);margin:.4em 0}
+h1 span,.meta,time,small{color:var(--muted)}
+.origin,.meta,small,time{font-size:15px;font-variant-numeric:tabular-nums}
+article,section{margin-top:40px}
+h2{font-size:1.55rem;margin-top:1.45em}
+h3{font-size:1.28rem}
+h4{font-size:1.1rem}
+p,li,.tg{color:#d1ddec}
+b,strong{color:white}
+img{display:block;width:auto;max-width:100%;height:auto;max-height:1100px;margin:24px auto;border-radius:8px}
+.tg>img{max-height:480px;margin-left:0}
+.row{display:grid;grid-template-columns:125px 1fr;color:inherit;align-items:baseline;border-top:1px solid var(--line);padding:15px 0}
+.row:hover{color:var(--blue);text-decoration:none}
+.row small{display:block;margin-top:4px;font-weight:400}
+.row span{font-weight:600;line-height:1.45}
+aside{margin:20px 0;padding-left:16px;border-left:2px solid #ffc379;color:#ffe1bd}
+.scroll{overflow:auto}table{border-collapse:collapse;min-width:680px;font-size:15px}td,th{border:1px solid var(--line);padding:10px;text-align:left}
+@media(max-width:600px){body{padding:0 17px;font-size:16px}header,footer{gap:10px 14px}header a:first-child{width:100%}.row{grid-template-columns:1fr;gap:5px}header,article,section{margin-bottom:24px}.tg>img{max-width:100%}}
+@media print{body{max-width:none}header,footer{display:none}body,article,main,p,a,li,small,b,strong,.tg,h1,h2,h3,.meta,time{color:black;background:white}img{max-height:65vh;break-inside:avoid}}

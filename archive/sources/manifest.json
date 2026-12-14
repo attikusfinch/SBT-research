@@ -1,0 +1,690 @@
+{
+  "archived": "2026-12-14",
+  "items": [
+    {
+      "type": "telegram",
+      "file": "gram-1065.html",
+      "source": "https://t.me/gram/1065",
+      "other_sources": {},
+      "author": "@gram",
+      "title": "Announcing The Open League on TON.Vote",
+      "language": "en",
+      "published": "2023-11-20T15:33:18+00:00",
+      "images": [],
+      "video": "proposal",
+      "source_html_sha256": "3d26b1b7f46f310e43152e988ce20ed2f4aecceff05d9228d7d31a84ec909405",
+      "body_text_sha256": "66ddcc509433ab3bb8f7bfa41f458700d86b3fe4a234d8e01d69d77300cbcf50"
+    },
+    {
+      "type": "telegram",
+      "file": "toncoin-rus-996.html",
+      "source": "https://t.me/toncoin_rus/996",
+      "other_sources": {},
+      "author": "@toncoin_rus",
+      "title": "Представляем The Open League.",
+      "language": "ru",
+      "published": "2023-11-21T16:45:59+00:00",
+      "images": [],
+      "video": "proposal",
+      "source_html_sha256": "2312a5073cc31ad7e8ab0e30ce75ea940416a37688fad609429347427aa53131",
+      "body_text_sha256": "9f285582dbc3a7c7b7a6bac3f291f80db38f5cd7ef6a4f994f4f3f4c9e8b0959"
+    },
+    {
+      "type": "blog",
+      "file": "pilot.html",
+      "source": "https://web.archive.org/web/20240917194116mp_/https://blog.ton.org/the-open-league-pilot-season-is-now-live",
+      "other_sources": {
+        "TON Blog": "https://blog.ton.org/the-open-league-pilot-season-is-now-live"
+      },
+      "author": "TON Foundation",
+      "title": "The Open League Pilot Season Is Now Live!",
+      "language": "en",
+      "published": "2024-01-29T15:30:00.000Z",
+      "images": [
+        "media/0bc814b9f92fd703cd.png"
+      ],
+      "video": "gateway",
+      "source_html_sha256": "0fc455c7f711e2408d963bf0c03a45744b2fa385ae85da293270f7fe0683b920",
+      "body_text_sha256": "d07847484ff099611ac528766d1f43a518c2d4bdc01c7d74096dc6c051b237cf"
+    },
+    {
+      "type": "telegram",
+      "file": "gram-1138.html",
+      "source": "https://t.me/gram/1138",
+      "other_sources": {},
+      "author": "@gram",
+      "title": "The Open League takes off today",
+      "language": "en",
+      "published": "2024-01-29T16:00:15+00:00",
+      "images": [
+        "media/475e153323e63180a8.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "a93006a653c2842897ddec427e98336af2d63e4609bec1d735096f1ce4153b5c",
+      "body_text_sha256": "173d47be7464e6ea1febb8d1cfbb4de768605e86d88a1fd0bf3c457fb9f1fffc"
+    },
+    {
+      "type": "telegram",
+      "file": "toncoin-rus-1073.html",
+      "source": "https://t.me/toncoin_rus/1073",
+      "other_sources": {},
+      "author": "@toncoin_rus",
+      "title": "The Open League стартует сегодня!",
+      "language": "ru",
+      "published": "2024-01-30T13:04:29+00:00",
+      "images": [
+        "media/475e153323e63180a8.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "a5a1bd89156cadf35678a51dd644fe77bd846146bca2020f9813034b5f1a3db9",
+      "body_text_sha256": "4e451aa7addd94f6e0ee610248b478b253cd9d22880ad87257af5dc7eb4ed5ee"
+    },
+    {
+      "type": "blog",
+      "file": "season-one.html",
+      "source": "https://web.archive.org/web/20240320125215/https://blog.ton.org/april-1st-the-open-league-season-1-115-million-in-toncoin-community-rewards",
+      "other_sources": {
+        "TON Blog": "https://blog.ton.org/april-1st-the-open-league-season-1-115-million-in-toncoin-community-rewards"
+      },
+      "author": "TON Foundation",
+      "title": "April 1st. The Open League Season 1. $115 million in Toncoin community rewards.",
+      "language": "en",
+      "published": "2024-03-19T23:00:00.000Z",
+      "images": [
+        "media/fece041e39cfd2814f.png",
+        "media/ce01107692caf2f369.png",
+        "media/2694b18ffc52c87d77.png"
+      ],
+      "video": null,
+      "source_html_sha256": "1e049a065fcb7121c5cbdff9498961e57c3eaff547658e6605ee1c1ba5bf5423",
+      "body_text_sha256": "e46270df43a311a10819f1c9d9dc40f111911ad7004ac5f3929fdfe9279bd5c4"
+    },
+    {
+      "type": "telegram",
+      "file": "gram-1195.html",
+      "source": "https://t.me/gram/1195",
+      "other_sources": {},
+      "author": "@gram",
+      "title": "The Open League Season 1: $115M for TON Community",
+      "language": "en",
+      "published": "2024-03-20T12:16:04+00:00",
+      "images": [
+        "media/f9116987e85abc0f22.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "c9039124c2738654ab8d21e033b227c323d39ace9164012ca83f518857ced3ae",
+      "body_text_sha256": "bf86a8a80953d71fed508b0028ddb635f36f8cac5b02def14cbf8d13eef96fc3"
+    },
+    {
+      "type": "telegram",
+      "file": "gram-1199.html",
+      "source": "https://t.me/gram/1199",
+      "other_sources": {},
+      "author": "@gram",
+      "title": "The Open League Quests: $70k TON Airdrop",
+      "language": "en",
+      "published": "2024-03-22T16:02:11+00:00",
+      "images": [],
+      "video": "junior-pilot",
+      "source_html_sha256": "a9317fd82e5b0f438ff085e1a28d857389bae775f5d0cbb3a6a79360012d4a9c",
+      "body_text_sha256": "50dc6c4144848d9d2c78dcce10a304fde807f15eeb6585689fc389fc88b343dc"
+    },
+    {
+      "type": "telegram",
+      "file": "gram-1220.html",
+      "source": "https://t.me/gram/1220",
+      "other_sources": {},
+      "author": "@gram",
+      "title": "Open League Season 1 Launches Monday - Here’s how it all works for projects.",
+      "language": "en",
+      "published": "2024-03-30T14:41:39+00:00",
+      "images": [
+        "media/109104e84d79a46f83.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "b21b7f3a5a572a651c08e7cfc9b12aaa4f9d0faf548884469c8880debb48b7b2",
+      "body_text_sha256": "3cb200a8f5d9b79b103760ca5c19b2a0eb8c95700afe5b9e16d4dc8b20a5c670"
+    },
+    {
+      "type": "telegram",
+      "file": "gram-1284.html",
+      "source": "https://t.me/gram/1284",
+      "other_sources": {},
+      "author": "@gram",
+      "title": "The Open League Season 2 Starts Today",
+      "language": "en",
+      "published": "2024-05-01T19:06:45+00:00",
+      "images": [
+        "media/8872703bd67e2809db.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "44c8713622b50b8feb902e42ba5f4bd77ffee664d70ac09577270de5a463a440",
+      "body_text_sha256": "a0ba070b720f9dc802918832513c78fb1f73b50f6fa028b4700c3e7130bfb77e"
+    },
+    {
+      "type": "blog",
+      "file": "season-two-results.html",
+      "source": "https://gramnews.org/ton-blog/tol-season-2-results-just-landed",
+      "other_sources": {
+        "TON Blog": "https://ton.org/en/tol-season-2-results-just-landed",
+        "Wayback Machine": "https://web.archive.org/web/20260208072726/https://ton.org/en/tol-season-2-results-just-landed"
+      },
+      "author": "TON Foundation",
+      "title": "TOL Season 2 Results Just Landed: Two Teams Eliminated!",
+      "language": "en",
+      "published": "2024-05-15T16:00:00.000Z",
+      "images": [
+        "media/20cbbd60613df1a55c.jpg",
+        "media/084ce9c32ca1550c63.png",
+        "media/6fcdea713573898c59.png",
+        "media/a849dbabed6553e918.png"
+      ],
+      "video": null,
+      "source_html_sha256": "65ebb1cede34e21d0248eec1edcd5d8f56129b928357ea7103888c7601c0316a",
+      "body_text_sha256": "e86717c453b3329235896fe1eb47eb9ce2e76040318df91cb9c051c98225ae3b"
+    },
+    {
+      "type": "telegram",
+      "file": "gram-1307.html",
+      "source": "https://t.me/gram/1307",
+      "other_sources": {},
+      "author": "@gram",
+      "title": "Open League Season 2 is done, and S3 has already begun!",
+      "language": "en",
+      "published": "2024-05-15T17:56:30+00:00",
+      "images": [
+        "media/20cbbd60613df1a55c.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "059233fd430e9503bf3ba76294148aaedf74308412950f602617ba2acd4f27b9",
+      "body_text_sha256": "e7f0613ea2c039e95f5961d333b2eaa7a326d4e87b60b1dcec36a87b2a2e55c8"
+    },
+    {
+      "type": "blog",
+      "file": "independence.html",
+      "source": "https://web.archive.org/web/20240822133130/https://blog.ton.org/the-new-mission-for-ton-society",
+      "other_sources": {
+        "TON Blog": "https://blog.ton.org/the-new-mission-for-ton-society"
+      },
+      "author": "TON Society",
+      "title": "The New Mission for TON Society",
+      "language": "en",
+      "published": "2024-08-22T12:00:00.000Z",
+      "images": [
+        "media/44a0a674f56cd91150.png"
+      ],
+      "video": null,
+      "source_html_sha256": "a3c53e19a6f287ec4cec26820b7d474ffaa6c12a117f15f803b5caad2621982f",
+      "body_text_sha256": "d1e976ec22e6fb8edb465170be8fd62e2b8bcfb47351426a8b6914189dd6a297"
+    },
+    {
+      "type": "telegram",
+      "file": "toncommunitychannel-571.html",
+      "source": "https://t.me/toncommunitychannel/571",
+      "other_sources": {},
+      "author": "@toncommunitychannel",
+      "title": "TON Society launches to empower TON Community and further decentralize TON",
+      "language": "en",
+      "published": "2024-08-22T12:13:25+00:00",
+      "images": [],
+      "video": "society-launch",
+      "source_html_sha256": "8de916dd5a45afa73ff797de89b5a12652bd44bcaad2ffdc83114a1c0b10c4c0",
+      "body_text_sha256": "663ed2158633e5aae109bb3f3d20ce937bf4d58153be96c59576dabf2549d62f"
+    },
+    {
+      "type": "telegram",
+      "file": "gram-1470.html",
+      "source": "https://t.me/gram/1470",
+      "other_sources": {},
+      "author": "@gram",
+      "title": "TON Society launches to empower TON Community and further decentralize TON",
+      "language": "en",
+      "published": "2024-08-22T12:13:52+00:00",
+      "images": [],
+      "video": "society-launch",
+      "source_html_sha256": "fa18457566680eadd067a5d25b1d657b612eb21ea79275980cbe943d0b24adda",
+      "body_text_sha256": "663ed2158633e5aae109bb3f3d20ce937bf4d58153be96c59576dabf2549d62f"
+    },
+    {
+      "type": "telegram",
+      "file": "toncoin-rus-1362.html",
+      "source": "https://t.me/toncoin_rus/1362",
+      "other_sources": {},
+      "author": "@toncoin_rus",
+      "title": "Перезапуск TON Society для развития сообщества и дальнейшей децентрализации TON",
+      "language": "ru",
+      "published": "2024-08-23T10:00:05+00:00",
+      "images": [],
+      "video": "society-launch",
+      "source_html_sha256": "cd03b574a7dc76fb1f00dbbc2b059adce9394fc8e9f29670ff24784defbb2671",
+      "body_text_sha256": "be38c03f3bccd3806fd6b148f2e955db2dd73c9c243741a4f56cedadb8b7e8f9"
+    },
+    {
+      "type": "blog",
+      "file": "season-six.html",
+      "source": "https://web.archive.org/web/20240903095242/https://blog.ton.org/open-league-season-6-is-bringing-airdrops-and-new-changes",
+      "other_sources": {
+        "TON Blog": "https://blog.ton.org/open-league-season-6-is-bringing-airdrops-and-new-changes"
+      },
+      "author": "TON Society",
+      "title": "Open League Season 6 Is Bringing Airdrops and New Changes",
+      "language": "en",
+      "published": "2024-09-02T16:00:00.000Z",
+      "images": [
+        "media/4d2e7c746808b9a9cd.png"
+      ],
+      "video": null,
+      "source_html_sha256": "e47e65ab950c3f0be90ac3c441c50942598ffabdb47545806b908a18e742f90d",
+      "body_text_sha256": "45c7433a67e9bb7f899328dadee7fe7748dc12a38e5c649e28b13f44b4595ce9"
+    },
+    {
+      "type": "telegram",
+      "file": "gram-1505.html",
+      "source": "https://t.me/gram/1505",
+      "other_sources": {},
+      "author": "@gram",
+      "title": "The Open League Season 6 Starts September 12",
+      "language": "en",
+      "published": "2024-09-02T16:55:26+00:00",
+      "images": [
+        "media/249e587e60727b3f37.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "30495021c4322c53eda63943c2d2e4b098b13216704845a4f32b2bd786412c99",
+      "body_text_sha256": "e5655dda9ead399f843ce816d46ec9f385c736f0e0ad3940bcf516210d12a6de"
+    },
+    {
+      "type": "telegram",
+      "file": "gram-1529.html",
+      "source": "https://t.me/gram/1529",
+      "other_sources": {},
+      "author": "@gram",
+      "title": "The Open League Season 6 is live",
+      "language": "en",
+      "published": "2024-09-12T11:57:31+00:00",
+      "images": [
+        "media/b22785d6fb25d91faf.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "db285162feb694071c2e33bd98f832a4f3b738e4390a77d0ced3d5e85a660cbb",
+      "body_text_sha256": "a1fd7e43399d0f747d8ea435b8507ffb751fedc8514ea5a04529251c8fc6cacd"
+    },
+    {
+      "type": "telegram",
+      "file": "gram-1546.html",
+      "source": "https://t.me/gram/1546",
+      "other_sources": {},
+      "author": "@gram",
+      "title": "Open League Break Announcement",
+      "language": "en",
+      "published": "2024-09-19T16:28:31+00:00",
+      "images": [
+        "media/808f937b7d9bbc23d4.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "062f4809c08f4a178232c1dc30cacd9ed2d244a4315f83ea9b0c3ef96d59c6d3",
+      "body_text_sha256": "75e660233fa5a62f4a05eb2bd5d0be8c3273862f83eaf8fe764091822c16001d"
+    },
+    {
+      "type": "telegram",
+      "file": "toncommunitychannel-646.html",
+      "source": "https://t.me/toncommunitychannel/646",
+      "other_sources": {},
+      "author": "@toncommunitychannel",
+      "title": "The Most Hyped Use Case for SBTs Is Here!",
+      "language": "en",
+      "published": "2024-09-25T09:00:06+00:00",
+      "images": [
+        "media/c9dbf42016c70e6662.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "490b387981c5957e9b537cabe67f699618f860df83240f4de923f76ba8081089",
+      "body_text_sha256": "38df7f5f50a150a560893399be10d16a61667da2af120704b5509bfa91cdcb46"
+    },
+    {
+      "type": "telegram",
+      "file": "gram-1607.html",
+      "source": "https://t.me/gram/1607",
+      "other_sources": {},
+      "author": "@gram",
+      "title": "$1M Normie Airdrop & App League Restart",
+      "language": "en",
+      "published": "2024-10-15T17:08:26+00:00",
+      "images": [
+        "media/3983204b8e18e6b1e7.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "b1d5d7e59ebc1faabc570873f00320a4939c56ab4e1ce0a0fc85e73832520351",
+      "body_text_sha256": "ea4752fdd417ef209778d0b9d9a5a004350c4e14b32c52ee0a62bf1878835260"
+    },
+    {
+      "type": "telegram",
+      "file": "toncoin-rus-1496.html",
+      "source": "https://t.me/toncoin_rus/1496",
+      "other_sources": {},
+      "author": "@toncoin_rus",
+      "title": "Последний шанс получить аирдроп в 6-м сезоне Открытой Лиги!",
+      "language": "ru",
+      "published": "2024-10-28T18:30:40+00:00",
+      "images": [
+        "media/ed7bfdadc8fbf6b901.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "86b51320d39844fae9309fe73e83c420a749bbd3eee1ac87c5f1009fe6cbac05",
+      "body_text_sha256": "659fd82884b68c8b672f4197fcc87b32a70900719d83015a622d566901430e06"
+    },
+    {
+      "type": "telegram",
+      "file": "gram-1643.html",
+      "source": "https://t.me/gram/1643",
+      "other_sources": {},
+      "author": "@gram",
+      "title": "LAST CALL for The Open League S6 Airdrop! ",
+      "language": "en",
+      "published": "2024-10-29T10:24:15+00:00",
+      "images": [
+        "media/ed7bfdadc8fbf6b901.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "096ceb13bd21a31d7bbd2ae150f15bd9356be0acbf71eb8e81e8c648dce4b2ab",
+      "body_text_sha256": "692722a8fe1d3c4023c7f0b403a36572d08a7f7a646bbc0263b767ffc88ba1a7"
+    },
+    {
+      "type": "blog",
+      "file": "society-dao.html",
+      "source": "https://gramnews.org/ton-blog/ton-s-path-to-decentralization-the-evolution-of-the-governance-model",
+      "other_sources": {
+        "TON Blog": "https://blog.ton.org/ton-s-path-to-decentralization-the-evolution-of-the-governance-model",
+        "Wayback Machine": "https://web.archive.org/web/20241231193055/https://blog.ton.org/ton-s-path-to-decentralization-the-evolution-of-the-governance-model"
+      },
+      "author": "Steve Yun · Jack Booth",
+      "title": "TON’s Path to Decentralization: The Evolution of the Governance Model",
+      "language": "en",
+      "published": "2024-11-01T06:30:00.000Z",
+      "images": [
+        "media/2a8d1346edea79ed75.png"
+      ],
+      "video": null,
+      "source_html_sha256": "09ace5ab47034df9438212d53594ee9ab728cdd490c30f5ce3c1997166efd4c5",
+      "body_text_sha256": "46172d2c45286ac738917ec13691c065c3e9bf310216599cf21f77936f6b65c1"
+    },
+    {
+      "type": "telegram",
+      "file": "toncommunitychannel-735.html",
+      "source": "https://t.me/toncommunitychannel/735",
+      "other_sources": {},
+      "author": "@toncommunitychannel",
+      "title": "TON’s path to decentralization: Society DAO",
+      "language": "en",
+      "published": "2024-11-01T08:22:23+00:00",
+      "images": [
+        "media/fed40385df0b3912c4.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "bce68522c8804adeea614bec633f276ce9d30952232de72c4af4a8d040aba123",
+      "body_text_sha256": "58bcde63548f3bc6b8cdc54301179ca049d2de9b1ccc36dd0adb93aa033ee928"
+    },
+    {
+      "type": "blog",
+      "file": "season-six-results.html",
+      "source": "https://gramnews.org/ton-blog/open-league-season-6-recap",
+      "other_sources": {
+        "TON Blog": "https://blog.ton.org/open-league-season-6-recap",
+        "Wayback Machine": "https://web.archive.org/web/20241115153640/https://blog.ton.org/open-league-season-6-recap"
+      },
+      "author": "TON Society",
+      "title": "The Open League Season 6 Recap: A Triumph of Community and Innovation",
+      "language": "en",
+      "published": "2024-11-15T14:30:00.000Z",
+      "images": [
+        "media/5c3e5d0aede95fa195.png",
+        "media/a6ede12e62497dca9e.png",
+        "media/42a8e8a839465ca720.png",
+        "media/798a87a12ebf562a8b.png",
+        "media/04b4e8218d3ce3d60b.png"
+      ],
+      "video": null,
+      "source_html_sha256": "45f04a0ca43a2f359c84bdef0e00d5c85fe598be5d3bb697610c7b4502b50aac",
+      "body_text_sha256": "9922299dd85e806105f5206dbb85d3988bb5476c52f3179b6f1c7a05dc31e66f"
+    },
+    {
+      "type": "telegram",
+      "file": "gram-1695.html",
+      "source": "https://t.me/gram/1695",
+      "other_sources": {},
+      "author": "@gram",
+      "title": "Recap of The Open League Season 6!",
+      "language": "en",
+      "published": "2024-11-15T14:56:27+00:00",
+      "images": [
+        "media/e5f88d96022a751528.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "63dd5acaa332761dc007820990dbb9d1a463f950769b50e38ac480207d6fbaa1",
+      "body_text_sha256": "c221852c6cdbdf3fe1e45e8b136e1d0c92c03765c9dd33a27bd2a4edded40647"
+    },
+    {
+      "type": "telegram",
+      "file": "gram-1732.html",
+      "source": "https://t.me/gram/1732",
+      "other_sources": {},
+      "author": "@gram",
+      "title": "TON Learn #16: SBT",
+      "language": "en",
+      "published": "2024-12-03T10:42:00+00:00",
+      "images": [],
+      "video": "ton-learn-16",
+      "source_html_sha256": "54c6e3392335fdbd65bac0dc070934d748223049407369b191e3c3795607813a",
+      "body_text_sha256": "e263ec3e34e1675461c0dda49ad830f73038eeb7ed7d11efdbe7e2e785e36a02"
+    },
+    {
+      "type": "telegram",
+      "file": "toncoin-rus-1564.html",
+      "source": "https://t.me/toncoin_rus/1564",
+      "other_sources": {},
+      "author": "@toncoin_rus",
+      "title": "Изучаем TON. Серия 16: SBT",
+      "language": "ru",
+      "published": "2024-12-03T12:36:26+00:00",
+      "images": [],
+      "video": "ton-learn-16",
+      "source_html_sha256": "a940fb7cd63807ac494f5efe4a07c6eaec226bb5c61706a63309d73682c6c52c",
+      "body_text_sha256": "5200c5e866fd59b2688926b90037668fab7fa21441afabe36f1285a0b3d1823f"
+    },
+    {
+      "type": "telegram",
+      "file": "gram-1777.html",
+      "source": "https://t.me/gram/1777",
+      "other_sources": {},
+      "author": "@gram",
+      "title": "The Open League Season 7 is Over: Meet the Winners!",
+      "language": "en",
+      "published": "2024-12-26T11:55:41+00:00",
+      "images": [
+        "media/e11a60c86367769d64.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "255ded76280ff09cc181d873c8c8287d9e26459394e192882f029789b3962bf2",
+      "body_text_sha256": "27ab4d3ed8ffa7bde8ac52073afddcc85b7ca39a5784d719bae700a7a1c8e4d8"
+    },
+    {
+      "type": "blog",
+      "file": "sbt-campaigns.html",
+      "source": "https://gramnews.org/ton-blog/sbt-campaigns-incentives",
+      "other_sources": {
+        "TON Blog": "https://blog.ton.org/sbt-campaigns-incentives",
+        "Wayback Machine": "https://web.archive.org/web/20250128113727/https://blog.ton.org/sbt-campaigns-incentives"
+      },
+      "author": "TBook · TON Society",
+      "title": "SBT campaigns: encouraging ecosystem participation through incentives",
+      "language": "en",
+      "published": "2025-01-28T11:30:00.000Z",
+      "images": [
+        "media/c87babcfca665c940a.png"
+      ],
+      "video": null,
+      "source_html_sha256": "1d3be485896883a74469e5cc4ed6f425dc80bf2e569864eefe5edce3b5ba945b",
+      "body_text_sha256": "ee7f76f30fa916e3a6630542c7d1edc386429c3623387a645cab5217fefb3535"
+    },
+    {
+      "type": "telegram",
+      "file": "gram-1810.html",
+      "source": "https://t.me/gram/1810",
+      "other_sources": {},
+      "author": "@gram",
+      "title": "SBT: Maximize Impact and Build a Stronger Ecosystem",
+      "language": "en",
+      "published": "2025-01-28T12:03:59+00:00",
+      "images": [
+        "media/5f360c84563bc7354c.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "c23b53d6535f57ab1b370f496bfb06d291249e81dd4295e6f659326ea84bfd1e",
+      "body_text_sha256": "50018820006fc8e7a21cc7f5b4df89590e37a471afbce54c835f9d111756aad3"
+    },
+    {
+      "type": "telegram",
+      "file": "toncoin-rus-1632.html",
+      "source": "https://t.me/toncoin_rus/1632",
+      "other_sources": {},
+      "author": "@toncoin_rus",
+      "title": "SBT: Ваша цифровая идентичность в экосистеме TON",
+      "language": "ru",
+      "published": "2025-01-28T14:33:08+00:00",
+      "images": [
+        "media/5f360c84563bc7354c.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "b08b8494e900107cb5324d267e202e9c263fa49a67536e0bff8641397e4b67a6",
+      "body_text_sha256": "e70da86e7e2b10bb166f7bd606c35c2db2fc51d80b98d5cb4a776dbf0c576305"
+    },
+    {
+      "type": "telegram",
+      "file": "toncommunitychannel-809.html",
+      "source": "https://t.me/toncommunitychannel/809",
+      "other_sources": {},
+      "author": "@toncommunitychannel",
+      "title": "Late Night DeFi’s Grand Finale: Last Airdrop Incoming!",
+      "language": "en",
+      "published": "2025-02-17T14:59:10+00:00",
+      "images": [
+        "media/9b117cbc2642f4851b.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "d6fc6592cccc87e70f02875def6d6f92dfedb972ba5b44949b880334805f7501",
+      "body_text_sha256": "f0e1264e859693de5a34854b5d990f9fc9f7ff14476347fcc971b31933ec8c15"
+    },
+    {
+      "type": "blog",
+      "file": "late-night-defi.html",
+      "source": "https://gramnews.org/ton-blog/late-night-defi-campaign-end",
+      "other_sources": {
+        "TON Blog": "https://blog.ton.org/late-night-defi-campaign-end",
+        "Wayback Machine": "https://web.archive.org/web/20250217144406/https://blog.ton.org/late-night-defi-campaign-end"
+      },
+      "author": "TON Society",
+      "title": "Late Night DeFi campaign wraps up, boosting TON DeFi growth",
+      "language": "en",
+      "published": "2025-02-17T15:00:00.000Z",
+      "images": [
+        "media/87ed131c2b7508ebcc.png"
+      ],
+      "video": null,
+      "source_html_sha256": "99e58582290cf3efcd841cefa5b83fc0ff97f61245415eb1043aeb9f859ed43d",
+      "body_text_sha256": "6041b5c48db3e0b1cc01cacff27a5dc5199a5bbdf5cad1755f24fe458e547fff"
+    },
+    {
+      "type": "telegram",
+      "file": "toncommunitychannel-816.html",
+      "source": "https://t.me/toncommunitychannel/816",
+      "other_sources": {},
+      "author": "@toncommunitychannel",
+      "title": "TON Society SBT holders — your time has come",
+      "language": "en",
+      "published": "2025-02-20T13:46:53+00:00",
+      "images": [],
+      "video": "pools",
+      "source_html_sha256": "156bc49fdfd00bb510e7b755caec45f1d34d5b397972f82278261162e5de51a9",
+      "body_text_sha256": "6e6de4ecbb3e36c481ed9f0bfd57d2b5010cc2be7da07d656c57034e6247c916"
+    },
+    {
+      "type": "telegram",
+      "file": "toncommunitychannel-852.html",
+      "source": "https://t.me/toncommunitychannel/852",
+      "other_sources": {},
+      "author": "@toncommunitychannel",
+      "title": "LiveArt x TON Society",
+      "language": "en",
+      "published": "2025-04-16T09:35:59+00:00",
+      "images": [],
+      "video": null,
+      "source_html_sha256": "3ad3b976fa17357c71a37a787731e3fe768d21d066094a70fc5586f44e03db69",
+      "body_text_sha256": "ced77820d68f6d17c784d449145213b763ca59bad8b9dba34be1870574eaaa03"
+    },
+    {
+      "type": "blog",
+      "file": "channels.html",
+      "source": "https://gramnews.org/ton-blog/updated-channels-smarter-communication",
+      "other_sources": {
+        "TON Blog": "https://ton.org/en/updated-channels-smarter-communication",
+        "Wayback Machine": "https://web.archive.org/web/20260308042549/https://ton.org/en/updated-channels-smarter-communication"
+      },
+      "author": "TON Foundation",
+      "title": "All Eyes on TON: Updated Channels, Smarter Communication",
+      "language": "en",
+      "published": "2025-06-04T01:00:00.000Z",
+      "images": [],
+      "video": null,
+      "source_html_sha256": "63fbb4f3c55aee8f4fc2f919bbfa69ce75a8170343112bdbb5dc6af70b79b92e",
+      "body_text_sha256": "43356973afc84da99091e69877cae08dad5e63ee60689c00ed62a3696cc7847a"
+    },
+    {
+      "type": "telegram",
+      "file": "toncommunitychannel-877.html",
+      "source": "https://t.me/toncommunitychannel/877",
+      "other_sources": {},
+      "author": "@toncommunitychannel",
+      "title": "📢 TON Ecosystem Update: Social Media Rebranding",
+      "language": "en",
+      "published": "2025-06-04T08:07:33+00:00",
+      "images": [
+        "media/fac4d6c052c0f7da6b.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "873f63d7c098232addb4f78e19c4ac9ba4a2b71ef5a67fc8c348b36a62b4d46d",
+      "body_text_sha256": "009b5b50da3865cbb798070e8568e3f678d03f48a1375f238b2e5386ccc3a83a"
+    },
+    {
+      "type": "telegram",
+      "file": "rengev-crypto-1484.html",
+      "source": "https://t.me/rengev_crypto/1484",
+      "other_sources": {},
+      "author": "@rengev_crypto",
+      "title": "👀 TON ID завершает свою работу",
+      "language": "ru",
+      "published": "2026-06-04T19:06:18+00:00",
+      "images": [
+        "media/d5c24e2017192e4308.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "4c68051d3e458da1918d6bd6093571f5686ddb714be079317b1ef2c008a67d6a",
+      "body_text_sha256": "8deb73edbf8abc21233713d4cc49e35c54231e181c313acd5267cd7e67eacda1"
+    },
+    {
+      "type": "telegram",
+      "file": "toncommunitychannel-1196.html",
+      "source": "https://t.me/toncommunitychannel/1196",
+      "other_sources": {},
+      "author": "@toncommunitychannel",
+      "title": "Ethena Points: claim your rewards in $ENA",
+      "language": "en",
+      "published": "2026-07-09T11:30:57+00:00",
+      "images": [
+        "media/78d27f41601fc23b51.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "c0ba2c71ffa6fc7006c8a89bbf863c3b52032cec8675ba15453aed23133b8b1a",
+      "body_text_sha256": "05b3ebf271270f4638a371cc36e91e789fb6b02f4c944b4a8a3c63746628253a"
+    }
+  ]
+}
