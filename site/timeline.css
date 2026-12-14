@@ -85,3 +85,18 @@ article[data-topics~=diff] .entry:before{background:#ffc379}
 .refs .pair a:last-child{padding-left:10px;border-left:1px solid #34506b;color:#adbed3;font-size:14px}
 .refs .pair a:last-child:after{content:none}
 @media(max-width:720px){.refs .pair{gap:6px}.refs .pair a:last-child{padding-left:7px}.source-links{margin-top:0}#society-note p{font-size:16px}}
+
+.road [data-topics~=key] .entry{
+  background:linear-gradient(110deg,#1234598c,transparent 80%) top left / 100% calc(100% - 32px) no-repeat;
+  padding-top:18px;
+}
+.road [data-topics~=key] .entry:before{top:25px;outline:2px solid var(--sky);outline-offset:4px}
+.road [data-topics~=key] .when{padding-top:17px}
+.milestone{display:inline-flex;gap:7px;align-items:center;margin-bottom:12px;color:#8ddaff;font-weight:600;font-size:14px}
+.milestone:before{content:"";width:9px;height:9px;transform:rotate(45deg);background:var(--sky);border-radius:2px}
+@media(max-width:720px){
+  .road [data-topics~=key] .when{padding-top:0}
+  .road [data-topics~=key] .entry{padding-top:12px;background-size:100% calc(100% - 22px)}
+  .road [data-topics~=key] .entry:before{top:-26px}
+  .milestone{margin-bottom:8px;font-size:13px}
+}

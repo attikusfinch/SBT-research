@@ -27,20 +27,21 @@ svg{width:1.2em;height:1.2em;stroke:currentColor;stroke-width:1.8;fill:none;stro
 .skip:focus{top:14px}
 .wrap{width:min(1192px,88%);margin-inline:auto}
 header{position:relative;z-index:5}
-.top,.brand,.tools,.top nav,.tools a,.tools button,.actions,.button,.date,.link,.stats dt,footer,.up{display:flex;align-items:center}
+.top,.brand,.tools,.tools a,.tools button,.actions,.button,.date,.link,.stats dt,footer,.up{display:flex;align-items:center}
 .top{height:90px;justify-content:space-between;gap:20px}
 .brand{gap:15px;flex:none;font-size:19px;font-weight:500;letter-spacing:-.035em}
 .brand span{padding-left:15px;border-left:1px solid #39495d;line-height:1.22}
-.top nav{gap:clamp(16px,2.45vw,38px);font-size:15px;font-weight:500;color:var(--secondary)}
-nav a{padding-block:11px}
-nav a[aria-current],nav a:hover,footer a:hover{color:var(--blue)}
+header .top{display:grid;grid-template-columns:1fr auto 1fr}
+header .tools{justify-self:end}
+#nav{display:flex;flex-wrap:wrap;gap:0 clamp(18px,2.45vw,38px);border-bottom:1px solid var(--edge);font-size:15px;font-weight:500;color:var(--secondary);padding-bottom:4px}
+#nav a{padding-block:10px}
+#nav a:hover,footer a:hover{color:var(--blue)}
 .tools{gap:23px;font-size:15px;font-weight:500}
 .tools a,.tools button{gap:8px;min-height:42px}
 .tools .github{border-radius:24px;background:#1a2636;padding:0 18px}
 .tools .github:hover,.secondary:hover{background:#2a3b50}
 .tools svg{width:20px;height:20px}
-.tools .language:hover,.menu:hover{color:var(--sky)}
-.tools .menu{display:none}
+.tools .language:hover{color:var(--sky)}
 .intro{position:relative;isolation:isolate;overflow:clip;margin-top:-90px;padding-top:90px}
 .intro:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 46% 58% at 75% 42%,#073e73 0%,#0b2747 31%,#0a192a 61%,transparent 100%)}
 .hero{position:relative;display:flex;align-items:center;min-height:clamp(500px,41.7vw,604px);padding-block:54px 56px}
@@ -126,18 +127,14 @@ footer>span{color:var(--soft)}
 .up svg{transform:rotate(-45deg);width:16px}
 @media(max-width:1080px){
   .wrap{width:91%}.brand{gap:10px;font-size:17px}.brand span{padding-left:10px}.brand img{width:76px}
-  .tools{gap:14px}.tools .github{padding:0 12px}.top nav{gap:15px;font-size:14px}
+  .tools{gap:14px}.tools .github{padding:0 12px}
   .stats>div{padding-left:22px}.stats dt{gap:7px}.stats svg{width:20px}
   .hero{padding-block:55px}.actions{gap:10px}.button{font-size:16px;padding:16px 20px}
   .split,.split#activity{grid-template-columns:43% 51%}.distribution{padding:26px}
 }
 @media(max-width:940px){
   .top{height:76px}.intro{margin-top:-76px;padding-top:76px}
-  .tools .menu{display:flex;justify-content:center;width:36px}.tools .menu svg{width:25px;height:25px}
   .tools{gap:17px}
-  .top nav{display:none;position:absolute;top:calc(100% - 4px);left:4.5%;right:4.5%;background:#152236;border-radius:16px;padding:11px 22px;box-shadow:0 24px 42px #02091370;align-items:stretch;gap:0;font-size:16px;flex-direction:column}
-  .top nav.open{display:flex}
-  .menu[aria-expanded=true] path{d:path("M5 5L19 19M5 19L19 5")}
   .copy{width:54%}.hero{min-height:480px}h1{font-size:clamp(49px,6.75vw,64px)}
   .art{width:64%;left:45%}.button{font-size:15px;padding:14px 17px;gap:7px}.lead{font-size:17px;max-width:23em}
   .stats>div{padding-left:16px}.stats dt{font-size:13px}.stats dd{font-size:33px}
@@ -146,7 +143,7 @@ footer>span{color:var(--soft)}
 }
 @media(max-width:760px){
   .wrap{width:89%}.top{height:70px}.brand img{width:71px;height:auto}.brand{font-size:16px}.tools{gap:12px}.tools .github span{display:none}.tools .github,.tools .github:hover{background:none;padding:0 6px}.tools .github svg{height:22px;width:22px}
-  .tools .language{gap:5px;font-size:14px}.tools .menu{width:30px}
+  .tools .language{gap:5px;font-size:14px}
   .intro{margin-top:-70px;padding-top:70px}.intro:before{background:radial-gradient(ellipse 78% 32% at 50% 56%,#073c72 0%,#0b2747 37%,transparent 100%)}
   .hero{display:block;padding:40px 0 0;text-align:center}.copy{width:100%}.actions,.date{justify-content:center}
   h1{font-size:clamp(47px,11.4vw,68px)}.lead{margin:20px auto 0;max-width:27em;line-height:1.42}
@@ -171,13 +168,13 @@ footer>span{color:var(--soft)}
   .resources a{gap:9px;font-size:15px}.resources svg:first-child{width:20px}.resources svg:last-child{width:15px}
 }
 @media(max-width:365px){
-  .tools .github{display:none}.button{padding:13px 11px;font-size:13px}.actions{gap:7px}.stats dt svg{display:none}
+  .button{padding:13px 11px;font-size:13px}.actions{gap:7px}.stats dt svg{display:none}
   .up span{display:none}.resources small{display:none}.resources a{grid-template-columns:auto 1fr auto}
 }
-.research{display:inline-flex;align-items:center;background:#132134;padding:4px;border-radius:32px;margin-bottom:24px;font-size:15px;font-weight:500;line-height:1.4;color:var(--secondary)}
+.research{display:inline-flex;align-items:center;background:#132134;padding:4px;border-radius:32px;white-space:nowrap;font-size:15px;font-weight:500;line-height:1.4;color:var(--secondary)}
 .research a{padding:8px 20px;border-radius:26px}
-.research a:hover{color:white}
-.research [aria-current]{background:#24507b;color:white}
+.research a:hover{color:white;background:#1c344e}
+.research a[aria-current]{background:#24507b;color:white}
 .cohort{border-top:1px solid var(--edge);padding-block:24px 38px}
 .cohort summary{cursor:pointer;font-size:20px;color:var(--sky)}
 .cohort p{color:var(--secondary);margin-top:15px;max-width:77ch;font-size:17px}
@@ -186,8 +183,16 @@ footer>span{color:var(--soft)}
   *{animation:none!important;transition:none!important}
 }
 
+@media(max-width:880px){
+  header .top{height:auto;grid-template-columns:1fr auto;gap:6px 8px;padding-block:10px 14px}
+  .research{grid-row:2;grid-column:1/-1;justify-self:center}
+  #nav{justify-content:center;gap:0 20px;font-size:14px;padding-bottom:8px}
+  #nav a{padding-block:6px}
+}
 @media(max-width:520px){
-  .research{font-size:14px;margin-bottom:18px}
+  #nav{column-gap:16px;font-size:13px}
+  #nav:has(> a:nth-child(5)) a{flex-basis:26%;text-align:center}
+  .research{font-size:14px}
   .research a{padding:8px 12px}
 }
 @media(max-width:365px){

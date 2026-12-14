@@ -2,19 +2,7 @@ const $ = id => document.getElementById(id);
 const ru = new URLSearchParams(location.search).get('lang') === 'ru';
 const loc = ru ? 'ru' : 'en';
 const t = (en, russian) => ru ? russian : en;
-const menu = document.querySelector('.menu');
 const lang = document.querySelector('.language');
-function toggle(open) {
-  $('nav').classList.toggle('open', open);
-  menu.setAttribute('aria-expanded', String(open));
-  if (open) $('nav').querySelector('a').focus({preventScroll:true});
-}
-menu.addEventListener('click', () => toggle(!$('nav').classList.contains('open')));
-document.addEventListener('click', e => { if (!menu.contains(e.target)) toggle(false); });
-document.addEventListener('focusin', e => { if (!menu.contains(e.target) && !$('nav').contains(e.target)) toggle(false); });
-document.addEventListener('keydown', e => {
-  if (e.key==='Escape' && $('nav').classList.contains('open')) { toggle(false); menu.focus(); }
-});
 if (ru) {
   document.documentElement.lang = loc;
   document.title = 'Хронология SBT и XP · The Open League';
@@ -22,8 +10,8 @@ if (ru) {
   document.querySelectorAll('[data-home],[data-history]').forEach(a => a.search='?lang=ru');
   lang.querySelector('span').textContent = 'RU';
   lang.setAttribute('aria-label','Switch to English');
-  menu.setAttribute('aria-label','Меню');
-  $('nav').setAttribute('aria-label','Навигация');
+  document.querySelector('.research').setAttribute('aria-label','Страницы исследования');
+  $('nav').setAttribute('aria-label','На этой странице');
 }
 lang.addEventListener('click', () => {
   const url = new URL(location.href);
@@ -62,7 +50,7 @@ function restore(){
 }
 window.addEventListener('popstate',restore);
 restore();
-lang.hidden=menu.hidden=$('events').hidden=false;
+lang.hidden=$('events').hidden=false;
 
 // The MP4 fragment remains usable when scripts are disabled.
 const keynote = $('keynote');

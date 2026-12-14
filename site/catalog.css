@@ -19,7 +19,7 @@
 #catalog button:disabled{opacity:.45;cursor:default}
 #directory :is(td,th):nth-child(2){text-align:left}
 #directory tr>:first-child{color:var(--soft);width:8%}
-#directory td:nth-child(2){overflow-wrap:anywhere;width:57%}
+#directory td:nth-child(2){overflow-wrap:anywhere;width:50%}
 #directory td a:hover{text-decoration:underline}
 #directory td a{color:var(--sky);font-size:14px;display:block;width:fit-content;margin-top:3px}
 #directory td small{color:#ffca83;display:block}
@@ -29,16 +29,39 @@
 .pager button:first-of-type{margin-left:auto}
 @media(max-width:800px){  .filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}}
 @media(max-width:800px){  #search,#filter{grid-column:1/-1}}
-@media(max-width:670px){  #catalog table :is(td,th){font-size:14px;padding:12px 4px}}
-@media(max-width:670px){  #directory table{table-layout:fixed}}
-@media(max-width:670px){  #directory table tr>:first-child{width:13%}}
-@media(max-width:670px){  #directory table tr>:nth-child(2){width:46%}}
-@media(max-width:670px){  #directory table tr>:nth-child(3){width:21%}}
-@media(max-width:670px){  #directory th{font-size:12px;overflow-wrap:anywhere}}
-@media(max-width:670px){  #directory table tr>:last-child{padding-right:0}}
-@media(max-width:670px){  #directory td a{font-size:12px}}
-@media(max-width:420px){  .pager{gap:6px}}
-@media(max-width:420px){  .pager button{flex-shrink:0;width:40px}}
-@media(max-width:420px){  #directory table :is(th,td):first-child{display:none}}
-@media(max-width:420px){  #directory table tr>:nth-child(2){width:48%}}
-@media(max-width:420px){  #directory table tr>:nth-child(3){width:24%}}
+
+.repeat-summary{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;background:#30291a;border:1px solid #5e4920;border-radius:14px;padding:14px 18px;margin-top:22px;color:#ffe0a0;font-size:15px}
+#repeat-total{flex:1 1 440px}
+#repeats{color:#ffcf65;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:5px 0}
+#repeats:hover{color:white}
+#directory td:nth-child(3) span{color:var(--soft)}
+#directory td:nth-child(3) strong{font-weight:500;color:#ffda83}
+#directory td:nth-child(4){color:var(--soft)}
+.gap-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;min-width:66px;padding:4px 10px;background:#3a2e16;color:#ffcf65;border-radius:10px;font-weight:600}
+.gap-button:before{content:"!";font-size:12px;line-height:15px;width:15px;border:1px solid;border-radius:50%}
+.gap-button:hover,.gap-button[aria-expanded=true]{background:#ffcf65;color:#302304}
+#directory table .gap-detail td{text-align:left;color:#ffe0a0;background:#30291a;padding:14px 0;font-size:15px}
+#directory table .gap-detail td:last-child{padding:14px 16px;width:auto}
+.gap-detail b{margin-right:12px;color:#ffcf65}
+@media(max-width:670px){
+  #catalog table :is(td,th){font-size:14px;padding:12px 4px}
+  #directory table{table-layout:fixed}
+  #directory table tr>:first-child{width:11%}
+  #directory table tr>:nth-child(2){width:41%}
+  #directory table tr>:nth-child(3){width:27%}
+  #directory th{font-size:12px}
+  #directory th:last-child{white-space:nowrap}
+  #directory td a{font-size:12px}
+  .repeat-summary{padding:12px 14px;gap:4px;font-size:14px}
+  .gap-button{padding:4px 6px;min-width:0;min-height:38px;gap:4px}
+  .gap-detail b{display:block;margin:0 0 4px}
+  #directory td:nth-child(3) strong{display:block}
+  #directory td:nth-child(3) span{display:none}
+}
+@media(max-width:480px){
+  .pager{gap:6px}
+  .pager button{flex-shrink:0;width:40px}
+  #directory table tr>:first-child{display:none}
+  #directory table tr>:nth-child(2){width:46%;padding-left:0}
+  #directory table tr>:nth-child(3){width:29%}
+}

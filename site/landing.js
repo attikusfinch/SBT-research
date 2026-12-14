@@ -1,7 +1,6 @@
 const page = document.documentElement;
 if (location.hash === '#claimers') document.getElementById('claimers').open = true;
 const nav = document.querySelector('#nav');
-const menu = document.querySelector('.menu');
 const language = document.querySelector('.language');
 const labels = Array.from(document.querySelectorAll('[data-ru]'), node => ({
   node, en: node.textContent, ru: node.dataset.ru,
@@ -40,29 +39,11 @@ function setLanguage(lang) {
   language.querySelector('span').textContent = lang.toUpperCase();
   language.setAttribute('aria-label', en ? 'Переключить на русский' : 'Switch to English');
   language.title = language.getAttribute('aria-label');
-  nav.setAttribute('aria-label', en ? 'Navigation' : 'Навигация');
-  menu.setAttribute('aria-label', en ? 'Menu' : 'Меню');
+  nav.setAttribute('aria-label', en ? 'On this page' : 'На этой странице');
+  document.querySelector('.research').setAttribute('aria-label', en ? 'Research pages' : 'Страницы исследования');
   showDistribution(buttons.findIndex(b => b.getAttribute('aria-pressed') === 'true'));
 }
 
-function toggleMenu(open) {
-  nav.classList.toggle('open', open);
-  menu.setAttribute('aria-expanded', open);
-  if (open) nav.querySelector('a').focus({preventScroll: true});
-}
-menu.addEventListener('click', () => toggleMenu(!nav.classList.contains('open')));
-document.addEventListener('click', e => {
-  if (!menu.contains(e.target)) toggleMenu(false);
-});
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && nav.classList.contains('open')) {
-    toggleMenu(false);
-    menu.focus();
-  }
-});
-document.addEventListener('focusin', e => {
-  if (!nav.contains(e.target) && !menu.contains(e.target)) toggleMenu(false);
-});
 language.addEventListener('click', () => {
   const lang = page.lang === 'ru' ? 'en' : 'ru';
   setLanguage(lang);
@@ -73,7 +54,7 @@ language.addEventListener('click', () => {
 });
 buttons.forEach((button, index) => button.addEventListener('click', () => showDistribution(index)));
 setLanguage(new URLSearchParams(location.search).get('lang') === 'ru' ? 'ru' : 'en');
-language.hidden = switcher.hidden = menu.hidden = false;
+language.hidden = switcher.hidden = false;
 
 // 36 views of the same model, rendered in Blender. Load them only on interaction.
 const mark = document.querySelector('.ton-mark');

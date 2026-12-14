@@ -11,9 +11,9 @@
   <meta property="og:image" content="https://attikusfinch.github.io/SBT-research/site/share-en.jpg">
   <meta property="og:type" content="website">
   <link rel="icon" href="site/favicon.svg">
-  <link rel="stylesheet" href="site/landing.css?v=20261214b">
-  <link rel="stylesheet" href="site/timeline.css?v=20261214d">
-  <script defer src="site/timeline.js?v=20261214d"></script>
+  <link rel="stylesheet" href="site/landing.css?v=20261214f">
+  <link rel="stylesheet" href="site/timeline.css?v=20261214f">
+  <script defer src="site/timeline.js?v=20261214f"></script>
 </head>
 <body id="overview">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -33,21 +33,20 @@
   <header>
     <div class="wrap top">
       <a class="brand" data-home href="index.html"><img src="draft/scripts/activity/book/ton-logo.svg" width="85" height="32" alt="TON"><span>SBT Research</span></a>
-      <nav id="nav" aria-label="Navigation">
-        <a href="#events" data-ru="События">Events</a>
-        <a href="#questions" data-ru="Вопросы">Open questions</a>
-        <a href="#sources" data-ru="Видеоархив">Video archive</a>
-      </nav>
+      <nav class="research" aria-label="Research pages"><a data-home href="index.html">On-chain SBT</a><a data-home href="csbt.html">cSBT</a><a aria-current="page" href="#overview" data-ru="Хронология">Timeline</a></nav>
       <div class="tools">
         <button class="language" hidden type="button" aria-label="Переключить на русский"><svg><use href="#globe"/></svg><span>EN</span></button>
         <a class="github" href="https://github.com/attikusfinch/SBT-research" aria-label="GitHub" target="_blank" rel="noopener"><svg><use href="#github"/></svg><span>GitHub</span></a>
-        <button class="menu" hidden type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
       </div>
     </div>
   </header>
   <main class="wrap" id="main">
+    <nav id="nav" aria-label="On this page">
+      <a href="#events" data-ru="События">Events</a>
+      <a href="#questions" data-ru="Вопросы">Open questions</a>
+      <a href="#sources" data-ru="Видеоархив">Video archive</a>
+    </nav>
     <div class="opening">
-      <div class="research"><a data-home href="index.html">On-chain SBT</a><a data-home href="csbt.html">cSBT</a><a aria-current="page" href="#overview" data-ru="Хронология">Timeline</a></div>
       <h1 data-ru="Что обещали владельцам SBT">What SBT holders were told</h1>
       <p data-ru="В The Open League сначала предлагали повышать будущие начисления XP за бейджи. На старте пилота их описали как билеты лотереи, а позднее сделали условием участия в аирдропах. Курс 1 TON относился к одному XP. Фиксированной цены за SBT в этих материалах нет.">The Open League first proposed an XP boost for badge holders. Badges later served as lottery entries and campaign requirements. The 1 TON rate applied to one XP. The materials specify no fixed value per SBT.</p>
       <div class="route">
@@ -65,6 +64,7 @@
     </div>
     <div class="controls" id="events" hidden>
       <button data-mode="all" aria-pressed="true" data-ru="Все события">All events</button>
+      <button data-mode="key" aria-pressed="false" data-ru="Главные события">Key events</button>
       <button data-mode="society" aria-pressed="false">TON Society</button>
       <button data-mode="jack" aria-pressed="false" data-ru="Джек Бут">Jack Booth</button>
       <button data-mode="diff" aria-pressed="false" data-ru="Расхождения">Discrepancies</button>
@@ -77,9 +77,10 @@
       <p data-ru="В совместной статье Стив Юн и Джек Бут отнесли работу с сообществом к задачам TON Society. В проверенных документах нет подтверждения передачи прежних обязательств по XP или официального закрытия самой организации. Ниже также приведены заявления партнёров и публикации после переименования канала. У каждого события указан источник.">The joint governance article assigned community operations to TON Society. The reviewed documents do not confirm a transfer of earlier XP obligations or the dissolution of the organization. This view also includes partner statements and later reports following the channel rename. Each entry identifies its source.</p>
     </aside>
     <div class="road">
-      <article id="gateway" data-topics="jack xp">
+      <article id="gateway" data-topics="key jack xp">
         <div class="when"><a href="#gateway" data-ru="16 ноя 2023">16 Nov 2023</a><small>TON Gateway</small></div>
         <div class="entry">
+          <span class="milestone" data-ru="Главное событие">Key event</span>
           <h2 data-ru="Джек Бут предложил бонус к XP за SBT">Jack Booth proposed an XP boost for SBT holders</h2>
           <p data-ru="Джек Бут представил предложение. За задания и приглашения друзей участник получал бы XP, за весь квест — непередаваемый SBT, который повышал бы будущие начисления. На слайде 6 курс растёт с 0,25 TON за XP в декабре до 1 TON к 31 марта. На слайде 8 показан макет обмена.">Jack Booth presented a proposal. Tasks and referrals would earn XP. Completing a quest would unlock a non-transferable SBT that boosted future earnings. Slide 6 shows a pilot rate of 0.25 TON per XP in December and 1 TON on March 31. Slide 8 shows an exchange interface.</p>
           <p class="finding" data-ru="В расшифровке на 06:55 говорится о неограниченной эмиссии. Объём выпуска предлагали пересматривать по итогам сезонов. Подтверждения заранее фиксированного общего лимита нет.">The transcript at 06:55 describes an unlimited supply. A seasonal review would determine how much to issue. The transcript provides no evidence of a fixed overall cap.</p>
@@ -109,9 +110,10 @@
           </div>
         </div>
       </article>
-      <article id="pilot" data-topics="xp diff tg">
+      <article id="pilot" data-topics="key xp diff tg">
         <div class="when"><a href="#pilot" data-ru="29 янв 2024">29 Jan 2024</a><small>Pilot · Level 1</small></div>
         <div class="entry">
+          <span class="milestone" data-ru="Главное событие">Key event</span>
           <h2 data-ru="В правилах пилота SBT назвали билетами лотереи">Pilot rules described SBTs as lottery entries</h2>
           <p data-ru="За квесты первого уровня выдавали бейджи. На втором уровне организаторы планировали ввести обеспеченные TON баллы XP и разыгрывать их каждую неделю. Некоторые SBT должны были давать несколько билетов. За приглашения друзей обещали дополнительные шансы через Influencer SBT. Набор подходящих бейджей планировали обновлять на каждом уровне. В статье указали комиссию за выпуск 0,07 TON и профиль TON Society для просмотра бейджей.">Level 1 awarded badges for quests. The pilot announcement proposed weekly draws for TON-backed XP at Level 2. Some badges would count as multiple entries. Referrals would provide extra chances via Influencer SBTs. The eligible set was to change each level. The article listed a 0.07 TON mint fee and directed users to their TON Society profile to view badges.</p>
           <p class="finding" data-ru="В презентации говорили о множителе будущих начислений, в пилоте — о вероятности выиграть XP. Курс 1 TON за XP в конце второго сезона сохранили. Условия пилота прямо допускали изменения.">The keynote described a multiplier. The pilot described chances of winning XP. It kept the end-of-Season-2 rate and explicitly allowed changes to all rules.</p>
@@ -122,9 +124,10 @@
           </div>
         </div>
       </article>
-      <article id="season-one" data-topics="xp diff tg">
+      <article id="season-one" data-topics="key xp diff tg">
         <div class="when"><a href="#season-one" data-ru="19 мар 2024">19 Mar 2024</a><small>Season 1</small></div>
         <div class="entry">
+          <span class="milestone" data-ru="Главное событие">Key event</span>
           <h2 data-ru="TON Foundation объявила о переходе к месячным сезонам">TON Foundation announced monthly seasons</h2>
           <p data-ru="Начало первого сезона назначили на 1 апреля. О пользе бейджей для владельца сказали лишь, что они могут пригодиться в будущем. Условия лотереи, доступа ко второму уровню и обмена XP в статье не описаны.">The announcement set April 1 as the start of Season 1. It described SBTs as collectibles that might prove useful later. It gave no details about the XP lottery, the exchange screen or the path to Level 2.</p>
           <p class="finding" data-ru="По этому анонсу нельзя установить, отменили ли XP и когда могли измениться условия.">This leaves a gap in the public record. The omission alone does not establish that XP was cancelled.</p>
@@ -135,9 +138,10 @@
           </div>
         </div>
       </article>
-      <article id="junior" data-topics="diff xp tg">
+      <article id="junior" data-topics="key diff xp tg">
         <div class="when"><a href="#junior" data-ru="22–28 мар 2024">22–28 Mar 2024</a><small>Junior Pilot</small></div>
         <div class="entry">
+          <span class="milestone" data-ru="Главное событие">Key event</span>
           <h2 data-ru="Выплата за прохождение первого уровня">A payout for completing Level 1</h2>
           <p data-ru="22 марта канал TON сообщил о награде для владельцев Junior Pilot, завершивших все квесты первого уровня. В выборке за этот день нашлось 1 619 переводов по 10 TON. Ещё 123 перевода на 1 230 TON прошли 28 марта.">The March 22 announcement linked rewards to Junior Pilot holders who completed all Level 1 quests. Our transfer data shows 1,619 payments of 10 TON that day. On March 28 we found 123 more, totalling 1,230 TON.</p>
           <p class="finding" data-ru="В посте указаны 16 222 TON. За 22 марта нашли 16 190 TON. Разница в 32 TON пока не объяснена. Вторая партия учтена отдельно. В переводах нет данных о списании XP.">The post reported 16,222 TON. We found 16,190 TON on March 22, a difference of 32 TON. The second batch is separate. Neither set of transfers identifies an XP balance being redeemed.</p>
@@ -163,9 +167,10 @@
           </div>
         </div>
       </article>
-      <article id="mission" data-topics="society tg">
+      <article id="mission" data-topics="key society tg">
         <div class="when"><a href="#mission" data-ru="22–23 авг 2024">22–23 Aug 2024</a><small>TON Society</small></div>
         <div class="entry">
+          <span class="milestone" data-ru="Главное событие">Key event</span>
           <h2 data-ru="TON Society объявила о самостоятельности">TON Society announced its independence</h2>
           <p data-ru="22 августа TON Society объявила о работе в качестве независимой организации под руководством Джека Бута и Экина Туны, бывших директоров TON Foundation. Команда взяла на себя ведение каналов сообщества и организацию мероприятий. Она обещала отмечать участие бейджами и учитывать репутацию в принятии решений. В анонсе предложили получить первый OG-бейдж.">On August 22, TON Society announced it was operating independently under former TON Foundation directors Jack Booth and Ekin Tuna. Its remit included community channels and events. It said badges would recognize participation and reputation would give members a voice in decisions. Its announcement invited users to claim an OG badge.</p>
           <p class="finding" data-ru="На тот момент TON Society сообщала о более чем 600 тысячах SBT на более чем 500 тысячах кошельков. Передача прежних обязательств по XP в этом заявлении не описана.">TON Society reported over 600,000 SBTs issued to more than 500,000 wallets. The statement did not document any transfer of prior XP obligations.</p>
@@ -178,9 +183,10 @@
           </div>
         </div>
       </article>
-      <article id="season-six" data-topics="society tg">
+      <article id="season-six" data-topics="key society tg">
         <div class="when"><a href="#season-six" data-ru="2–12 сен 2024">2–12 Sep 2024</a><small>Season 6</small></div>
         <div class="entry">
+          <span class="milestone" data-ru="Главное событие">Key event</span>
           <h2 data-ru="Бейдж даёт допуск к кампании">A badge opens access to a campaign</h2>
           <p data-ru="По условиям TON Society для участия нужно было получить Normie или Degen SBT и выполнить целевые действия. После выпуска бейджа учитывали активность кошелька. В день запуска 12 сентября срок участия указали до 10 октября.">TON Society asked participants to mint Normie or Degen badges and complete qualifying actions. TON Society would track activity after minting. The September 12 announcement initially gave participants until October 10.</p>
           <div class="refs">
@@ -266,9 +272,10 @@
           </div>
         </div>
       </article>
-      <article id="report-2024" data-topics="society diff xp">
+      <article id="report-2024" data-topics="key society diff xp">
         <div class="when"><a href="#report-2024" data-ru="22 янв 2025">22 Jan 2025</a><small>TON Society · TON Blog</small></div>
         <div class="entry">
+          <span class="milestone" data-ru="Главное событие">Key event</span>
           <h2 data-ru="Годовой отчёт TON упоминает семь аирдропов на сумму свыше $26 млн">TON reports over $26 million across seven airdrops</h2>
           <p data-ru="По данным отчёта, за восемь сезонов The Open League в 2024 году в кампаниях участвовали более двух миллионов человек и свыше 240 проектов. На стр. 10–11 приведены общие суммы, на стр. 21–22 описаны мероприятия TON Society и планы развития Society DAO.">The report counts over two million participants and more than 240 projects across eight seasons of The Open League in 2024. Pages 10–11 cover distributions. Pages 21–22 describe TON Society events and plans for Society DAO.</p>
           <p class="finding" data-ru="В отчёте нет разбивки по SBT и данных об обмене XP на TON. На стр. 10 мартом датирован пилот для проектов. Пользовательский пилот с SBT объявили 29 января.">The report gives no breakdown by SBT ownership or figures for XP redemptions. Page 10 dates the project incentive pilot to March. The user pilot involving SBTs was announced on 29 January.</p>
@@ -350,9 +357,10 @@
           </div>
         </div>
       </article>
-      <article id="channels" data-topics="society tg diff">
+      <article id="channels" data-topics="key society tg diff">
         <div class="when"><a href="#channels" data-ru="4 июн 2025">4 Jun 2025</a><small>TON Foundation</small></div>
         <div class="entry">
+          <span class="milestone" data-ru="Главное событие">Key event</span>
           <h2 data-ru="Канал TON Society переименовали в TON Community">TON Society’s channel became TON Community</h2>
           <p data-ru="TON Foundation опубликовала таблицу переименований. Для канала TON Society указаны новое название TON Community и адрес @toncommunitychannel. Там сохранились ранние сообщения TON Society.">TON Foundation published a table of channel changes. It lists TON Community and @toncommunitychannel as the new name and handle for TON Society’s channel. Earlier TON Society posts remain available there.</p>
           <p class="finding" data-ru="В Telegram сообщили также о закрытии другого канала, The Open Network. В этих двух публикациях нет объявления о ликвидации TON Society.">The Telegram announcement also mentioned closing a different channel, The Open Network. Neither source announced the dissolution of TON Society.</p>
@@ -373,9 +381,10 @@
           </div>
         </div>
       </article>
-      <article id="jack-exit" data-topics="society jack tg diff">
+      <article id="jack-exit" data-topics="key society jack tg diff">
         <div class="when"><a href="#jack-exit" data-ru="7 окт 2025">7 Oct 2025</a><small>Jack Booth</small></div>
         <div class="entry">
+          <span class="milestone" data-ru="Главное событие">Key event</span>
           <h2 data-ru="Бут сообщил об уходе из TON Foundation и финансировании его работы в TON Society">Booth announced his departure and described funding for his work at TON Society</h2>
           <p data-ru="Бут написал, что за несколько недель до публикации ушёл из TON Foundation и теперь возглавляет Mint. По его словам, он работал директором по маркетингу фонда, а затем получал от фонда финансирование как основатель TON Society.">Booth said he had resigned from TON Foundation a few weeks earlier and was taking over as CEO of Mint. He described working as the foundation’s CMO and receiving its funding as a founder of TON Society.</p>
           <p class="finding" data-ru="Независимая организация могла получать финансирование фонда. Бут не сообщил о закрытии TON Society или передаче обязательств по XP. В профиле X он указал TON Society как прежнее название TON Community.">An independent organization can receive foundation funding. Booth did not announce a dissolution or a transfer of XP obligations. His X bio identifies TON Society as the former name of TON Community.</p>
@@ -411,9 +420,10 @@
           </div>
         </div>
       </article>
-      <article id="jack-outcome" data-topics="society jack tg">
+      <article id="jack-outcome" data-topics="key society jack tg">
         <div class="when"><a href="#jack-outcome" data-ru="29 мая 2026">29 May 2026</a><small>Jack Booth · Outcome</small></div>
         <div class="entry">
+          <span class="milestone" data-ru="Главное событие">Key event</span>
           <h2 data-ru="Бут сравнил новую кампанию с опытом SBT">Booth compared a new badge campaign with SBTs</h2>
           <p data-ru="В X Бут анонсировал бейджи Outcome. В личном Telegram он выразил надежду, что новая кампания пройдёт лучше, чем история с SBT, и действительно принесёт людям пользу.">Booth announced Outcome badges on X. On his personal Telegram channel he added, “Hopefully it ends up better than SBTs, and can actually deliver for people.”</p>
           <p class="finding" data-ru="Это личная оценка Бута. Он не уточнил, что именно его разочаровало, и не объявлял о закрытии TON Society.">This was Booth’s personal assessment. He did not explain what disappointed him or announce the closure of TON Society.</p>

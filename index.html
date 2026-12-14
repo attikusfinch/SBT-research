@@ -12,11 +12,11 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="site/favicon.svg">
   <link rel="preload" as="image" href="site/ton.webp">
-  <link rel="stylesheet" href="site/landing.css?v=20261214b">
-  <link rel="stylesheet" href="site/catalog.css?v=20261214b">
-  <script defer src="site/landing.js?v=20261214b"></script>
-  <script defer src="site/catalog-data.js?v=20261214b"></script>
-  <script defer src="site/catalog.js?v=20261214b"></script>
+  <link rel="stylesheet" href="site/landing.css?v=20261214f">
+  <link rel="stylesheet" href="site/catalog.css?v=20261214f">
+  <script defer src="site/landing.js?v=20261214f"></script>
+  <script defer src="site/catalog-data.js?v=20261214f"></script>
+  <script defer src="site/catalog.js?v=20261214f"></script>
 </head>
 <body id="overview">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -36,26 +36,25 @@
   <header>
     <div class="wrap top">
       <a class="brand" href="#overview"><img src="draft/scripts/activity/book/ton-logo.svg" width="85" height="32" alt="TON"><span>SBT Research</span></a>
-      <nav id="nav" aria-label="Navigation">
-        <a href="#catalog" data-ru="Коллекции">Collections</a>
-        <a href="#activity" data-ru="Активность">Activity</a>
-        <a href="#networks" data-ru="Сети">Networks</a>
-        <a href="#payments" data-ru="Выплаты">Payments</a>
-        <a href="#reports" data-ru="Материалы">Resources</a>
-      </nav>
+      <nav class="research" aria-label="Research pages"><a aria-current="page" href="#overview">On-chain SBT</a><a data-csbt href="csbt.html">cSBT</a><a data-history href="timeline.html" data-ru="Хронология">Timeline</a></nav>
       <div class="tools">
         <button class="language" hidden type="button" aria-label="Переключить на русский"><svg><use href="#globe"/></svg><span>EN</span></button>
         <a class="github" href="https://github.com/attikusfinch/SBT-research" aria-label="GitHub" target="_blank" rel="noopener"><svg><use href="#github"/></svg><span>GitHub</span></a>
-        <button class="menu" hidden type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
       </div>
     </div>
   </header>
   <main id="main">
     <div class="intro">
       <div class="wrap">
+        <nav id="nav" aria-label="On this page">
+          <a href="#catalog" data-ru="Коллекции">Collections</a>
+          <a href="#activity" data-ru="Активность">Activity</a>
+          <a href="#networks" data-ru="Сети">Networks</a>
+          <a href="#payments" data-ru="Выплаты">Payments</a>
+          <a href="#reports" data-ru="Материалы">Resources</a>
+        </nav>
         <div class="hero">
           <div class="copy">
-            <div class="research"><a aria-current="page" href="#overview">On-chain SBT</a><a data-csbt href="csbt.html">cSBT</a><a data-history href="timeline.html" data-ru="Хронология">Timeline</a></div>
             <h1><span data-ru="Бейджи SBT">SBT badges</span><br><span data-ru="в сети ">on </span><em>TON</em></h1>
             <p class="lead" data-ru="Исследование TON Society и TON ID">A study of TON Society and TON ID</p>
             <div class="actions">
@@ -127,10 +126,15 @@
       <h2 data-ru="Каталог коллекций">Collection directory</h2>
       <p data-ru="В 1 817 коллекциях нашли 226 432 ончейн-бейджа с известным владельцем. У 206 коллекций один владелец. В двух небольших сериях название начинается с Test. Это повод для проверки.">Across 1,817 collections we found 226,432 on-chain badges with known holders. Of these collections, 206 have one holder. Two small series have names starting with Test and merit review.</p>
       <div id="directory" hidden>
+        <div class="repeat-summary">
+          <span id="repeat-total"></span>
+          <button id="repeats" type="button" aria-pressed="false"></button>
+        </div>
         <div class="filters">
           <input id="search" type="search" autocomplete="off" placeholder="Name, ID or collection address">
           <select id="filter">
             <option value="all" data-ru="Все в выборке">All in scope</option>
+            <option value="repeats" data-ru="С расхождениями">With discrepancies</option>
             <option value="flag" data-ru="Возможные тестовые">Possible tests</option>
 
 
@@ -138,15 +142,15 @@
             <option value="small" data-ru="До 10 владельцев">Up to 10 holders</option>
             <option value="missing" data-ru="Без названия">Missing title</option>
           </select>
-          <select id="sort"><option value="big" data-ru="Сначала крупные">Largest first</option><option value="small" data-ru="Сначала малые">Smallest first</option><option value="id" data-ru="По ID">By ID</option></select>
+          <select id="sort"><option value="big" data-ru="Сначала крупные">Largest first</option><option value="small" data-ru="Сначала малые">Smallest first</option><option value="gap" data-ru="По разнице">Largest gap</option><option value="id" data-ru="По ID">By ID</option></select>
           <button class="secondary button" id="csv"><svg><use href="#down"/></svg>CSV</button>
         </div>
         <table>
-          <thead><tr><th>ID</th><th data-ru="Коллекция">Collection</th><th data-ru="Владельцы">Holders</th><th data-ru="Бейджи">Badges</th></tr></thead>
+          <thead><tr><th>ID</th><th data-ru="Коллекция">Collection</th><th data-ru="Владельцы / Бейджи">Holders / Badges</th><th data-ru="Разница">Difference</th></tr></thead>
           <tbody id="rows"></tbody>
         </table>
         <div class="pager"><span id="range" aria-live="polite"></span><button id="prev">←</button><button id="next">→</button></div>
-        <p class="note" data-ru="У одного адреса может быть несколько бейджей из одной коллекции. В CSV попадут все строки, соответствующие фильтрам.">One address can hold several badges in a collection. CSV export includes all filtered rows.</p>
+        <p class="note" data-ru="Одно число означает, что каждому адресу соответствует один бейдж. Нажмите на жёлтую разницу, чтобы увидеть детали. В CSV попадут все строки по фильтрам.">A single count means one badge per address. Select a yellow difference for details. CSV includes all filtered rows.</p>
       </div>
     </section>
     <section class="wrap" id="payments">

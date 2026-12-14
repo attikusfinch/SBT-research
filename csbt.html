@@ -11,10 +11,10 @@
   <meta property="og:image" content="https://attikusfinch.github.io/SBT-research/site/share-en.jpg">
   <meta property="og:type" content="website">
   <link rel="icon" href="site/favicon.svg">
-  <link rel="stylesheet" href="site/landing.css?v=20261214b">
-  <link rel="stylesheet" href="site/csbt.css?v=20261214b">
+  <link rel="stylesheet" href="site/landing.css?v=20261214f">
+  <link rel="stylesheet" href="site/csbt.css?v=20261214f">
   <script defer src="site/csbt-data.js?v=20261214b"></script>
-  <script defer src="site/csbt.js?v=20261214b"></script>
+  <script defer src="site/csbt.js?v=20261214f"></script>
 </head>
 <body id="overview">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -34,24 +34,23 @@
   <header>
     <div class="wrap top">
       <a class="brand" data-home href="index.html"><img src="draft/scripts/activity/book/ton-logo.svg" width="85" height="32" alt="TON"><span>SBT Research</span></a>
-      <nav id="nav" aria-label="Navigation">
-        <a href="#balances" data-ru="Балансы">Balances</a>
-        <a href="#activation" data-ru="Связи">Networks</a>
-        <a href="#method" data-ru="Методика">Method</a>
-      </nav>
+      <nav class="research" aria-label="Research pages"><a data-home href="index.html">On-chain SBT</a><a aria-current="page" href="#overview">cSBT</a><a data-history href="timeline.html" data-ru="Хронология">Timeline</a></nav>
       <div class="tools">
         <button class="language" hidden type="button" aria-label="Переключить на русский"><svg><use href="#globe"/></svg><span>EN</span></button>
         <a class="github" href="https://github.com/attikusfinch/SBT-research" aria-label="GitHub" target="_blank" rel="noopener"><svg><use href="#github"/></svg><span>GitHub</span></a>
-        <button class="menu" hidden type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
       </div>
     </div>
   </header>
   <main id="main">
     <div class="intro">
       <div class="wrap">
+        <nav id="nav" aria-label="On this page">
+          <a href="#balances" data-ru="Балансы">Balances</a>
+          <a href="#activation" data-ru="Связи">Networks</a>
+          <a href="#method" data-ru="Методика">Method</a>
+        </nav>
         <div class="hero">
           <div class="copy">
-            <div class="research"><a data-home href="index.html">On-chain SBT</a><a aria-current="page" href="#overview">cSBT</a><a data-history href="timeline.html" data-ru="Хронология">Timeline</a></div>
             <h1><span data-ru="Сжатые">Compressed</span> <em>SBT</em></h1>
             <p class="lead" data-ru="Реестр cSBT учитывает каждый адрес один раз в каждой коллекции.">The cSBT registry counts each address once per collection.</p>
             <div class="actions">

@@ -12,19 +12,7 @@ function element(tag, text) {
   if (text !== undefined) node.textContent = text;
   return node;
 }
-const menu = document.querySelector('.menu');
 const lang = document.querySelector('.language');
-function toggle(open) {
-  $('nav').classList.toggle('open', open);
-  menu.setAttribute('aria-expanded', String(open));
-  if (open) $('nav').querySelector('a').focus({preventScroll:true});
-}
-menu.addEventListener('click', () => toggle(!$('nav').classList.contains('open')));
-document.addEventListener('click', e => { if (!menu.contains(e.target)) toggle(false); });
-document.addEventListener('focusin', e => { if (!menu.contains(e.target) && !$('nav').contains(e.target)) toggle(false); });
-document.addEventListener('keydown', e => {
-  if (e.key==='Escape' && $('nav').classList.contains('open')) { toggle(false); menu.focus(); }
-});
 if (ru) {
   document.documentElement.lang = loc;
   document.title = 'Сжатые SBT в сети TON — независимое исследование';
@@ -32,8 +20,8 @@ if (ru) {
   document.querySelectorAll('[data-home],[data-history]').forEach(a => a.search='?lang=ru');
   lang.querySelector('span').textContent = 'RU';
   lang.setAttribute('aria-label','Switch to English');
-  menu.setAttribute('aria-label','Меню');
-  $('nav').setAttribute('aria-label','Навигация');
+  document.querySelector('.research').setAttribute('aria-label','Страницы исследования');
+  $('nav').setAttribute('aria-label','На этой странице');
 }
 lang.addEventListener('click', () => {
   const url = new URL(location.href);
@@ -135,4 +123,4 @@ $('back').onclick=()=>{pos--;draw()};
 $('forward').onclick=()=>{pos++;draw()};
 stats();
 $('size').onchange();
-for(const el of [menu,lang,$('net'),document.querySelector('.scope-tools'),document.querySelector('.breakdown')]) el.hidden=false;
+for(const el of [lang,$('net'),document.querySelector('.scope-tools'),document.querySelector('.breakdown')]) el.hidden=false;
