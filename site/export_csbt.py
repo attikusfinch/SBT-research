@@ -52,6 +52,13 @@ for cid,address,title,size in db.execute('select collection_id,address,title,sou
             reason='placeholder'
     cols.append([cid,address,name,size,reason])
 assert len(cols)==3811 and sum(c[3] for c in cols)==counts.sum()==18365202
+onchain={cid:(holders,tokens) for cid,holders,tokens in db.execute("""
+    select collection_id, count(*), sum(society_tokens) from pairs
+    where society_tokens > 0 group by collection_id
+""")}
+assert (len(onchain),sum(v[0] for v in onchain.values()),sum(v[1] for v in onchain.values()))==(1817,226050,226432)
+catalog=[[c[0],c[1],c[2],c[3],*onchain.get(c[0],(None,None)),c[4]] for c in cols]
+assert len(catalog)==3811 and sum(c[3] for c in catalog)==18365202
 db.execute('create temp table small(id integer primary key)')
 db.executemany('insert into small values (?)',[(c[0],) for c in cols if c[3]<=10])
 links=list(db.execute('select owner_id-1, collection_id from pairs join small on id=collection_id where in_source=1'))
@@ -94,6 +101,7 @@ print('net',net,flush=True)
 assert (net['present'],net['heavy'])==(4819,1076)
 assert Counter(c[4] for c in cols)=={'test':37,'placeholder':16,'':3758}
 print('tests',Counter(c[4] for c in cols),flush=True)
+(root/'csbt-catalog-data.js').write_text('window.csbtCollections='+json.dumps(catalog,ensure_ascii=False,separators=(',',':'))+';',encoding='utf8')
 out=dict(views=views)
 (root/'activation-data.js').write_text('window.activationTrees='+json.dumps(shapes,separators=(',',':'))+';\n',encoding='utf8')
 (root/'csbt-data.js').write_text('window.csbtData='+json.dumps(out,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf8')

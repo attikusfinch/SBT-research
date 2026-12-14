@@ -38,7 +38,7 @@ function list(){
     const title=element('td',name||t('Untitled','Без названия'));
     if (reason) title.append(element('small',t('Possible test','Возможный тест')));
     const link=element('a',addr.slice(0,7)+'…'+addr.slice(-6)+' ↗');
-    link.href='https://tonviewer.com/'+addr;
+    link.href='https://getgems.io/collection/'+addr;
     link.title=addr;
     link.target='_blank';
     link.rel='noopener noreferrer';

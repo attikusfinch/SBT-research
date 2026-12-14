@@ -12,9 +12,11 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="site/favicon.svg">
   <link rel="stylesheet" href="site/landing.css?v=20261214k">
-  <link rel="stylesheet" href="site/csbt.css?v=20261214g">
+  <link rel="stylesheet" href="site/csbt.css?v=20261214h">
   <script defer src="site/csbt-data.js?v=20261214c"></script>
   <script defer src="site/csbt.js?v=20261214j"></script>
+  <script defer src="site/csbt-catalog-data.js?v=20261214a"></script>
+  <script defer src="site/csbt-catalog.js?v=20261214b"></script>
 </head>
 <body id="overview">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -51,6 +53,7 @@
             <div class="actions">
               <a class="button primary" href="#balances"><span data-ru="Балансы">Balances</span><svg><use href="#down"/></svg></a>
               <a class="button secondary" href="index.html#networks" data-ru="Сети активации">Networks</a>
+              <a class="button secondary" href="#catalog"><span data-ru="Каталог">Directory</span><svg><use href="#down"/></svg></a>
             </div>
           </div>
           <img class="layers" src="site/layers.svg" width="560" height="420" alt="">
@@ -87,6 +90,32 @@
           <tbody id="cohorts"></tbody>
         </table>
         <p class="note" data-ru="Доля рассчитана от всех адресов в строке. Статус active описывает состояние аккаунта на момент запроса. По нему нельзя судить о недавних операциях.">The denominator includes every address in the row. Active is the account state at query time. It does not establish recent use.</p>
+      </div>
+    </section>
+    <section class="wrap chapter" id="catalog">
+      <h2 data-ru="Каталог коллекций">Collection directory</h2>
+      <p data-ru="В 3 811 коллекциях реестра — 18 365 202 пары «адрес — коллекция». Из них 1 817 коллекций также есть в ончейн-каталоге: 226 050 владельцев и 226 432 бейджа. Остальные 1 994 в этом срезе только cSBT. У 728 коллекций один владелец cSBT.">Across 3,811 registry collections there are 18,365,202 address–collection pairs. Of these, 1,817 collections also appear in the on-chain catalog, with 226,050 holders and 226,432 badges. The other 1,994 are cSBT-only in this snapshot. 728 collections have a single cSBT address.</p>
+      <div id="csbt-directory" hidden>
+        <div class="filters">
+          <input id="search" type="search" autocomplete="off" placeholder="Name, ID or collection address">
+          <select id="filter">
+            <option value="all" data-ru="Все в выборке">All in scope</option>
+            <option value="overlap" data-ru="Есть и ончейн">Also on-chain</option>
+            <option value="only" data-ru="Только cSBT">cSBT only</option>
+            <option value="flag" data-ru="Возможные тестовые">Possible tests</option>
+            <option value="one" data-ru="Один владелец cSBT">One cSBT holder</option>
+            <option value="small" data-ru="До 10 владельцев cSBT">Up to 10 cSBT holders</option>
+            <option value="missing" data-ru="Без названия">Missing title</option>
+          </select>
+          <select id="sort"><option value="big" data-ru="Сначала крупные">Largest first</option><option value="small" data-ru="Сначала малые">Smallest first</option><option value="onchain" data-ru="По ончейн-владельцам">By on-chain holders</option><option value="id" data-ru="По ID">By ID</option></select>
+          <button class="secondary button" id="csv"><svg><use href="#down"/></svg>CSV</button>
+        </div>
+        <table>
+          <thead><tr><th>ID</th><th data-ru="Коллекция">Collection</th><th>cSBT</th><th data-ru="Ончейн">On-chain</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="pager"><span id="range" aria-live="polite"></span><button id="prev">←</button><button id="next">→</button></div>
+        <p class="note" data-ru="В столбце «Ончейн» — владельцы, а после слэша бейджи, если у владельца повторный минт. В CSV попадут все строки по фильтрам.">On-chain shows holders, with badges after “/” when a holder has repeats. CSV includes all filtered rows.</p>
       </div>
     </section>
     <section class="wrap chapter" id="method">

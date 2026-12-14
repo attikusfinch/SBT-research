@@ -91,3 +91,28 @@
   .csbt .button{font-size:14px}
   .breakdown tr td:last-child{background-size:38% 9px}
 }
+/* Collection directory */
+#catalog .filters{margin-block:24px}
+#catalog .filters input{flex:1}
+#catalog .filters .button{font-size:16px;border-radius:12px;padding:13px 18px;line-height:1}
+#csbt-directory tr>:first-child{color:var(--soft)}
+#csbt-directory td:nth-child(2){text-align:left;overflow-wrap:anywhere}
+#csbt-directory td a{color:var(--sky);font-size:14px;display:block;width:fit-content;margin-top:3px}
+#csbt-directory td a:hover{text-decoration:underline}
+#csbt-directory td small{color:#ffca83;display:block}
+#csbt-directory td:nth-child(3){font-weight:500}
+#csbt-directory td:nth-child(4) span{color:var(--soft)}
+#csbt-directory td:nth-child(4) strong{font-weight:500;color:#ffda83}
+@media(max-width:800px){
+  #catalog .filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+  #search,#filter{grid-column:1/-1}
+}
+@media(max-width:670px){
+  #csbt-directory table{table-layout:fixed}
+  #csbt-directory table tr>:first-child{display:none}
+  #csbt-directory table tr>:nth-child(2){width:38%;padding-left:0}
+  #csbt-directory th{font-size:12px}
+  #csbt-directory td a{font-size:12px}
+  #csbt-directory td:nth-child(4) strong{display:block}
+  #csbt-directory td:nth-child(4) span{display:none}
+}
