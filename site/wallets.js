@@ -181,7 +181,7 @@ $('load').onclick=()=>{
         link.download='SBT-wallets-2026-12-14.csv';
         link.click();
         setTimeout(()=>URL.revokeObjectURL(link.href),60000);
-        $('save').textContent=t('Export CSV ↓','Скачать CSV ↓');
+        $('save').textContent=t('Export CSV','Скачать CSV');
         $('save').disabled=false;
       }
       if(data.rows && data.revision===revision) {
