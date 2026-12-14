@@ -1,7 +1,7 @@
 (() => {
 const directory = document.getElementById('csbt-directory');
 if (!directory || !window.csbtCollections) return;
-const $ = id => document.getElementById(id);
+const $ = id => document.getElementById('reg-' + id);
 const cols = window.csbtCollections;
 const ru = new URLSearchParams(location.search).get('lang') === 'ru';
 const t = (en, russian) => ru ? russian : en;
@@ -21,10 +21,10 @@ function query() {
   const url = new URL(location.href);
   if ($('filter').value === 'all') url.searchParams.delete('filter');
   else url.searchParams.set('filter', $('filter').value);
-  if (url.href !== location.href) history.replaceState(null, '', url);
+  if (!document.getElementById('registry').hidden && url.href !== location.href) history.replaceState(null, '', url);
   matches = cols.filter(r => filters[$('filter').value](r) &&
     (!term || r[1].toLowerCase().includes(term) || r[2].toLowerCase().includes(term) || String(r[0]) === term));
-  matches.sort((a, b) => (order === 'big' ? b[3] - a[3] : order === 'small' ? a[3] - b[3] :
+  matches.sort((a, b) => (order === 'estimate' ? window.csbtEstimates[b[0]] - window.csbtEstimates[a[0]] : order === 'big' ? b[3] - a[3] : order === 'small' ? a[3] - b[3] :
     order === 'onchain' ? (b[4] ?? -1) - (a[4] ?? -1) : 0) || a[0] - b[0]);
   page = 0;
   list();
@@ -51,11 +51,14 @@ function list() {
     } else {
       onchain.append(element('span', num(holders) + ' / '), element('strong', num(badges)));
     }
-    tr.append(onchain);
+    if (badges > holders) {
+      onchain.title = t('Repeated badge for one holder', 'Повторный выпуск одному владельцу');
+    }
+    tr.append(onchain, element('td', num(window.csbtEstimates[id])));
     return [tr];
   }));
   $('range').textContent = matches.length ? num(start + 1) + '–' + num(end) + t(' of ', ' из ') + num(matches.length) :
-    t('No matches. Check the scope and filters.', 'Нет совпадений. Проверьте выборку и фильтры.');
+    t('No matches. Check the filters.', 'Нет совпадений. Проверьте фильтры.');
   $('prev').disabled = page === 0;
   $('next').disabled = end === matches.length;
   $('csv').disabled = !matches.length;
@@ -69,8 +72,8 @@ $('csv').onclick = () => {
     if (/^\s*[=+@-]/.test(s)) s = "'" + s;
     return '"' + s.replaceAll('"', '""') + '"';
   };
-  const content = ['collection_id,address,title,csbt_holders,onchain_holders,onchain_badges,review',
-    ...matches.map(r => r.map(v => v === null ? '' : v).map(escape).join(','))];
+  const content = ['collection_id,address,title,registry_holders,onchain_holders,onchain_badges,review,estimated_csbt',
+    ...matches.map(r => [...r,window.csbtEstimates[r[0]]].map(v => v === null ? '' : v).map(escape).join(','))];
   const a = element('a');
   a.href = URL.createObjectURL(new Blob(['\ufeff' + content.join('\r\n')], {type: 'text/csv;charset=utf-8'}));
   a.download = 'csbt-' + $('filter').value + '.csv';
@@ -82,7 +85,7 @@ for (const [id, label] of Object.entries({
   search: $('search').placeholder, filter: t('Filter collections', 'Фильтр коллекций'), sort: t('Sort by', 'Сортировка'),
   csv: t('Export matches to CSV', 'Скачать результаты в CSV'), prev: t('Previous page', 'Предыдущая страница'), next: t('Next page', 'Следующая страница')
 })) $(id).setAttribute('aria-label', label);
-const queryFilter = new URLSearchParams(location.search).get('filter');
+const queryFilter = !document.getElementById('registry').hidden && new URLSearchParams(location.search).get('filter');
 if (Object.hasOwn(filters, queryFilter)) $('filter').value = queryFilter;
 query();
 directory.hidden = false;

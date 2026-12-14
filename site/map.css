@@ -148,3 +148,8 @@ h3{font-size:17px;margin:22px 0 10px;border-top:1px solid var(--edge);padding-to
 .scope-note{display:flex;align-items:center;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;margin-top:20px;font-size:15px}
 .scope-note p{max-width:80ch;flex:1 1 430px}
 .scope-note .link{margin:0;font-size:15px}
+
+.map-route{display:flex;justify-content:flex-end;margin-bottom:20px;color:var(--sky)}
+.map-route a:hover{text-decoration:underline}
+#field{background:radial-gradient(ellipse at center,#0e263a,transparent 74%)}
+#controls button:focus-visible,.network:focus-visible{outline:2px solid var(--sky);outline-offset:3px}

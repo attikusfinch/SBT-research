@@ -11,9 +11,10 @@
   <meta property="og:image" content="https://attikusfinch.github.io/SBT-research/site/share-en.jpg">
   <meta property="og:type" content="website">
   <link rel="icon" href="site/favicon.svg">
-  <link rel="stylesheet" href="site/landing.css?v=20261214k">
-  <link rel="stylesheet" href="site/timeline.css?v=20261214f">
-  <script defer src="site/timeline.js?v=20261214g"></script>
+  <link rel="stylesheet" href="site/landing.css?v=20261214r3">
+  <link rel="stylesheet" href="site/timeline.css?v=20261214r3">
+  <script defer src="site/timeline.js?v=20261214r3"></script>
+  <link rel="stylesheet" href="site/study.css?v=20261214r3">
 </head>
 <body id="overview">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -33,7 +34,7 @@
   <header>
     <div class="wrap top">
       <a class="brand" data-home href="index.html"><img src="draft/scripts/activity/book/ton-logo.svg" width="85" height="32" alt="TON"><span>SBT Research</span></a>
-      <nav class="research" aria-label="Research pages"><a data-home href="index.html">On-chain SBT</a><a data-home href="csbt.html">cSBT</a><a aria-current="page" href="#overview" data-ru="Хронология">Timeline</a></nav>
+      <nav class="research" aria-label="Research pages"><a data-tab="all" href="index.html" data-ru="Все SBT">All SBT</a><a data-tab="onchain" href="index.html?view=onchain" data-ru="Ончейн">On-chain</a><a data-tab="csbt" href="index.html?view=csbt" data-ru="cSBT">cSBT</a><a data-tab="wallets" href="wallets.html" data-ru="Кошельки">Wallets</a><a data-tab="timeline" href="timeline.html" aria-current="page" data-ru="Хронология">Timeline</a></nav>
       <div class="tools">
         <button class="language" hidden type="button" aria-label="Переключить на русский"><svg><use href="#globe"/></svg><span>EN</span></button>
         <a class="github" href="https://github.com/attikusfinch/SBT-research" aria-label="GitHub" target="_blank" rel="noopener"><svg><use href="#github"/></svg><span>GitHub</span></a>
@@ -52,7 +53,7 @@
       </div>
     </div>
     <div class="source-links">
-      <a href="archive/sources/index.html" data-ru="Архив · 59 источников">Archive · 59 sources</a>
+      <a href="archive/sources/index.html" data-ru="Архив · 62 источника">Archive · 62 sources</a>
       <a href="archive/sources/proof.html" data-ru="Сверить источники">Compare sources</a>
       <a href="archive/sources/TON_in_2024_92c6d5e1d5.pdf" target="_blank" rel="noopener" data-ru="Отчёт TON за 2024 год · PDF">TON 2024 report · PDF</a>
       <a href="archive/sources.zip" download data-ru="Скачать ZIP ↓">Download ZIP ↓</a>
@@ -65,20 +66,21 @@
       <button data-mode="diff" aria-pressed="false" data-ru="Расхождения">Discrepancies</button>
       <button data-mode="xp" aria-pressed="false" data-ru="Обмен XP">XP exchange</button>
       <button data-mode="tg" aria-pressed="false">Telegram</button>
-      <span aria-live="polite" id="counter"></span>
+      <button data-mode="numbers" aria-pressed="false" data-ru="С цифрами">Figures</button><button data-mode="chain" aria-pressed="false" data-ru="Транзакции">Transactions</button><input type="search" id="event-search" placeholder="Search all events" aria-label="Search all events"><span aria-live="polite" id="counter"></span>
     </div>
     <aside id="society-note" hidden>
       <b data-ru="За что отвечала TON Society">TON Society’s remit</b>
       <p data-ru="В совместной статье Стив Юн и Джек Бут отнесли работу с сообществом к задачам TON Society. В проверенных документах нет подтверждения передачи прежних обязательств по XP или официального закрытия самой организации. Ниже также приведены заявления партнёров и публикации после переименования канала. У каждого события указан источник.">The joint governance article assigned community operations to TON Society. The reviewed documents do not confirm a transfer of earlier XP obligations or the dissolution of the organization. This view also includes partner statements and later reports following the channel rename. Each entry identifies its source.</p>
     </aside>
     <div class="road">
-      <article id="gateway" data-topics="key jack xp">
+      <article id="gateway" data-topics="numbers key jack xp">
         <div class="when"><a href="#gateway" data-ru="16 ноя 2023">16 Nov 2023</a><small>TON Gateway</small></div>
         <div class="entry">
           <span class="milestone" data-ru="Главное событие">Key event</span>
           <h2 data-ru="Джек Бут предложил бонус к XP за SBT">Jack Booth proposed an XP boost for SBT holders</h2>
           <p data-ru="Джек Бут представил предложение. За задания и приглашения друзей участник получал бы XP, за весь квест — непередаваемый SBT, который повышал бы будущие начисления. На слайде 6 курс растёт с 0,25 TON за XP в декабре до 1 TON к 31 марта. На слайде 8 показан макет обмена.">Jack Booth presented a proposal. Tasks and referrals would earn XP. Completing a quest would unlock a non-transferable SBT that boosted future earnings. Slide 6 shows a pilot rate of 0.25 TON per XP in December and 1 TON on March 31. Slide 8 shows an exchange interface.</p>
           <p class="finding" data-ru="В расшифровке на 06:55 говорится о неограниченной эмиссии. Объём выпуска предлагали пересматривать по итогам сезонов. Подтверждения заранее фиксированного общего лимита нет.">The transcript at 06:55 describes an unlimited supply. A seasonal review would determine how much to issue. The transcript provides no evidence of a fixed overall cap.</p>
+          <dl class="facts"><div><dt data-ru="TON за XP в предложении">TON per XP proposed</dt><dd data-ru="0,25→1">0.25→1</dd></div><div><dt data-ru="месяцев в плане">months planned</dt><dd data-ru="12">12</dd></div><div><dt data-ru="цель по участникам">target participants</dt><dd data-ru="5 000 000">5,000,000</dd></div></dl>
           <div class="refs">
             <a href="archive/video/gateway.mp4#t=197" data-seek="197">▶ 03:17</a>
             <a href="archive/video/gateway.mp4#t=415" data-seek="415">▶ 06:55</a>
@@ -89,12 +91,13 @@
           </div>
         </div>
       </article>
-      <article id="vote" data-topics="xp tg">
+      <article id="vote" data-topics="numbers xp tg">
         <div class="when"><a href="#vote" data-ru="20 ноя 2023">20 Nov 2023</a><small>TON.Vote</small></div>
         <div class="entry">
           <h2 data-ru="TON Foundation вынесла условия обмена XP на голосование">TON Foundation put the XP proposal to a vote</h2>
           <p data-ru="В предложении The Open League на TON.Vote баллы XP связывали с опытом и репутацией участника. Авторы предложили обеспечивать XP монетами TON, начислять постоянный бонус за SBT и разрешить обмен в любой момент. При раннем обмене действовал бы дисконт. На 31 марта 2025 года в предложении указали курс 1 TON за 1 XP. Обмен планировали открыть через профиль TON Society. Позже TON Foundation сообщила о поддержке инициативы на уровне 99,5%.">The Open League proposal on TON.Vote described XP as experience and reputation points backed by TON. It proposed an ongoing SBT boost and the option to redeem XP at any time, with a discount for early redemption. The proposed rate for March 31, 2025 was 1 TON per XP. The proposal placed redemption in the TON Society profile. TON Foundation later reported 99.5% support for the initiative.</p>
           <p class="finding" data-ru="Голосование касалось запуска пилота. В проверенных материалах мы не нашли подтверждения, что обмен по указанному курсу состоялся или что аирдропы заменили начисленные XP.">The vote concerned the pilot. The reviewed sources do not confirm that redemption at this rate took place or that airdrops replaced accrued XP.</p>
+          <dl class="facts"><div><dt data-ru="за пилот по данным TON">support reported by TON</dt><dd data-ru="99,5%">99.5%</dd></div><div><dt data-ru="TON за XP к концу сезона 2">TON per XP at end of S2 proposed</dt><dd data-ru="1">1</dd></div></dl>
           <div class="refs">
             <span class="pair"><a href="https://ton.vote/EQCb8dxevgHhBnsTodJKXaCrafplHzAHf1V2Adj0GVlhA5xI/proposal/EQA5eyWDAAegbL5Ay1CfelGG3yY9Ow7bgpfocTV6KDt9zeIl" target="_blank" rel="noopener noreferrer">TON.Vote</a><a href="archive/sources/The-Open-League-vote.txt" target="_blank" rel="noopener" data-ru="Копия · TXT">Copy · TXT</a></span>
             <span class="pair"><a href="https://tonviewer.com/EQA5eyWDAAegbL5Ay1CfelGG3yY9Ow7bgpfocTV6KDt9zeIl" target="_blank" rel="noopener noreferrer">Tonviewer</a><a href="archive/sources/vote-state.json" target="_blank" rel="noopener" data-ru="Копия · JSON">Copy · JSON</a></span>
@@ -105,13 +108,14 @@
           </div>
         </div>
       </article>
-      <article id="pilot" data-topics="key xp diff tg">
+      <article id="pilot" data-topics="numbers key xp diff tg">
         <div class="when"><a href="#pilot" data-ru="29 янв 2024">29 Jan 2024</a><small>Pilot · Level 1</small></div>
         <div class="entry">
           <span class="milestone" data-ru="Главное событие">Key event</span>
           <h2 data-ru="В правилах пилота SBT назвали билетами лотереи">Pilot rules described SBTs as lottery entries</h2>
           <p data-ru="За квесты первого уровня выдавали бейджи. На втором уровне организаторы планировали ввести обеспеченные TON баллы XP и разыгрывать их каждую неделю. Некоторые SBT должны были давать несколько билетов. За приглашения друзей обещали дополнительные шансы через Influencer SBT. Набор подходящих бейджей планировали обновлять на каждом уровне. В статье указали комиссию за выпуск 0,07 TON и профиль TON Society для просмотра бейджей.">Level 1 awarded badges for quests. The pilot announcement proposed weekly draws for TON-backed XP at Level 2. Some badges would count as multiple entries. Referrals would provide extra chances via Influencer SBTs. The eligible set was to change each level. The article listed a 0.07 TON mint fee and directed users to their TON Society profile to view badges.</p>
           <p class="finding" data-ru="В презентации говорили о множителе будущих начислений, в пилоте — о вероятности выиграть XP. Курс 1 TON за XP в конце второго сезона сохранили. Условия пилота прямо допускали изменения.">The keynote described a multiplier. The pilot described chances of winning XP. It kept the end-of-Season-2 rate and explicitly allowed changes to all rules.</p>
+          <dl class="facts"><div><dt data-ru="TON за минт">TON mint fee</dt><dd data-ru="0,07">0.07</dd></div><div><dt data-ru="билетов за SBT">tickets per SBT</dt><dd data-ru="1+">1+</dd></div></dl>
           <div class="refs">
             <span class="pair"><a href="https://web.archive.org/web/20240917194116mp_/https://blog.ton.org/the-open-league-pilot-season-is-now-live" target="_blank" rel="noopener noreferrer" data-ru="Статья о пилоте">Pilot article</a><a href="archive/sources/pilot.html" target="_blank" rel="noopener" title="Pilot article · Archive" data-ru="Копия">Copy</a></span>
             <span class="pair"><a href="https://t.me/gram/1138" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1138</a><a href="archive/sources/gram-1138.html" target="_blank" rel="noopener" title="Telegram EN · 1138 · Archive" data-ru="Копия">Copy</a></span>
@@ -119,13 +123,14 @@
           </div>
         </div>
       </article>
-      <article id="season-one" data-topics="key xp diff tg">
+      <article id="season-one" data-topics="numbers key xp diff tg">
         <div class="when"><a href="#season-one" data-ru="19 мар 2024">19 Mar 2024</a><small>Season 1</small></div>
         <div class="entry">
           <span class="milestone" data-ru="Главное событие">Key event</span>
           <h2 data-ru="TON Foundation объявила о переходе к месячным сезонам">TON Foundation announced monthly seasons</h2>
           <p data-ru="Начало первого сезона назначили на 1 апреля. О пользе бейджей для владельца сказали лишь, что они могут пригодиться в будущем. Условия лотереи, доступа ко второму уровню и обмена XP в статье не описаны.">The announcement set April 1 as the start of Season 1. It described SBTs as collectibles that might prove useful later. It gave no details about the XP lottery, the exchange screen or the path to Level 2.</p>
           <p class="finding" data-ru="По этому анонсу нельзя установить, отменили ли XP и когда могли измениться условия.">This leaves a gap in the public record. The omission alone does not establish that XP was cancelled.</p>
+          <dl class="facts"><div><dt data-ru="TON на программу">TON program budget</dt><dd data-ru="30 000 000">30,000,000</dd></div><div><dt data-ru="оценка при анонсе">value at announcement</dt><dd data-ru="≈$115M">≈$115M</dd></div><div><dt data-ru="квесты и дропы">quests and airdrops</dt><dd data-ru="$22M">$22M</dd></div></dl><p data-ru="В статье указано $5 млн для The League, в посте 1195 — $15 млн. Это две оценки одного приза. Бюджет программы не показывает фактические выплаты держателям SBT.">The article lists $5M for The League, while post 1195 lists $15M for that prize. The program budget does not establish payouts to SBT holders.</p>
           <div class="refs">
             <span class="pair"><a href="https://web.archive.org/web/20240320125215/https://blog.ton.org/april-1st-the-open-league-season-1-115-million-in-toncoin-community-rewards" target="_blank" rel="noopener noreferrer" data-ru="Сезон 1">Season 1</a><a href="archive/sources/season-one.html" target="_blank" rel="noopener" title="Season 1 · Archive" data-ru="Копия">Copy</a></span>
             <span class="pair"><a href="https://t.me/gram/1220" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1220</a><a href="archive/sources/gram-1220.html" target="_blank" rel="noopener" title="Telegram EN · 1220 · Archive" data-ru="Копия">Copy</a></span>
@@ -133,14 +138,15 @@
           </div>
         </div>
       </article>
-      <article id="junior" data-topics="key diff xp tg">
+      <article id="junior" data-topics="chain numbers key diff xp tg">
         <div class="when"><a href="#junior" data-ru="22–28 мар 2024">22–28 Mar 2024</a><small>Junior Pilot</small></div>
         <div class="entry">
           <span class="milestone" data-ru="Главное событие">Key event</span>
           <h2 data-ru="Выплата за прохождение первого уровня">A payout for completing Level 1</h2>
           <p data-ru="22 марта канал TON сообщил о награде для владельцев Junior Pilot, завершивших все квесты первого уровня. В выборке за этот день нашлось 1 619 переводов по 10 TON. Ещё 123 перевода на 1 230 TON прошли 28 марта.">The March 22 announcement linked rewards to Junior Pilot holders who completed all Level 1 quests. Our transfer data shows 1,619 payments of 10 TON that day. On March 28 we found 123 more, totalling 1,230 TON.</p>
           <p class="finding" data-ru="В посте указаны 16 222 TON. За 22 марта нашли 16 190 TON. Разница в 32 TON пока не объяснена. Вторая партия учтена отдельно. В переводах нет данных о списании XP.">The post reported 16,222 TON. We found 16,190 TON on March 22, a difference of 32 TON. The second batch is separate. Neither set of transfers identifies an XP balance being redeemed.</p>
-          <div class="refs">
+          <dl class="facts verified"><div><dt data-ru="TON отправлено">TON sent</dt><dd data-ru="17 420">17,420</dd></div><div><dt data-ru="перевода">transfers</dt><dd data-ru="1 742">1,742</dd></div><div><dt data-ru="адресов">addresses</dt><dd data-ru="1 737">1,737</dd></div></dl>
+          <div class="refs"><a class="jump" href="index.html?view=onchain#tx-Junior-Pilot" data-home data-ru="Junior-Pilot · транзакции">Junior-Pilot · transactions</a>
             <span class="pair"><a href="https://t.me/gram/1199" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1199</a><a href="archive/sources/gram-1199.html" target="_blank" rel="noopener" title="Telegram EN · 1199 · Archive" data-ru="Копия">Copy</a></span>
             <a href="final/Junior-Pilot-payments.csv" download>Junior Pilot · CSV</a>
             <a href="final/Payments-by-day.csv" download data-ru="По дням · CSV">Transfers by day</a>
@@ -148,12 +154,13 @@
           </div>
         </div>
       </article>
-      <article id="season-two" data-topics="xp diff tg">
+      <article id="season-two" data-topics="numbers xp diff tg">
         <div class="when"><a href="#season-two" data-ru="1–15 мая 2024">1–15 May 2024</a><small>Season 2</small></div>
         <div class="entry">
           <h2 data-ru="Второй сезон закончился 15 мая">Season 2 ends on May 15</h2>
           <p data-ru="TON объявил старт 1 мая и завершение 15 мая. В итогах объяснили сокращение сезона до двух недель. Сразу начался третий сезон.">TON announced the start on May 1 and the end on May 15. The recap explains the switch to two-week seasons. Season 3 started immediately.</p>
           <p class="finding" data-ru="В пилоте курс 1 к 1 привязали к финалу второго сезона. После сокращения сезонов этот ориентир разошёлся с календарной датой из предложения TON.Vote. В итогах не пояснили, как изменились условия обмена.">The pilot tied parity to the end of Season 2. The shortened schedule put that milestone at odds with the calendar date in the TON.Vote proposal. The recap did not explain how the change affected redemption.</p>
+          <dl class="facts"><div><dt data-ru="выплаты сезона 1 по данным TON">S1 payouts reported by TON</dt><dd data-ru="$9M">$9M</dd></div><div><dt data-ru="участников сезона 1">S1 participants</dt><dd data-ru="894 000">894,000</dd></div><div><dt data-ru="активных кошельков в день в S2">daily active wallets in S2</dt><dd data-ru="311 900">311,900</dd></div></dl>
           <div class="refs">
             <span class="pair"><a href="https://t.me/gram/1284" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1284</a><a href="archive/sources/gram-1284.html" target="_blank" rel="noopener" title="Telegram EN · 1284 · Archive" data-ru="Копия">Copy</a></span>
             <span class="pair"><a href="https://t.me/gram/1307" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1307</a><a href="archive/sources/gram-1307.html" target="_blank" rel="noopener" title="Telegram EN · 1307 · Archive" data-ru="Копия">Copy</a></span>
@@ -162,13 +169,14 @@
           </div>
         </div>
       </article>
-      <article id="mission" data-topics="key society tg">
+      <article id="mission" data-topics="numbers key society tg">
         <div class="when"><a href="#mission" data-ru="22–23 авг 2024">22–23 Aug 2024</a><small>TON Society</small></div>
         <div class="entry">
           <span class="milestone" data-ru="Главное событие">Key event</span>
           <h2 data-ru="TON Society объявила о самостоятельности">TON Society announced its independence</h2>
           <p data-ru="22 августа TON Society объявила о работе в качестве независимой организации под руководством Джека Бута и Экина Туны, бывших директоров TON Foundation. Команда взяла на себя ведение каналов сообщества и организацию мероприятий. Она обещала отмечать участие бейджами и учитывать репутацию в принятии решений. В анонсе предложили получить первый OG-бейдж.">On August 22, TON Society announced it was operating independently under former TON Foundation directors Jack Booth and Ekin Tuna. Its remit included community channels and events. It said badges would recognize participation and reputation would give members a voice in decisions. Its announcement invited users to claim an OG badge.</p>
           <p class="finding" data-ru="На тот момент TON Society сообщала о более чем 600 тысячах SBT на более чем 500 тысячах кошельков. Передача прежних обязательств по XP в этом заявлении не описана.">TON Society reported over 600,000 SBTs issued to more than 500,000 wallets. The statement did not document any transfer of prior XP obligations.</p>
+          <dl class="facts"><div><dt data-ru="выдано SBT">SBTs issued</dt><dd data-ru="&gt;600 000">&gt;600,000</dd></div><div><dt data-ru="уникальных кошельков">unique wallets</dt><dd data-ru="&gt;500 000">&gt;500,000</dd></div></dl>
           <div class="refs">
             <span class="pair"><a href="https://web.archive.org/web/20240822133130/https://blog.ton.org/the-new-mission-for-ton-society" target="_blank" rel="noopener noreferrer">TON Society</a><a href="archive/sources/independence.html" target="_blank" rel="noopener" title="TON Society · Archive" data-ru="Копия">Copy</a></span>
             <span class="pair"><a href="https://t.me/toncommunitychannel/571" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 571</a><a href="archive/sources/toncommunitychannel-571.html" target="_blank" rel="noopener" title="Telegram EN · 571 · Archive" data-ru="Копия">Copy</a></span>
@@ -178,48 +186,87 @@
           </div>
         </div>
       </article>
-      <article id="season-six" data-topics="key society tg">
+      <article id="season-six" data-topics="numbers key society tg">
         <div class="when"><a href="#season-six" data-ru="2–12 сен 2024">2–12 Sep 2024</a><small>Season 6</small></div>
         <div class="entry">
           <span class="milestone" data-ru="Главное событие">Key event</span>
           <h2 data-ru="Бейдж даёт допуск к кампании">A badge opens access to a campaign</h2>
           <p data-ru="По условиям TON Society для участия нужно было получить Normie или Degen SBT и выполнить целевые действия. После выпуска бейджа учитывали активность кошелька. В день запуска 12 сентября срок участия указали до 10 октября.">TON Society asked participants to mint Normie or Degen badges and complete qualifying actions. TON Society would track activity after minting. The September 12 announcement initially gave participants until October 10.</p>
-          <div class="refs">
+          <dl class="facts"><div><dt data-ru="общий пул">combined pool</dt><dd data-ru="$1,2M">$1.2M</dd></div><div><dt data-ru="Normie">Normie</dt><dd data-ru="$1M">$1M</dd></div><div><dt data-ru="Degen">Degen</dt><dd data-ru="$200 000">$200,000</dd></div></dl>
+          <div class="refs"><span class="pair"><a href="https://t.me/gram/1643" target="_blank" rel="noopener noreferrer">Telegram · 1643</a><a href="archive/sources/gram-1643.html" data-ru="Копия" target="_blank" rel="noopener">Copy</a></span>
             <span class="pair"><a href="https://web.archive.org/web/20240903095242/https://blog.ton.org/open-league-season-6-is-bringing-airdrops-and-new-changes" target="_blank" rel="noopener noreferrer" data-ru="Сезон 6">Season 6</a><a href="archive/sources/season-six.html" target="_blank" rel="noopener" title="Season 6 · Archive" data-ru="Копия">Copy</a></span>
             <span class="pair"><a href="https://t.me/gram/1505" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1505</a><a href="archive/sources/gram-1505.html" target="_blank" rel="noopener" title="Telegram EN · 1505 · Archive" data-ru="Копия">Copy</a></span>
             <span class="pair"><a href="https://t.me/gram/1529" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1529</a><a href="archive/sources/gram-1529.html" target="_blank" rel="noopener" title="Telegram EN · 1529 · Archive" data-ru="Копия">Copy</a></span>
           </div>
         </div>
       </article>
-      <article id="pause" data-topics="diff tg">
+      <article id="pause" data-topics="numbers diff tg">
         <div class="when"><a href="#pause" data-ru="19 сен — 15 окт 2024">19 Sep – 15 Oct 2024</a><small>Season 6</small></div>
         <div class="entry">
           <h2 data-ru="После паузы изменились сроки">The deadline moves after a pause</h2>
           <p data-ru="19 сентября организаторы объявили паузу с 20 сентября. 15 октября они сообщили, что Normie возобновится на следующий день и продлится до 6 ноября. Уже учтённую активность обещали сохранить.">On September 19 the channel announced a pause starting September 20. On October 15 it announced the Normie restart for the following day, with activity retained and a new end date of November 6.</p>
           <p class="finding" data-ru="Перенос объявили публично. Новый срок 6 ноября относился к Normie.">The revised timetable was announced publicly. The new November 6 deadline applied to Normie.</p>
-          <div class="refs">
+          <dl class="facts"><div><dt data-ru="пул Normie">Normie pool</dt><dd data-ru="$1M">$1M</dd></div></dl>
+          <div class="refs"><span class="pair"><a href="https://t.me/gram/1643" target="_blank" rel="noopener noreferrer">Telegram · 1643</a><a href="archive/sources/gram-1643.html" data-ru="Копия" target="_blank" rel="noopener">Copy</a></span>
             <span class="pair"><a href="https://t.me/gram/1546" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1546</a><a href="archive/sources/gram-1546.html" target="_blank" rel="noopener" title="Telegram EN · 1546 · Archive" data-ru="Копия">Copy</a></span>
             <span class="pair"><a href="https://t.me/gram/1607" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1607</a><a href="archive/sources/gram-1607.html" target="_blank" rel="noopener" title="Telegram EN · 1607 · Archive" data-ru="Копия">Copy</a></span>
           </div>
         </div>
       </article>
-      <article id="defi" data-topics="society tg">
+      <article id="defi" data-topics="key chain numbers society tg diff">
         <div class="when"><a href="#defi" data-ru="25 сен 2024">25 Sep 2024</a><small>TON Society · TBook</small></div>
         <div class="entry">
+          <span class="milestone" data-ru="Главное событие">Key event</span>
           <h2 data-ru="Аирдроп за конкретные действия в DeFi">An airdrop tied to DeFi activity</h2>
           <p data-ru="В канале TON Society подтвердили аирдроп, баллы и токены проектов для участников Late Night DeFi. В условиях перечислили стейкинг на Tonstakers или bemo, внесение средств и заём на EVAA, а также предоставление ликвидности на одной из трёх площадок.">The TON Society channel announced an airdrop, points and project tokens for Late Night DeFi participants. The requirements covered staking on Tonstakers or bemo, supplying and borrowing on EVAA, and providing liquidity on one of three platforms.</p>
           <p class="finding" data-ru="Объявление касалось участников этой кампании. Универсальную ставку за SBT в нём не указывали.">The offer covered this campaign. It did not set a universal rate per SBT.</p>
-          <div class="refs">
+          <dl class="facts"><div><dt data-ru="выплачено по данным TON">reported distributed by TON</dt><dd data-ru="&gt;$50 000">&gt;$50,000</dd></div><div><dt data-ru="получателей по данным TON">reported recipients</dt><dd data-ru="1 500">1,500</dd></div><div><dt data-ru="бюджет двух этапов">budget across two phases</dt><dd data-ru="&gt;$100 000">&gt;$100,000</dd></div></dl><p data-ru="В анонсе от 25 сентября суммы нет. 19 ноября TON сообщил о первом распределении и назвал награды по $1 000 для трёх кошельков и $100–500 для десятков участников. Февральский бюджет охватывает оба этапа, складывать его с ноябрьской суммой нельзя.">The September 25 announcement gave no amount. On November 19 TON reported a distribution and described $1,000 each for three wallets and $100–500 for dozens more. The February budget covers both phases and overlaps the November figure.</p><div class="ledger" id="late-ledger"><dl class="facts verified"><div><dt data-ru="USDT · 15 и 18 ноября 2024">USDT · Nov 15 &amp; 18, 2024</dt><dd data-ru="52 508">52,508</dd></div><div><dt data-ru="TON · 23 февраля 2025">TON · Feb 23, 2025</dt><dd data-ru="9 923,09">9,923.09</dd></div></dl><p data-ru="Переводы подтверждены. Связь с Late Night DeFi вероятна.">Transfers verified. Attribution to Late Night DeFi is probable.</p><p data-ru="Один отправитель провёл обе серии. Для каждого из шести названий взяли крупнейшую коллекцию в реестре. Совпали 1 559 из 1 571 ноябрьского адреса и 3 175 из 3 450 февральских. Метка кампании отсутствует. Даты расходятся с упоминанием октября, число адресов отличается от заявленных 1 500. Эти суммы не включены в итог четырёх кампаний.">Both series share a sender. We used the largest registry collection for each of the six titles. These match 1,559 of 1,571 November addresses and 3,175 of 3,450 February addresses. Transfers have no campaign label. The November dates differ from the October recap and recipient counts differ from the reported 1,500. These amounts are excluded from the four-campaign total.</p><p data-ru="1 572 перевода · 3 × 1 000, 25 × 500, 210 × 100 и 1 334 × 12 USDT. Учтены восемь пакетов, исключён отдельный перевод на 1 USDT спустя пять часов.">1,572 transfers · 3 × 1,000, 25 × 500, 210 × 100 and 1,334 × 12 USDT. Eight batches included. A separate 1 USDT transfer five hours later is excluded.</p><details class="tx"><summary><span data-ru="Транзакции отправителя">Sender transactions</span> · 8 · USDT</summary><ol><li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/c57d609ada14ebca8664960f3a42605e369e0f5e5bf72330f51e78261031d513">2024-11-15 · c57d609a… ↗</a><span>233 ×</span><b>34,808.00 USDT</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/df2d897e8f80618024bd89b831515cfacd3388a8fc94080497ef16ded5dde612">2024-11-15 · df2d897e… ↗</a><span>222 ×</span><b>2,664.00 USDT</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/735830f0be992c129cba386b41ab06b0230d6347fcb81a0d6a3865e5834986ba">2024-11-15 · 735830f0… ↗</a><span>226 ×</span><b>2,712.00 USDT</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/ef317e21d9c6ecb5728f349148f3eee0bf5d6120ae55d306b87a5410bf7e5e9f">2024-11-15 · ef317e21… ↗</a><span>235 ×</span><b>2,820.00 USDT</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/1951dd962a1d012886dcc3f7aad0f545a7bcd685923e490442ef4b7af009c6d5">2024-11-15 · 1951dd96… ↗</a><span>217 ×</span><b>2,604.00 USDT</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/a31887cce5e5c307c0aaf75f015aefbf71e6951831d343381a2ba555acabc33f">2024-11-15 · a31887cc… ↗</a><span>233 ×</span><b>2,796.00 USDT</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/1dff6337551a8af86d8cd7459a189fe819f9b82d16ce08d6cdbb197d4b91bcec">2024-11-15 · 1dff6337… ↗</a><span>64 ×</span><b>768.00 USDT</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/a1935f919cd6e7d6b8e90c832793b9aafe47938865287c26c0954bc5b8aaee5f">2024-11-18 · a1935f91… ↗</a><span>142 ×</span><b>3,336.00 USDT</b></li></ol></details><p data-ru="5 575 переводов · 3 × 219,78, 109 × 13,74, 146 × 3,30 и 5 317 × 1,37 TON. На один адрес приходилось до шести переводов.">5,575 transfers · 3 × 219.78, 109 × 13.74, 146 × 3.30 and 5,317 × 1.37 TON. Some addresses received up to six transfers.</p><details class="tx"><summary><span data-ru="Транзакции отправителя">Sender transactions</span> · 23 · TON</summary><ol><li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/e62a09da3d088673ec0b55bd2ec15d99035eee4dfa21781b0e3cd6b3dcc8044c">2025-02-23 · e62a09da… ↗</a><span>250 ×</span><b>2,612.40 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/441480ed4209718c4b63b26baccfbe5f9a7b2aa2d4901aba8bb2842a9789ba8b">2025-02-23 · 441480ed… ↗</a><span>250 ×</span><b>357.94 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/91346876617af40f42e1fca9ea2c13588bc63c53c05c060e6de39376169fb81f">2025-02-23 · 91346876… ↗</a><span>250 ×</span><b>342.50 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/5f30e818c930b335a1427e370d11aa0c20ad8f2009ad11d1ddea09c3eb685f1a">2025-02-23 · 5f30e818… ↗</a><span>250 ×</span><b>342.50 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/ab6a00f6f143474ad5ef5951f3ae2c42752661d3b72805154897a7c359387cca">2025-02-23 · ab6a00f6… ↗</a><span>250 ×</span><b>342.50 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/b1f46140da70049147edf3f6d9f377e5c50d5fe67a8f42f9736bd60edc605ef6">2025-02-23 · b1f46140… ↗</a><span>250 ×</span><b>342.50 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/141797fd47ffad80629e997cadaff0ef6132bd2909a36295a27df422bbd5af04">2025-02-23 · 141797fd… ↗</a><span>250 ×</span><b>342.50 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/2fc0929bdc8ad8fb383a3c3df2b970ec1ce01e25b25e3cebf15ffdf121fc4eb8">2025-02-23 · 2fc0929b… ↗</a><span>250 ×</span><b>342.50 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/ccba6ff3b0396d6a2cd61f16bba2e09b6a346727be41355d9b4bec35b26111fa">2025-02-23 · ccba6ff3… ↗</a><span>250 ×</span><b>342.50 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/48df22c6556a2468d829d6b397cb68e420c2515cadec6fb9013e94d6a14e863a">2025-02-23 · 48df22c6… ↗</a><span>250 ×</span><b>342.50 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/e3754c49c85dc568a6acd1dc5d1e61388371f568e7c93159b30b27af42ef5324">2025-02-23 · e3754c49… ↗</a><span>250 ×</span><b>342.50 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/e3f4bb8982fe56c55c6e9c2280d5bb7ec545000cf953f15928cfb7333a85ca68">2025-02-23 · e3f4bb89… ↗</a><span>250 ×</span><b>342.50 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/1fc612c88d8642210baaa929f8872a2b6c54a219afd1f41da846d69c2546b044">2025-02-23 · 1fc612c8… ↗</a><span>250 ×</span><b>342.50 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/57c54bff8c935a9012fe9755c98f4872837acaf0e37a933279df005f5117b7fc">2025-02-23 · 57c54bff… ↗</a><span>250 ×</span><b>342.50 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/c2b54c1e2be500a22da6636086ad80a5757f2765e8e9bda0193db80e2f004fb4">2025-02-23 · c2b54c1e… ↗</a><span>250 ×</span><b>342.50 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/3dd07edf748ec878f16ebcfb55463fef5403720af8148c8e2507c4283c80e0ba">2025-02-23 · 3dd07edf… ↗</a><span>250 ×</span><b>342.50 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/5d98447fcb9de01440753c92283e1d735f28a91ef5ee904c7877435f6c666bf2">2025-02-23 · 5d98447f… ↗</a><span>250 ×</span><b>342.50 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/6ad68ebe5ae051c833515fccd1aba0e63f20a5d48f678eb6e157d657eb59fda1">2025-02-23 · 6ad68ebe… ↗</a><span>250 ×</span><b>342.50 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/9bd70216c350fe3ea8a60de9af5723a64a5f0e07c8b21e6ba0537639d9f2e816">2025-02-23 · 9bd70216… ↗</a><span>250 ×</span><b>342.50 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/efe89c91d1dfd87f3eaaa0a445362db4b871584e3ed517e49899b4daed765235">2025-02-23 · efe89c91… ↗</a><span>250 ×</span><b>342.50 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/1a481e0ed3f8e6a7f4d13dfd33f945e76a5973c8853cdd1a2c2e3d6b4344ffc9">2025-02-23 · 1a481e0e… ↗</a><span>250 ×</span><b>342.50 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/0a587c54c9ebe2d23a457f78f2dc8ce0f3c1cbf37a296540e806cbdc4c289617">2025-02-23 · 0a587c54… ↗</a><span>250 ×</span><b>342.50 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/af8b065096df1ab3368e1b94e980458b08e4983e93db22c72fb0c6284608b18c">2025-02-23 · af8b0650… ↗</a><span>75 ×</span><b>102.75 TON</b></li></ol></details><a class="jump" href="final/Late-Night-DeFi-candidates.csv" download data-ru="7 147 переводов · CSV ↓">7,147 transfers · CSV ↓</a><p data-ru="В ончейн-срезе 3 172 выпуска и 1 068 уникальных владельцев. У одного бейджа нет владельца. По каждой коллекции приведены число выпусков и пример создания контракта бейджа. Получение бейджа само по себе не доказывает выплату.">The on-chain snapshot contains 3,172 issues and 1,068 distinct holders. One item has no holder. Each collection has an issue count and a sample deployment. Badge ownership alone cannot prove a payout.</p><details class="tx" id="mint-proof"><summary><span data-ru="Проверить выпуски в Tonviewer">Inspect deployments in Tonviewer</span> · 6</summary><ol><li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/f0af8946927e7728477856735fbb23a72dba2e3bdd16b019ba89b5f65649a709">EVAA Pawnbroker ↗</a><b>421 SBT</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/f81743372b48a7dde0e0ddab25bba06fdfb2e73cdc024054eb8d4f009ab20e65">Storm Trader ↗</a><b>515 SBT</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/2f46abe4e456bfb4093f13f0338799eb4eaeedc901c3d9cd2f75269783001826">DeDust Herald ↗</a><b>461 SBT</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/df4455c6cec40121fc00fa2e551e3707bbbdf43c688ef6a7f611a88530f66056">Bemo Strategist ↗</a><b>577 SBT</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/ef942c45c5b8dae92f160b3a417e3c0634f19040f8da124fa0b3d7f27ba4e1f4">Tonstakers Strategist ↗</a><b>730 SBT</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/40854691ca3c8437674efeca5729b6521aa1e44744b2dca6e3ecae40d6860127">STON Herald ↗</a><b>468 SBT</b></li></ol></details><a class="jump" href="final/Late-Night-DeFi.csv" download data-ru="Шесть коллекций · CSV ↓">Six collections · CSV ↓</a></div>
+          <div class="refs"><span class="pair"><a href="https://t.me/gram/1701" target="_blank" rel="noopener noreferrer">Telegram EN · 1701</a><a href="archive/sources/gram-1701.html" target="_blank" rel="noopener" data-ru="Копия">Copy</a></span><span class="pair"><a href="https://t.me/toncoin_rus/1535" target="_blank" rel="noopener noreferrer">Telegram RU · 1535</a><a href="archive/sources/toncoin-rus-1535.html" target="_blank" rel="noopener" data-ru="Копия">Copy</a></span><span class="pair"><a href="https://gramnews.org/ton-blog/late-night-defi-campaign-end" target="_blank" rel="noopener noreferrer">TON Blog · 2025</a><a href="archive/sources/late-night-defi.html" target="_blank" rel="noopener" data-ru="Копия">Copy</a></span>
             <span class="pair"><a href="https://t.me/toncommunitychannel/646" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 646</a><a href="archive/sources/toncommunitychannel-646.html" target="_blank" rel="noopener" title="Telegram EN · 646 · Archive" data-ru="Копия">Copy</a></span>
           </div>
         </div>
       </article>
-      <article id="wording" data-topics="society diff tg">
+      <article id="wording" data-topics="numbers society diff tg">
         <div class="when"><a href="#wording" data-ru="28–29 окт 2024">28–29 Oct 2024</a><small>Telegram · RU / EN</small></div>
         <div class="entry">
           <h2 data-ru="Выше награда или шанс её получить?">A larger reward or a better chance?</h2>
           <p data-ru="В русском посте сказано «Чем больше SBT, тем выше вознаграждения». На следующий день англоязычный канал сообщил, что дополнительные SBT от TBook повышают шансы получить часть призового фонда. Оба поста продвигали те же кампании.">The Russian post linked more SBTs to larger rewards. A day later the English channel described more TBook SBTs as improving the chances of sharing the pool. Both posts promoted the same campaigns.</p>
           <p class="finding" data-ru="Размер выплаты и вероятность её получить — разные показатели. Ни один пост не устанавливает ставку за бейдж. Это два самостоятельных анонса одной кампании.">Reward size and probability are different. Neither post gives a fixed rate per badge. These are separate announcements, not necessarily translations.</p>
+          <dl class="facts"><div><dt data-ru="SBT в Normie">Normie SBTs</dt><dd data-ru="≤23">≤23</dd></div><div><dt data-ru="SBT в Degen">Degen SBTs</dt><dd data-ru="≤12">≤12</dd></div><div><dt data-ru="общий пул сезона 6">combined S6 pool</dt><dd data-ru="$1,2M">$1.2M</dd></div></dl>
           <div class="refs">
             <span class="pair"><a href="https://t.me/toncoin_rus/1496" target="_blank" rel="noopener noreferrer" class="tg">Telegram RU · 1496</a><a href="archive/sources/toncoin-rus-1496.html" target="_blank" rel="noopener" title="Telegram RU · 1496 · Archive" data-ru="Копия">Copy</a></span>
             <span class="pair"><a href="https://t.me/gram/1643" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1643</a><a href="archive/sources/gram-1643.html" target="_blank" rel="noopener" title="Telegram EN · 1643 · Archive" data-ru="Копия">Copy</a></span>
@@ -233,19 +280,21 @@
           <h2 data-ru="Как Foundation и Society распределили роли">How Foundation and Society described their roles</h2>
           <p data-ru="Стив Юн от TON Foundation и Джек Бут от TON Society совместно представили модель Society DAO. В ней TON Society отвечает за работу с сообществом. За Foundation указаны поддержка, гранты и контроль соответствия. В 2025 году авторы планировали запустить платформу обсуждений и голосований. Бейджи TON Society должны были подтверждать репутацию и открывать доступ к участию.">Steve Yun of TON Foundation and Jack Booth of TON Society outlined Society DAO together. They assigned community operations to TON Society and described Foundation support, grants and compliance oversight. They proposed a public debate and voting platform for 2025, with TON Society badges serving as reputation credentials for participation.</p>
           <p class="finding" data-ru="В документе распределены рабочие задачи. Пункт о том, что TON Society принимает на себя обмен ранее начисленных XP, мы не нашли.">The document assigns operating roles. We found no provision assigning redemption of previously accrued XP to TON Society.</p>
+
           <div class="refs">
             <span class="pair"><a href="https://gramnews.org/ton-blog/ton-s-path-to-decentralization-the-evolution-of-the-governance-model" target="_blank" rel="noopener noreferrer" data-ru="Совместная статья">Joint statement</a><a href="archive/sources/society-dao.html" target="_blank" rel="noopener" title="Joint statement · Archive" data-ru="Копия">Copy</a></span>
             <span class="pair"><a href="https://t.me/toncommunitychannel/735" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 735</a><a href="archive/sources/toncommunitychannel-735.html" target="_blank" rel="noopener" title="Telegram EN · 735 · Archive" data-ru="Копия">Copy</a></span>
           </div>
         </div>
       </article>
-      <article id="outcome" data-topics="society diff tg">
+      <article id="outcome" data-topics="chain numbers society diff tg">
         <div class="when"><a href="#outcome" data-ru="15 ноя 2024">15 Nov 2024</a><small>Season 6</small></div>
         <div class="entry">
           <h2 data-ru="Кто прошёл отбор">Who actually qualified</h2>
           <p data-ru="В итогах TON Society указано около 1,8 млн выпущенных Normie. Примерно 176 тысяч кошельков провели операции минимум в двух приложениях. Для выплаты требовался также рейтинг Normie от 8 баллов. Право на награду получили 20 094 кошелька.">TON Society reported about 1.8 million Normie badges. About 176,000 wallets transacted in at least two participating apps. Eligibility also required a Normie score of at least 8. The reported eligible count was 20,094 wallets.</p>
           <p class="finding" data-ru="По Degen организаторы указали 1 947 получателей. В выборке переводов 11 ноября нашли 1 962 уникальных адреса. Причина разницы в 15 адресов неизвестна.">For Degen the recap lists 1,947 rewarded wallets. Our November 11 transfer sample includes 1,962 unique recipients. The 15-address difference remains unexplained.</p>
-          <div class="refs">
+          <dl class="facts verified"><div><dt data-ru="TON · Degen, 2 378 переводов">TON · Degen, 2,378 transfers</dt><dd data-ru="37 807,30">37,807.30</dd></div><div><dt data-ru="TON · Normie, 20 094 перевода">TON · Normie, 20,094 transfers</dt><dd data-ru="177 933,30">177,933.30</dd></div></dl><p data-ru="Degen получил 217 700 минтов. Порог составлял $200 ликвидности или $1 000 торгов. Средняя награда — $84,50, максимум — $1 000. Для Normie средняя награда — $49,70, максимум — $584,60. Исключены 284 кошелька.">Degen recorded 217,700 mints. The threshold was $200 in liquidity or $1,000 traded. Rewards averaged $84.50 and peaked at $1,000. Normie averaged $49.70 and peaked at $584.60, with 284 wallets excluded.</p>
+          <div class="refs"><a class="jump" href="index.html?view=onchain#tx-Degen" data-home data-ru="Degen · транзакции">Degen · transactions</a><a class="jump" href="index.html?view=onchain#tx-Normie" data-home data-ru="Normie · транзакции">Normie · transactions</a>
             <span class="pair"><a href="https://t.me/gram/1695" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1695</a><a href="archive/sources/gram-1695.html" target="_blank" rel="noopener" title="Telegram EN · 1695 · Archive" data-ru="Копия">Copy</a></span>
             <span class="pair"><a href="https://gramnews.org/ton-blog/open-league-season-6-recap" target="_blank" rel="noopener noreferrer" data-ru="Итоги сезона 6">Season 6 recap</a><a href="archive/sources/season-six-results.html" target="_blank" rel="noopener" title="Season 6 recap · Archive" data-ru="Копия">Copy</a></span>
             <a href="final/Degen-payments.csv" download>Degen · CSV</a>
@@ -253,13 +302,14 @@
           </div>
         </div>
       </article>
-      <article id="winter" data-topics="tg">
+      <article id="winter" data-topics="chain numbers tg">
         <div class="when"><a href="#winter" data-ru="3–26 дек 2024">3–26 Dec 2024</a><small>Season 7</small></div>
         <div class="entry">
           <h2 data-ru="Участие и выплаты посчитали отдельно">Participation and rewards are counted separately</h2>
           <p data-ru="В обучающей серии TON назвал SBT личным подтверждением достижений. В итогах седьмого сезона указаны более 499 тысяч бейджей участия и 5 962 кошелька с наградами. Все 5 962 получателя переводов за 25 декабря есть в реестре бейджа The Open League New Year Airdrop.">The educational series presented an SBT as a personal record of achievements. In the Season 7 results, TON reported over 499,000 participation badges and 5,962 rewarded wallets. All 5,962 recipients of the December 25 transfers appear in the registry for The Open League New Year Airdrop badge.</p>
           <p class="finding" data-ru="С этого адреса также платили Degen и Normie. За 25 декабря проверили все 24 пакетные транзакции. В сообщениях нет названия кампании, а в анонсе нет списка выплат по адресам. Принадлежность серии к New Year весьма вероятна.">The same address also distributed Degen and Normie rewards. We checked all 24 batches on December 25. The transfers carried no campaign label and the announcement provided no address-level payout list. The series is very likely related to New Year.</p>
-          <div class="refs">
+          <dl class="facts verified"><div><dt data-ru="TON отправлено">TON sent</dt><dd data-ru="255 538,42">255,538.42</dd></div><div><dt data-ru="адреса">addresses</dt><dd data-ru="5 962">5,962</dd></div><div><dt data-ru="транзакции отправителя">sender transactions</dt><dd data-ru="24">24</dd></div></dl><p data-ru="В отчёте за 20 дней указаны 24 протокола, пул $1,5 млн и минимальный порог в 45 баллов. Награды от $10 до $1 000, в среднем $251.">The 20-day recap lists 24 protocols, a $1.5M pool and a threshold of 45 points. Rewards ranged from $10 to $1,000 and averaged $251.</p>
+          <div class="refs"><a class="jump" href="index.html?view=onchain#tx-New-Year" data-home data-ru="New-Year · транзакции">New-Year · transactions</a><span class="pair"><a href="https://gramnews.org/ton-blog/the-open-league-new-year-season-review" target="_blank" rel="noopener noreferrer">Season 7 recap</a><a href="archive/sources/new-year-review.html" target="_blank" rel="noopener" data-ru="Копия">Copy</a></span>
             <span class="pair"><a href="https://t.me/gram/1732" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1732</a><a href="archive/sources/gram-1732.html" target="_blank" rel="noopener" title="Telegram EN · 1732 · Archive" data-ru="Копия">Copy</a></span>
             <span class="pair"><a href="https://t.me/toncoin_rus/1564" target="_blank" rel="noopener noreferrer" class="tg">Telegram RU · 1564</a><a href="archive/sources/toncoin-rus-1564.html" target="_blank" rel="noopener" title="Telegram RU · 1564 · Archive" data-ru="Копия">Copy</a></span>
             <span class="pair"><a href="https://t.me/gram/1777" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1777</a><a href="archive/sources/gram-1777.html" target="_blank" rel="noopener" title="Telegram EN · 1777 · Archive" data-ru="Копия">Copy</a></span>
@@ -269,13 +319,14 @@
           </div>
         </div>
       </article>
-      <article id="report-2024" data-topics="key society diff xp">
+      <article id="report-2024" data-topics="numbers key society diff xp">
         <div class="when"><a href="#report-2024" data-ru="22 янв 2025">22 Jan 2025</a><small>TON Society · TON Blog</small></div>
         <div class="entry">
           <span class="milestone" data-ru="Главное событие">Key event</span>
           <h2 data-ru="Годовой отчёт TON упоминает семь аирдропов на сумму свыше $26 млн">TON reports over $26 million across seven airdrops</h2>
           <p data-ru="По данным отчёта, за восемь сезонов The Open League в 2024 году в кампаниях участвовали более двух миллионов человек и свыше 240 проектов. На стр. 10–11 приведены общие суммы, на стр. 21–22 описаны мероприятия TON Society и планы развития Society DAO.">The report counts over two million participants and more than 240 projects across eight seasons of The Open League in 2024. Pages 10–11 cover distributions. Pages 21–22 describe TON Society events and plans for Society DAO.</p>
           <p class="finding" data-ru="В отчёте нет разбивки по SBT и данных об обмене XP на TON. На стр. 10 мартом датирован пилот для проектов. Пользовательский пилот с SBT объявили 29 января.">The report gives no breakdown by SBT ownership or figures for XP redemptions. Page 10 dates the project incentive pilot to March. The user pilot involving SBTs was announced on 29 January.</p>
+          <dl class="facts"><div><dt data-ru="по данным отчёта">reported total</dt><dd data-ru="&gt;$26M">&gt;$26M</dd></div><div><dt data-ru="аирдропов">airdrops</dt><dd data-ru="7">7</dd></div><div><dt data-ru="сезонов">seasons</dt><dd data-ru="8">8</dd></div></dl>
           <div class="refs">
             <a href="archive/sources/TON_in_2024_92c6d5e1d5.pdf#page=12" target="_blank" rel="noopener" data-ru="PDF · стр. 11">PDF · p. 11</a>
             <a href="archive/sources/TON_in_2024_92c6d5e1d5.pdf" download data-ru="Скачать PDF">Download PDF</a>
@@ -284,12 +335,13 @@
           </div>
         </div>
       </article>
-      <article id="identity" data-topics="society tg">
+      <article id="identity" data-topics="numbers society tg">
         <div class="when"><a href="#identity" data-ru="28 янв 2025">28 Jan 2025</a><small>TBook · TON Blog</small></div>
         <div class="entry">
           <h2 data-ru="Как партнёр описал применение cSBT">A partner described cSBT use cases</h2>
           <p data-ru="Каналы TON представили материал о сжатых cSBT и верифицируемых бейджах. В начале статьи прямо указано, что её подготовила команда TBook. В качестве примеров авторы привели новогоднюю кампанию и Late Night DeFi.">TON channels shared an article on compressed and verifiable badges. Its opening credits TBook as the contributor. The article uses the New Year campaign and Late Night DeFi as examples.</p>
           <p class="finding" data-ru="Публикация показывает позицию партнёра. Новых условий обмена XP в ней нет.">The article describes the partner’s position. It gives no new XP redemption terms.</p>
+          <dl class="facts"><div><dt data-ru="снижение затрат по данным TBook">cost reduction reported by TBook</dt><dd data-ru="&gt;50%">&gt;50%</dd></div><div><dt data-ru="пример с New Year">New Year example</dt><dd data-ru="$1,5M">$1.5M</dd></div></dl>
           <div class="refs">
             <span class="pair"><a href="https://gramnews.org/ton-blog/sbt-campaigns-incentives" target="_blank" rel="noopener noreferrer" data-ru="Статья TBook">TBook article</a><a href="archive/sources/sbt-campaigns.html" target="_blank" rel="noopener" title="TBook article · Archive" data-ru="Копия">Copy</a></span>
             <span class="pair"><a href="https://t.me/gram/1810" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1810</a><a href="archive/sources/gram-1810.html" target="_blank" rel="noopener" title="Telegram EN · 1810 · Archive" data-ru="Копия">Copy</a></span>
@@ -297,24 +349,26 @@
           </div>
         </div>
       </article>
-      <article id="defi-results" data-topics="society tg diff xp">
+      <article id="defi-results" data-topics="chain numbers society tg diff xp">
         <div class="when"><a href="#defi-results" data-ru="17 фев 2025">17 Feb 2025</a><small>TON Society</small></div>
         <div class="entry">
           <h2 data-ru="Итоги Late Night DeFi и второй этап наград">Late Night DeFi results and second reward phase</h2>
           <p data-ru="В отчёте TON Society указаны 94 176 участников и более 40 тысяч SBT. Организаторы сообщили о выделении свыше 100 тысяч долларов на два этапа аирдропа. По их словам, в октябре 2024 года наградили ранних участников. Вторую часть анонсировали для наиболее активных.">TON Society reported 94,176 participants and over 40,000 SBTs, with more than $100,000 allocated across two airdrop phases. The organizers said early contributors received rewards in October 2024 and announced a second phase for highly engaged participants.</p>
           <p class="finding" data-ru="В списке наград XP относятся к проекту EVAA. В отчёте нет указания, что это погашение XP из первоначального предложения The Open League.">The report attributes the XP rewards to EVAA. It does not identify them as redemption of the XP in the original Open League proposal.</p>
-          <div class="refs">
+          <dl class="facts"><div><dt data-ru="клейма в разбивке отчёта">claims in the breakdown</dt><dd data-ru="40 032">40,032</dd></div><div><dt data-ru="участников">participants</dt><dd data-ru="94 176">94,176</dd></div><div><dt data-ru="TON в TVL">TON in TVL</dt><dd data-ru="&gt;1 900 000">&gt;1,900,000</dd></div></dl><p data-ru="Tonstakers — 9 042 клейма, bemo — 7 815, Storm — 5 968, STON — 5 852, DeDust — 5 649, EVAA — 5 706. Организаторы также указали 50 000 STORM и $10 000 в stXP. Суммы EVAA XP и TBook TPoints не раскрыты. Для этих бонусов нет проверенной ведомости переводов.">The breakdown lists Tonstakers 9,042, bemo 7,815, Storm 5,968, STON 5,852, DeDust 5,649 and EVAA 5,706. Organizers also cited 50,000 STORM and $10,000 in stXP. EVAA XP and TBook TPoints amounts were unspecified. There is no verified transfer list for these bonuses.</p>
+          <div class="refs"><a class="jump" href="#late-ledger" data-ru="Проверить обе серии переводов">Inspect both transfer series</a><span class="pair"><a href="https://t.me/gram/1701" target="_blank" rel="noopener noreferrer">Telegram EN · 1701</a><a href="archive/sources/gram-1701.html" target="_blank" rel="noopener" data-ru="Копия">Copy</a></span><span class="pair"><a href="https://t.me/toncoin_rus/1535" target="_blank" rel="noopener noreferrer">Telegram RU · 1535</a><a href="archive/sources/toncoin-rus-1535.html" target="_blank" rel="noopener" data-ru="Копия">Copy</a></span>
             <span class="pair"><a href="https://gramnews.org/ton-blog/late-night-defi-campaign-end" target="_blank" rel="noopener noreferrer">TON Society</a><a href="archive/sources/late-night-defi.html" target="_blank" rel="noopener" title="TON Society · Archive" data-ru="Копия">Copy</a></span>
             <span class="pair"><a href="https://t.me/toncommunitychannel/809" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 809</a><a href="archive/sources/toncommunitychannel-809.html" target="_blank" rel="noopener" title="Telegram EN · 809 · Archive" data-ru="Копия">Copy</a></span>
           </div>
         </div>
       </article>
-      <article id="pools" data-topics="society tg">
+      <article id="pools" data-topics="numbers society tg">
         <div class="when"><a href="#pools" data-ru="20 фев 2025">20 Feb 2025</a><small>TON Society · P00LS</small></div>
         <div class="entry">
           <h2 data-ru="Тройные баллы для топ-50 000">Triple points for the top 50,000</h2>
           <p data-ru="Канал TON Society объявил о кампании P00LS Games на Galxe для первых 50 тысяч держателей SBT по баллам. Участникам предложили тройные баллы при распределении пула в 5 млн SPLASH. Снимок рейтинга назначили на 28 февраля.">TON Society’s channel announced a P00LS Games campaign on Galxe for the top 50,000 SBT holders ranked by points. The offer was triple points toward a share of a 5 million SPLASH pool. The snapshot was scheduled for February 28.</p>
           <p class="finding" data-ru="Критерием служило место в рейтинге по баллам. Число бейджей на адресе само по себе не определяет попадание в эту группу.">Eligibility depended on a points ranking. A wallet’s badge count alone cannot establish its rank.</p>
+          <dl class="facts"><div><dt data-ru="SPLASH в пуле">SPLASH pool</dt><dd data-ru="5 000 000">5,000,000</dd></div><div><dt data-ru="мест">top holders</dt><dd data-ru="50 000">50,000</dd></div><div><dt data-ru="множитель баллов">points multiplier</dt><dd data-ru="×3">×3</dd></div></dl>
           <div class="refs">
             <span class="pair"><a href="https://t.me/toncommunitychannel/816" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 816</a><a href="archive/sources/toncommunitychannel-816.html" target="_blank" rel="noopener" title="Telegram EN · 816 · Archive" data-ru="Копия">Copy</a></span>
             <a href="archive/video/pools.mp4" data-ru="▶ Видео">▶ Video</a>
@@ -326,17 +380,19 @@
         <div class="entry">
           <h2 data-ru="SBT для доступа к NFT LiveArt">An SBT to unlock a LiveArt NFT</h2>
           <p data-ru="В совместной кампании LiveArt и TON Society предложили выпустить SBT, чтобы открыть доступ к эксклюзивному NFT с наградами за вклад в экосистему LiveArt. Кампанию анонсировали до конца апреля.">The channel announced a LiveArt and TON Society campaign through the end of April. Participants were invited to mint an SBT to unlock an exclusive NFT with rewards for contributing to LiveArt.</p>
+          <p data-ru="Число NFT и размер награды в посте не указаны.">The post gives no NFT count or reward amount.</p>
           <div class="refs">
             <span class="pair"><a href="https://t.me/toncommunitychannel/852" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 852</a><a href="archive/sources/toncommunitychannel-852.html" target="_blank" rel="noopener" title="Telegram EN · 852 · Archive" data-ru="Копия">Copy</a></span>
           </div>
         </div>
       </article>
-      <article id="jack-builders" data-topics="society jack">
+      <article id="jack-builders" data-topics="numbers society jack">
         <div class="when"><a href="#jack-builders" data-ru="16 апр 2025">16 Apr 2025</a><small>Jack Booth · X</small></div>
         <div class="entry">
           <h2 data-ru="Бут пообещал участникам Builders самые большие доли при аирдропе по бейджам">Booth said Builders would receive the largest shares in badge-based airdrops</h2>
           <p data-ru="По словам Джека Бута, 9 572 участника Builders получили ончейн-бейджи. Он связал их высокие баллы с размером будущих наград.">Jack Booth said 9,572 Builders had collected on-chain badges. He linked their high scores to the size of future rewards.</p>
           <p class="finding" data-ru="Условие в посте — проведение аирдропа с учётом бейджей. Даты, фонда вознаграждений и суммы на один бейдж нет.">The statement was conditional on an airdrop using badges. Booth gave no date, reward pool or amount per badge.</p>
+          <dl class="facts"><div><dt data-ru="Builders по данным Бута">Builders reported by Booth</dt><dd data-ru="9 572">9,572</dd></div></dl><p data-ru="Размер награды и формула расчёта в посте не указаны.">The post gives no amount or calculation formula.</p>
           <div class="refs">
             <span class="pair"><a href="https://x.com/jbfxdotme/status/1912515189997531356" target="_blank" rel="noopener noreferrer">Jack Booth · X</a><a href="archive/sources/x-1912515189997531356.html" target="_blank" rel="noopener" title="Jack Booth · X · Archive" data-ru="Копия">Copy</a></span>
           </div>
@@ -348,6 +404,7 @@
           <h2 data-ru="The Daily TON пересказал удалённый анонс о переименовании">The Daily TON reported a deleted rebranding announcement</h2>
           <p data-ru="Издание сообщило, что аккаунт TON в X опубликовал и вскоре удалил пост о смене названий. По пересказу, каналы TON Society должны были получить название TON Community.">The Daily TON reported that TON’s X account had posted and removed an announcement about renaming TON Society’s channels to TON Community.</p>
           <p class="finding" data-ru="Исходная ссылка возвращает 404. Сохранился пересказ издания. Официальное сообщение вышло 4 июня.">The original link returned 404. The surviving account is a secondary source. The official update followed on 4 June.</p>
+
           <div class="refs">
             <span class="pair"><a href="https://t.me/thedailyton/945" target="_blank" rel="noopener noreferrer" class="tg">The Daily TON · 945</a><a href="archive/sources/thedailyton-945.html" target="_blank" rel="noopener" title="The Daily TON · 945 · Archive" data-ru="Копия">Copy</a></span>
             <a href="https://x.com/ton_blockchain/status/1928111903961928181" target="_blank" rel="noopener noreferrer">TON · X (404)</a>
@@ -361,6 +418,7 @@
           <h2 data-ru="Канал TON Society переименовали в TON Community">TON Society’s channel became TON Community</h2>
           <p data-ru="TON Foundation опубликовала таблицу переименований. Для канала TON Society указаны новое название TON Community и адрес @toncommunitychannel. Там сохранились ранние сообщения TON Society.">TON Foundation published a table of channel changes. It lists TON Community and @toncommunitychannel as the new name and handle for TON Society’s channel. Earlier TON Society posts remain available there.</p>
           <p class="finding" data-ru="В Telegram сообщили также о закрытии другого канала, The Open Network. В этих двух публикациях нет объявления о ликвидации TON Society.">The Telegram announcement also mentioned closing a different channel, The Open Network. Neither source announced the dissolution of TON Society.</p>
+
           <div class="refs">
             <span class="pair"><a href="https://gramnews.org/ton-blog/updated-channels-smarter-communication" target="_blank" rel="noopener noreferrer">TON Foundation</a><a href="archive/sources/channels.html" target="_blank" rel="noopener" title="TON Foundation · Archive" data-ru="Копия">Copy</a></span>
             <span class="pair"><a href="https://t.me/toncommunitychannel/877" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 877</a><a href="archive/sources/toncommunitychannel-877.html" target="_blank" rel="noopener" title="Telegram EN · 877 · Archive" data-ru="Копия">Copy</a></span>
@@ -373,6 +431,7 @@
           <h2 data-ru="Как TONX представила Джека Бута после переименования">How TONX introduced Jack Booth after the rebrand</h2>
           <p data-ru="В анонсе эфира TON of Alpha команда TONX назвала Бута вице-президентом TON Foundation по стратегии в области интеллектуальной собственности.">In its TON of Alpha announcement, TONX introduced Booth as TON Foundation’s VP of IP Strategy.</p>
           <p class="finding" data-ru="Это описание должности со стороны организаторов эфира. Из него нельзя установить статус TON Society.">The event organizers described Booth’s role. The announcement leaves TON Society’s corporate status open.</p>
+
           <div class="refs">
             <span class="pair"><a href="https://x.com/TONX_Studio/status/1942600792801960277" target="_blank" rel="noopener noreferrer">TONX · X</a><a href="archive/sources/x-1942600792801960277.html" target="_blank" rel="noopener" title="TONX · X · Archive" data-ru="Копия">Copy</a></span>
           </div>
@@ -385,6 +444,7 @@
           <h2 data-ru="Бут сообщил об уходе из TON Foundation и финансировании его работы в TON Society">Booth announced his departure and described funding for his work at TON Society</h2>
           <p data-ru="Бут написал, что за несколько недель до публикации ушёл из TON Foundation и теперь возглавляет Mint. По его словам, он работал директором по маркетингу фонда, а затем получал от фонда финансирование как основатель TON Society.">Booth said he had resigned from TON Foundation a few weeks earlier and was taking over as CEO of Mint. He described working as the foundation’s CMO and receiving its funding as a founder of TON Society.</p>
           <p class="finding" data-ru="Независимая организация могла получать финансирование фонда. Бут не сообщил о закрытии TON Society или передаче обязательств по XP. В профиле X он указал TON Society как прежнее название TON Community.">An independent organization can receive foundation funding. Booth did not announce a dissolution or a transfer of XP obligations. His X bio identifies TON Society as the former name of TON Community.</p>
+
           <div class="refs">
             <span class="pair"><a href="https://x.com/jbfxdotme/status/1975676325290778940" target="_blank" rel="noopener noreferrer">Jack Booth · X</a><a href="archive/sources/x-1975676325290778940.html" target="_blank" rel="noopener" title="Jack Booth · X · Archive" data-ru="Копия">Copy</a></span>
             <span class="pair"><a href="https://t.me/tonipclub/45" target="_blank" rel="noopener noreferrer" class="tg">Telegram · 45</a><a href="archive/sources/tonipclub-45.html" target="_blank" rel="noopener" title="Telegram · 45 · Archive" data-ru="Копия">Copy</a></span>
@@ -399,17 +459,19 @@
           <h2 data-ru="Бут объяснил, зачем команда ввела баллы SBT">Booth explained the purpose of SBT scores</h2>
           <p data-ru="В личном канале Бут написал, что команда хотела поощрять давних участников сообщества. Для этого она ввела баллы SBT и таблицы лидеров. Он предложил подключить TON ID к Mint.">On his personal channel, Booth said the team introduced SBT scores and leaderboards to recognize early contributors. He invited users to connect TON ID to Mint.</p>
           <p class="finding" data-ru="Конкретные условия для владельцев SBT команда Mint опубликовала 29 октября.">Mint published eligibility requirements for SBT holders on 29 October.</p>
+
           <div class="refs">
             <span class="pair"><a href="https://t.me/tonipclub/58" target="_blank" rel="noopener noreferrer" class="tg">Telegram · 58</a><a href="archive/sources/tonipclub-58.html" target="_blank" rel="noopener" title="Telegram · 58 · Archive" data-ru="Копия">Copy</a></span>
           </div>
         </div>
       </article>
-      <article id="jack-mint" data-topics="society jack diff">
+      <article id="jack-mint" data-topics="numbers society jack diff">
         <div class="when"><a href="#jack-mint" data-ru="29 окт 2025">29 Oct 2025</a><small>Jack Booth · Mint</small></div>
         <div class="entry">
           <h2 data-ru="Mint объявил ежедневный розыгрыш 25 мест для владельцев SBT">Mint announced a daily draw for 25 early access spots</h2>
           <p data-ru="До начала продажи Snoop × BAYC Бут обещал разыгрывать по 25 мест в день. Требовалось набрать больше 31 000 баллов в Developers или больше 101 000 в Explore TON, подключить TON ID и заблокировать Toncoin.">Booth announced 25 spots a day until the Snoop × BAYC sale. Mint required a score above 31,000 in Developers or above 101,000 in Explore TON, a connected TON ID and locked Toncoin.</p>
           <p class="finding" data-ru="Выигрыш давал доступ к минту до пяти паков на день раньше. Упомянутые в условиях XP относятся к кампании Mint. В публикациях нет данных о погашении XP The Open League.">Winners could mint up to five packs a day early. The XP in the rules belong to Mint’s campaign. The posts provide no evidence of The Open League XP redemptions.</p>
+          <dl class="facts"><div><dt data-ru="мест в день">spots per day</dt><dd data-ru="25">25</dd></div><div><dt data-ru="наборов">packs</dt><dd data-ru="≤5">≤5</dd></div><div><dt data-ru="день раннего доступа">day of early access</dt><dd data-ru="1">1</dd></div></dl>
           <div class="refs">
             <span class="pair"><a href="https://x.com/jbfxdotme/status/1983641031187841385" target="_blank" rel="noopener noreferrer">Jack Booth · X</a><a href="archive/sources/x-1983641031187841385.html" target="_blank" rel="noopener" title="Jack Booth · X · Archive" data-ru="Копия">Copy</a></span>
             <span class="pair"><a href="https://x.com/mintontg/status/1983638003915309249" target="_blank" rel="noopener noreferrer">Mint · X</a><a href="archive/sources/x-1983638003915309249.html" target="_blank" rel="noopener" title="Mint · X · Archive" data-ru="Копия">Copy</a></span>
@@ -424,6 +486,7 @@
           <h2 data-ru="Бут сравнил новую кампанию с опытом SBT">Booth compared a new badge campaign with SBTs</h2>
           <p data-ru="В X Бут анонсировал бейджи Outcome. В личном Telegram он выразил надежду, что новая кампания пройдёт лучше, чем история с SBT, и действительно принесёт людям пользу.">Booth announced Outcome badges on X. On his personal Telegram channel he added, “Hopefully it ends up better than SBTs, and can actually deliver for people.”</p>
           <p class="finding" data-ru="Это личная оценка Бута. Он не уточнил, что именно его разочаровало, и не объявлял о закрытии TON Society.">This was Booth’s personal assessment. He did not explain what disappointed him or announce the closure of TON Society.</p>
+
           <div class="refs">
             <span class="pair"><a href="https://x.com/jbfxdotme/status/2060335218980982995" target="_blank" rel="noopener noreferrer">Jack Booth · X</a><a href="archive/sources/x-2060335218980982995.html" target="_blank" rel="noopener" title="Jack Booth · X · Archive" data-ru="Копия">Copy</a></span>
             <span class="pair"><a href="https://t.me/tonipclub/66" target="_blank" rel="noopener noreferrer" class="tg">Telegram · 66</a><a href="archive/sources/tonipclub-66.html" target="_blank" rel="noopener" title="Telegram · 66 · Archive" data-ru="Копия">Copy</a></span>
@@ -436,17 +499,19 @@
           <h2 data-ru="Сообщение о недоступности TON ID">A report of TON ID downtime</h2>
           <p data-ru="Сторонний канал Rengev сообщил о недоступности сайта и мини-приложения TON ID. На приложенном снимке id.ton.org видна ошибка 503 Service Temporarily Unavailable.">The independent channel Rengev reported that the TON ID site and mini app were unavailable. Its screenshot of id.ton.org shows a 503 Service Temporarily Unavailable response.</p>
           <p class="finding" data-ru="Это наблюдение стороннего автора. По скриншоту нельзя установить дату окончательного отключения сервиса или прекращения деятельности организации.">This is a third-party observation. The screenshot cannot establish permanent shutdown of the service or dissolution of the organization.</p>
+
           <div class="refs">
             <span class="pair"><a href="https://t.me/rengev_crypto/1484" target="_blank" rel="noopener noreferrer" class="tg">Telegram RU · 1484</a><a href="archive/sources/rengev-crypto-1484.html" target="_blank" rel="noopener" title="Telegram RU · 1484 · Archive" data-ru="Копия">Copy</a></span>
           </div>
         </div>
       </article>
-      <article id="ethena" data-topics="society tg">
+      <article id="ethena" data-topics="numbers society tg">
         <div class="when"><a href="#ethena" data-ru="9 июл 2026">9 Jul 2026</a><small>TON Community</small></div>
         <div class="entry">
           <h2 data-ru="Бейдж TON ID упомянули в правилах Ethena">Ethena instructions referenced the TON ID badge</h2>
           <p data-ru="Канал TON Community сообщил, что участникам Ethena с верификационным SBT от TON ID награда в ENA поступает автоматически. Размер зависел от вклада участника. Для остальных описали отдельную проверку адреса.">TON Community said eligible Ethena participants holding a TON ID verification SBT would receive ENA automatically. Rewards depended on contribution. Other participants were given an address verification process.</p>
           <p class="finding" data-ru="Это пример использования ранее выданного бейджа. Из сообщения нельзя установить, работала ли тогда выдача новых SBT через TON ID.">This describes a use for an existing badge. It does not establish whether TON ID was still issuing new badges.</p>
+          <dl class="facts"><div><dt data-ru="сезоны Ethena">Ethena seasons</dt><dd data-ru="4–5">4–5</dd></div></dl><p data-ru="Размер начислений ENA в инструкции не указан.">The instructions do not specify ENA amounts.</p>
           <div class="refs">
             <span class="pair"><a href="https://t.me/toncommunitychannel/1196" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1196</a><a href="archive/sources/toncommunitychannel-1196.html" target="_blank" rel="noopener" title="Telegram EN · 1196 · Archive" data-ru="Копия">Copy</a></span>
           </div>

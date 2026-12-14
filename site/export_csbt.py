@@ -59,24 +59,12 @@ onchain={cid:(holders,tokens) for cid,holders,tokens in db.execute("""
 assert (len(onchain),sum(v[0] for v in onchain.values()),sum(v[1] for v in onchain.values()))==(1817,226050,226432)
 catalog=[[c[0],c[1],c[2],c[3],*onchain.get(c[0],(None,None)),c[4]] for c in cols]
 assert len(catalog)==3811 and sum(c[3] for c in catalog)==18365202
-db.execute('create temp table small(id integer primary key)')
-db.executemany('insert into small values (?)',[(c[0],) for c in cols if c[3]<=10])
-links=list(db.execute('select owner_id-1, collection_id from pairs join small on id=collection_id where in_source=1'))
-assert len(links)==sum(c[3] for c in cols if c[3]<=10)
-views={}
-for key,predicate in [('all',lambda c:False),('flag',lambda c:bool(c[4])),
-                      ('one',lambda c:c[3]==1),('five',lambda c:c[3]<=5),('ten',lambda c:c[3]<=10)]:
-    excluded={c[0] for c in cols if predicate(c)}
-    v=counts.copy()
-    for i,j in links:
-        if j in excluded: v[i]-=1
-    assert v.min()>=0 and v.sum()==sum(c[3] for c in cols if not predicate(c))
-    out=metrics(v,v>0)
-    out.update(collections=len(cols)-len(excluded),groups=[metrics(v,(v>=lo)&(v<hi)) for lo,hi in
-        [(1,2),(2,10),(10,50),(50,100),(100,200),(200,30000)]],heavy=metrics(v,v>=50))
-    assert sum(r['wallets'] for r in out['groups'])==out['wallets']
-    print(key, out['collections'],out['wallets'],out['pairs'],out['heavy'],flush=True)
-    views[key]=out
+# The registry and balance summary always cover every collection.
+out=metrics(counts,counts>0)
+out.update(collections=len(cols),groups=[metrics(counts,(counts>=lo)&(counts<hi)) for lo,hi in
+    [(1,2),(2,10),(10,50),(50,100),(100,200),(200,30000)]],heavy=metrics(counts,counts>=50))
+assert sum(r['wallets'] for r in out['groups'])==out['wallets']
+views={'all':out}
 def friendly(address):
     wc,h=address.split(':')
     b=bytes([17,int(wc)%256])+bytes.fromhex(h)

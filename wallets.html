@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" id="overview">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Wallet explorer · SBT Research</title>
+  <link rel="icon" href="site/favicon.svg">
+  <link rel="stylesheet" href="site/landing.css?v=20261214r3">
+  <link rel="stylesheet" href="site/study.css?v=20261214r3">
+  <link rel="stylesheet" href="site/wallets.css?v=20261214r4">
+  <script defer src="site/wallets.js?v=20261214r4"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="sheet" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 9v12m-6-6h18"/></symbol>
+    <symbol id="doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M8 12h8m-8 4h5"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M7 3v4m10-4v4"/></symbol>
+    <symbol id="badge" viewBox="0 0 24 24"><path d="M10.5 2.4a3 3 0 0 1 3 0l6 3.45A3 3 0 0 1 21 8.45v7.1a3 3 0 0 1-1.5 2.6l-6 3.45a3 3 0 0 1-3 0l-6-3.45A3 3 0 0 1 3 15.55v-7.1a3 3 0 0 1 1.5-2.6Z"/><path d="m8.5 12 2.3 2.4 4.9-5"/></symbol>
+    <symbol id="wallet" viewBox="0 0 24 24"><path d="M19 8V5a2 2 0 0 0-2.5-2L5 5.6C2.6 6.1 2.5 8 2.5 9v9A2.5 2.5 0 0 0 5 20.5h14a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2H5a1.6 1.6 0 0 1-1.55-1.2"/><path d="M21 12h-4a2.2 2.2 0 0 0 0 4.4h4"/></symbol>
+    <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h4l3.5-9 5 18 3.5-9h4"/></symbol>
+    <symbol id="stack" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5Zm-10 10 10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55l-.01-2.16c-3.2.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.04-.72.08-.7.08-.7 1.16.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.12-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.75 0c2.2-1.49 3.15-1.18 3.15-1.18.64 1.58.24 2.75.12 3.04a4.46 4.46 0 0 1 1.19 3.09c0 4.42-2.69 5.39-5.25 5.68.42.36.78 1.06.78 2.15v3.17c0 .31.2.66.8.55A11.5 11.5 0 0 0 12 .7Z"/></symbol>
+  </svg>
+  <a href="#main" class="skip" data-ru="К результатам">Skip to findings</a>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="index.html"><img src="draft/scripts/activity/book/ton-logo.svg" width="85" height="32" alt="TON"><span>SBT Research</span></a>
+      <nav class="research" aria-label="Research pages"><a data-tab="all" href="index.html" data-ru="Все SBT">All SBT</a><a data-tab="onchain" href="index.html?view=onchain" data-ru="Ончейн">On-chain</a><a data-tab="csbt" href="index.html?view=csbt" data-ru="cSBT">cSBT</a><a aria-current="page" data-tab="wallets" href="wallets.html" data-ru="Кошельки">Wallets</a><a data-tab="timeline" href="timeline.html" data-ru="Хронология">Timeline</a></nav>
+      <div class="tools">
+        <button class="language" hidden type="button" aria-label="Переключить на русский"><svg><use href="#globe"/></svg><span>EN</span></button>
+        <a class="github" href="https://github.com/attikusfinch/SBT-research" aria-label="GitHub" target="_blank" rel="noopener"><svg><use href="#github"/></svg><span>GitHub</span></a>
+      </div>
+    </div>
+  </header>
+<main class="wrap" id="main">
+<section class="welcome">
+<h1 data-ru="Отбор кошельков">Wallet explorer</h1>
+</section><section id="loader"><h2 data-ru="2 038 331 адрес со статусом active">2,038,331 addresses with active status</h2><p data-ru="Балансы на 14 декабря 2026 года. Полная история за год есть у 60 845 адресов. Статус active означает, что контракт активирован.">Balances as of December 14, 2026. Full yearly histories cover 60,845 addresses. Active refers to contract status.</p><button id="load" class="button primary" data-ru="Загрузить данные · 88,5 МБ">Load data · 88.5 MB</button><progress id="progress" max="100" value="0" hidden></progress><p role="status" id="status"></p></section><section id="workspace" hidden>
+  <div class="counter"><div><span data-ru="Подходят под условия">Matching addresses</span><strong id="matches" aria-live="polite"></strong></div><div><p id="basis"></p><p id="help"></p></div><button id="save" class="button primary" data-ru="Скачать CSV ↓">Export CSV ↓</button></div>
+  <div class="types">
+    <label>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .5l4-4a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7-.5l-4 4a5 5 0 0 0 7 7l2-2.5"/></svg>
+      <span>On-chain SBT</span>
+      <strong data-ru="78 269">78,269</strong>
+      <input type="checkbox" role="switch" id="regular" checked>
+    </label>
+    <label>
+      <svg aria-hidden="true"><use href="#stack"/></svg>
+      <span>cSBT</span>
+      <strong data-ru="≈ 2 002 567">≈ 2,002,567</strong>
+      <input type="checkbox" role="switch" id="compressed" checked>
+    </label>
+  </div>
+  <div id="filters"></div>
+  <div class="reset-row">
+    <button id="reset">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6M3.7 10A8.5 8.5 0 1 1 5 17"/></svg>
+      <span data-ru="Сбросить">Reset</span>
+    </button>
+  </div>
+  <div class="bar"><h2 data-ru="Результаты">Results</h2><label><span data-ru="Сначала">Sort by</span> <select id="order"></select></label><button id="direction" data-ru="По убыванию ↓">Descending ↓</button></div>
+  <div id="grid"><table><thead><tr id="heading"></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="bar"><span id="range"></span><button id="prev">←</button><button id="next">→</button></div>
+</section>
+<details class="method"><summary><span data-ru="Источники и методика">Sources and method</span></summary>
+<p data-ru="В обе группы входят 42 505 адресов. Нулевой порог отключает условие. Ончейн SBT означает наличие хотя бы одного бейджа в ончейн-срезе. Для cSBT берём адреса, у которых хотя бы одна коллекция реестра отсутствует в ончейн-срезе, и добавляем владельцев SyntheticSbt по 591 проверенной коллекции Getgems. В реестре нет поля типа. Из-за разницы дат возможны ошибки, а часть двойных выпусков остаётся незаметной.">42,505 addresses belong to both groups. A zero threshold disables the condition. On-chain SBT requires a badge in the on-chain snapshot. The cSBT estimate includes addresses with at least one unmatched registry collection and SyntheticSbt holders in the 591 verified Getgems collections. The registry has no type field. Timing differences can misclassify entries and some dual issues may go undetected.</p><p data-ru="Исходная выгрузка Toncenter содержит 2 150 521 запись, включая 112 065 uninit и 125 nonexist. В таблицу вошли только active. Баланс в GRAM — снимок на 14 декабря, а не минимум или среднее за год. Один GRAM соответствует одной единице TON в старой разметке.">The Toncenter export contains 2,150,521 rows, including 112,065 uninit and 125 nonexist. Only active accounts enter the table. GRAM balances are a December 14 snapshot rather than a yearly minimum or average. GRAM and the older TON label use the same base unit.</p><p data-ru="Период с 12 декабря 2025 по 11 декабря 2026 включительно, UTC. Берём полную историю исходящих сообщений из ончейн-выборки владельцев SBT. Неполные истории исключаем из годовых расчётов. Эта группа не представляет все два миллиона адресов.">December 12, 2025 through December 11, 2026 inclusive, UTC. We use complete outgoing message histories in the on-chain SBT sample. Partial histories are excluded from yearly calculations. This subset does not represent all two million addresses.</p><p data-ru="Объём равен сумме нативных TON в исходящих сообщениях с положительной суммой, включая переводы на контракты. Исключены сообщения самому себе и возвратные сообщения с флагом bounced. Это не торговый оборот и не оценка стоимости токенов. Считаем уникальные хеши транзакций, даты UTC и адреса назначения.">Volume sums positive native TON amounts in outgoing messages, including calls to contracts. Self-transfers and messages flagged bounced are excluded. Volume does not measure trading or jetton value. We count distinct transaction hashes, UTC dates and destination addresses.</p><a class="jump" href="final/SBT-balances.zip" download data-ru="Архив балансов · ZIP ↓">Balances · ZIP ↓</a><a class="jump" href="https://github.com/attikusfinch/SBT-research/blob/main/site/build_wallets.py" data-ru="Расчёт метрик ↗">Metric calculation ↗</a></details></main>
+  <footer class="wrap">
+    <span data-ru="Независимое исследование">Independent research by</span>
+    <a class="social" href="https://t.me/fiscaldev" target="_blank" rel="noopener" title="Telegram · @fiscaldev" aria-label="@fiscaldev · Telegram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 4.6c.3-1.5-.6-2-1.8-1.5L2.7 9.8c-1.4.6-1.4 1.35-.24 1.72L7 12.94l10.66-6.7c.5-.31.93-.12.55.22L9.6 14.22l-.33 4.67c.46 0 .66-.21.91-.46l2.2-2.14 4.55 3.36c.84.46 1.44.21 1.65-.78Z"/></svg>@fiscaldev
+    </a>
+    <a class="social" href="https://x.com/d1therer" target="_blank" rel="noopener" title="X · @d1therer" aria-label="@d1therer · X">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.2 8.25L23.3 22h-6.68l-5.23-6.84L5.4 22H2.25l7.68-8.8L1.75 2h6.85l4.72 6.25zM17.8 20h1.85L7.57 3.88H5.59z"/></svg>@d1therer
+    </a>
+    <span class="foot-date"><svg><use href="#cal"/></svg><time datetime="2026-12" data-ru="Срез на декабрь 2026">Data as of December 2026</time></span>
+    <a class="up" href="#overview"><span data-ru="Наверх">Back to top</span><svg><use href="#arrow"/></svg></a>
+  </footer>
+</body>
+</html>

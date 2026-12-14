@@ -15,3 +15,6 @@ archive/sources.zip binary
 
 archive/sources/*.pdf binary
 archive/sources/*.txt text eol=lf
+final/*.zip binary
+final/*.gz binary
+final/*.csv text eol=lf

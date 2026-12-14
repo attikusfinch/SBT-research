@@ -1,3 +1,40 @@
+const params = new URLSearchParams(location.search);
+const view = ['onchain','csbt'].includes(params.get('view')) ? params.get('view') : 'all';
+document.querySelector('[data-tab="' + view + '"]').setAttribute('aria-current','page');
+for (const block of document.querySelectorAll('[data-scope]')) {
+  block.hidden = !block.dataset.scope.split(' ').includes(view);
+}
+function setPanel(group, id, update = false) {
+  for (const button of group.querySelectorAll('button')) {
+    const panel = document.getElementById(button.getAttribute('aria-controls'));
+    button.setAttribute('aria-pressed', panel.id === id);
+    panel.hidden = panel.id !== id;
+  }
+  if (update && group.id === 'directories') {
+    const url = new URL(location.href);
+    url.searchParams.set('directory', id);
+    const filter = document.querySelector('#' + id + ' select').value;
+    if (filter === 'all') url.searchParams.delete('filter');
+    else url.searchParams.set('filter', filter);
+    history.replaceState(null, '', url);
+  }
+}
+for (const group of document.querySelectorAll('.segments')) {
+  for (const button of group.querySelectorAll('button')) {
+    button.onclick = () => setPanel(group, button.getAttribute('aria-controls'), true);
+  }
+}
+const chainFirst = view === 'onchain' || params.get('filter') === 'repeats';
+const initial = params.get('directory');
+setPanel(document.getElementById('directories'),
+  ['registry','chain'].includes(initial) ? initial : chainFirst ? 'chain' : 'registry');
+function revealBatch() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches('details.tx')) target.open = true;
+}
+revealBatch();
+window.addEventListener('hashchange', revealBatch);
+
 const page = document.documentElement;
 if (location.hash === '#claimers') document.getElementById('claimers').open = true;
 const language = document.querySelector('.language');
@@ -15,8 +52,11 @@ function setLanguage(lang) {
   document.querySelector('#report').href = pdf;
   document.querySelector('#scenarios').href = pdf + '#page=3';
   for (const link of document.querySelectorAll('[data-atlas]')) link.href = en ? 'map.html' : 'map.html?lang=ru';
-  for (const link of document.querySelectorAll('[data-csbt]')) link.href = en ? 'csbt.html' : 'csbt.html?lang=ru';
-  document.querySelector('[data-history]').href = en ? 'timeline.html' : 'timeline.html?lang=ru';
+  for (const link of document.querySelectorAll('[data-tab],[data-route]')) {
+    const target = new URL(link.href);
+    if (!en) target.searchParams.set('lang', 'ru');
+    link.href = target.href;
+  }
   document.dispatchEvent(new Event('langchange'));
   language.querySelector('span').textContent = lang.toUpperCase();
   language.setAttribute('aria-label', en ? 'Переключить на русский' : 'Switch to English');
@@ -26,11 +66,10 @@ function setLanguage(lang) {
 
 language.addEventListener('click', () => {
   const lang = page.lang === 'ru' ? 'en' : 'ru';
-  setLanguage(lang);
   const url = new URL(location.href);
   if (lang === 'ru') url.searchParams.set('lang', 'ru');
   else url.searchParams.delete('lang');
-  history.replaceState(null, '', url);
+  location.href = url;
 });
 setLanguage(new URLSearchParams(location.search).get('lang') === 'ru' ? 'ru' : 'en');
 language.hidden = false;

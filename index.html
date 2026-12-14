@@ -12,15 +12,22 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="site/favicon.svg">
   <link rel="preload" as="image" href="site/ton.webp">
-  <link rel="stylesheet" href="site/landing.css?v=20261214k">
-  <link rel="stylesheet" href="site/catalog.css?v=20261214f">
-  <script defer src="site/landing.js?v=20261214k"></script>
-  <script defer src="site/catalog-data.js?v=20261214f"></script>
-  <script defer src="site/catalog.js?v=20261214g"></script>
-  <script defer src="site/activation-data.js?v=20261214a"></script>
-  <script defer src="site/activation.js?v=20261214a"></script>
-  <script defer src="site/activity-data.js?v=20261214a"></script>
-  <script defer src="site/activity-chart.js?v=20261214c"></script>
+  <link rel="stylesheet" href="site/landing.css?v=20261214r3">
+  <link rel="stylesheet" href="site/catalog.css?v=20261214r3">
+  <link rel="stylesheet" href="site/csbt.css?v=20261214r3">
+  <script defer src="site/landing.js?v=20261214r3"></script>
+  <script defer src="site/catalog-data.js?v=20261214r3"></script>
+  <script defer src="site/catalog.js?v=20261214r3"></script>
+  <script defer src="site/activation-data.js?v=20261214r3"></script>
+  <script defer src="site/activation.js?v=20261214r3"></script>
+  <script defer src="site/activity-data.js?v=20261214r3"></script>
+  <script defer src="site/activity-chart.js?v=20261214r3"></script>
+  <link rel="stylesheet" href="site/study.css?v=20261214r3">
+  <script defer src="site/csbt-data.js?v=20261214r3"></script>
+  <script defer src="site/csbt.js?v=20261214r3"></script>
+  <script defer src="site/csbt-catalog-data.js?v=20261214r3"></script>
+  <script defer src="site/estimates.js?v=20261214r3"></script>
+  <script defer src="site/csbt-catalog.js?v=20261214r3"></script>
 </head>
 <body id="overview">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -40,7 +47,7 @@
   <header>
     <div class="wrap top">
       <a class="brand" href="#overview"><img src="draft/scripts/activity/book/ton-logo.svg" width="85" height="32" alt="TON"><span>SBT Research</span></a>
-      <nav class="research" aria-label="Research pages"><a aria-current="page" href="#overview">On-chain SBT</a><a data-csbt href="csbt.html">cSBT</a><a data-history href="timeline.html" data-ru="Хронология">Timeline</a></nav>
+      <nav class="research" aria-label="Research pages"><a data-tab="all" href="index.html" data-ru="Все SBT">All SBT</a><a data-tab="onchain" href="index.html?view=onchain" data-ru="Ончейн">On-chain</a><a data-tab="csbt" href="index.html?view=csbt" data-ru="cSBT">cSBT</a><a data-tab="wallets" href="wallets.html" data-ru="Кошельки">Wallets</a><a data-tab="timeline" href="timeline.html" data-ru="Хронология">Timeline</a></nav>
       <div class="tools">
         <button class="language" hidden type="button" aria-label="Переключить на русский"><svg><use href="#globe"/></svg><span>EN</span></button>
         <a class="github" href="https://github.com/attikusfinch/SBT-research" aria-label="GitHub" target="_blank" rel="noopener"><svg><use href="#github"/></svg><span>GitHub</span></a>
@@ -48,6 +55,8 @@
     </div>
   </header>
   <main id="main">
+
+    <div data-scope="all onchain">
     <div class="intro">
       <div class="wrap">
         <div class="hero">
@@ -67,14 +76,49 @@
             </div>
           </div>
         </div>
+
+    <div data-scope="all">
+<dl class="stats three"><div><dt><svg><use href="#wallet"/></svg><span data-ru="Уникальных адресов">Unique addresses</span></dt><dd data-ru="3 575 525">3,575,525</dd></div><div><dt><svg><use href="#stack"/></svg><span data-ru="Коллекций">Collections</span></dt><dd data-ru="3 811">3,811</dd></div><div><dt><svg><use href="#badge"/></svg><span data-ru="Пар «адрес × коллекция»">Address × collection pairs</span></dt><dd data-ru="18 365 458">18,365,458</dd></div></dl>
+    </div>
+
+    <div data-scope="onchain">
         <dl class="stats three">
           <div><dt><svg><use href="#badge"/></svg><span data-ru="Бейджей SBT">SBTs held</span></dt><dd data-ru="226 432">226,432</dd></div>
           <div><dt><svg><use href="#wallet"/></svg><span data-ru="Кошельков с SBT">Holder wallets</span></dt><dd data-ru="78 277">78,277</dd></div>
           <div><dt><svg><use href="#pulse"/></svg><span data-ru="Активны в 2026 году">Active in 2026</span></dt><dd data-ru="46 075">46,075</dd></div>
 
         </dl>
+
+    </div>
       </div>
     </div>
+
+    </div>
+
+    <div class="csbt" data-scope="csbt">
+    <div class="intro">
+      <div class="wrap">
+        <div class="hero">
+          <div class="copy">
+            <h1><span data-ru="Сжатые">Compressed</span> <em>SBT</em></h1>
+            <p class="lead" data-ru="Один адрес учитывается один раз в каждой коллекции. Тип бейджа в реестре не указан. Часть записей есть и в ончейн-каталоге.">Each address counts once per collection. The registry omits badge type. Some entries also appear in the on-chain directory.</p>
+            <div class="actions">
+              <a class="button primary" href="#balances"><span data-ru="Балансы">Balances</span><svg><use href="#down"/></svg></a>
+              <a class="button secondary" href="index.html?view=onchain#networks" data-route data-ru="Сети активации">Networks</a>
+              <a class="button secondary" href="#catalog"><span data-ru="Каталог">Directory</span><svg><use href="#down"/></svg></a>
+            </div>
+          </div>
+          <img class="layers" src="site/layers.svg" width="560" height="420" alt="">
+        </div>
+      </div>
+    </div>
+    </div>
+<nav class="wrap index-links"><a class="jump" href="#compare" data-scope="all csbt" data-ru="Сверка">Overlap</a><a class="jump" href="#activity" data-scope="all onchain" data-ru="Активность">Activity</a><a class="jump" href="#networks" data-scope="all onchain" data-ru="Сети">Networks</a><a class="jump" href="#balances" data-scope="all csbt" data-ru="Балансы">Balances</a><a class="jump" href="#catalog" data-scope="all onchain csbt" data-ru="Каталог">Directory</a><a class="jump" href="#payments" data-scope="all onchain" data-ru="Выплаты">Payments</a><a class="jump" href="#method" data-scope="all csbt" data-ru="Методика">Method</a><a class="jump" href="#reports" data-scope="all onchain csbt" data-ru="Материалы">Resources</a></nav>
+    <div data-scope="all csbt">
+<section class="wrap compare" id="compare"><div><span class="eyeline" data-ru="Оценка сжатых бейджей">Estimated compressed badges</span><strong data-ru="≈ 18 166 809">≈ 18,166,809</strong></div><div><p data-ru="Из 18 393 392 предметов Getgems вычли 226 583 ончейн-выпуска, включая 151 без владельца. Это оценка по коллекциям. По ней нельзя определить тип бейджа у конкретного человека.">We subtracted 226,583 on-chain issues, including 151 without an owner, from 18,393,392 Getgems items. This collection-level estimate cannot assign a badge type to a specific holder.</p><details><summary data-ru="Как объединены данные">How the datasets overlap</summary><p data-ru="Реестр содержит 18 365 202 пары. Из 226 050 ончейн-пар в нём уже есть 225 794. Добавили 256 новых пар. Один кошелёк с несколькими бейджами одной коллекции даёт одну пару.">The registry contains 18,365,202 pairs and already includes 225,794 of 226,050 on-chain pairs. We added 256 new pairs. Multiple badges in one collection on the same wallet count as one pair.</p><p data-ru="У 3 497 248 адресов реестра совпадений нет, у 42 506 совпала часть коллекций, у 35 771 совпали все. У одного адреса могут быть оба типа бейджа.">3,497,248 registry addresses have no matches, 42,506 match some collections and 35,771 match all. An address may hold both badge types.</p><a class="jump" href="final/SBT-wallet-groups.csv" download data-ru="Группы адресов · CSV ↓">Address groups · CSV ↓</a><p data-ru="В 590 из 591 проверенной коллекции расчёт по детальной выгрузке совпал с числом SyntheticSbt. В одной разница составила один бейдж. Сводка Getgems и детальная выгрузка сняты в разное время. В проверенной части итоговые количества предметов расходятся на 1 155.">In 590 of 591 collections, subtraction using the item-level export matched the SyntheticSbt count. One differed by a single badge. The summary and detailed Getgems snapshots were taken at different times and their totals differ by 1,155 items in that sample.</p></details><a class="jump" href="final/SBT-collections.csv" download data-ru="Сверка 3 811 коллекций · CSV ↓">Compare 3,811 collections · CSV ↓</a></div></section>
+    </div>
+
+    <div class="activity-band" data-scope="all onchain">
     <section class="wrap activity" id="activity">
       <div class="activity-head">
         <div>
@@ -97,7 +141,8 @@
           <p data-ru="57,3% мульти-клеймеров из 27 097 были активны между первым и последним клеймом">were active between first and last claim · 57.3% of 27,097 repeat claimers</p>
         </div>
       </div>
-      <div class="act-main">
+      <div class="segments" id="analysis"><button aria-pressed="true" aria-controls="monthly" data-ru="По месяцам">Monthly</button><button aria-pressed="false" aria-controls="periods" data-ru="По периодам">By period</button><button aria-pressed="false" aria-controls="ranking" data-ru="Топ сообщений">Top messages</button></div>
+      <div class="act-main" id="monthly">
         <div class="act-panel">
           <div class="panel-head">
             <h3 data-ru="Динамика по месяцам">Monthly dynamics</h3>
@@ -114,7 +159,7 @@
           <p class="panel-note" data-ru="Сообщения по месяцам. Пик — сентябрь 2024: 3 857 436. Декабрь 2026 — неполный месяц в исходной выборке.">Messages per month. Peak: September 2024 — 3,857,436. December 2026 is a partial month in the source extract.</p>
         </div>
       </div>
-      <div class="act-bottom">
+      <div class="act-bottom" id="periods" hidden>
         <div class="act-panel">
           <h3 class="act-title" data-ru="Типы транзакций по периодам">Transaction types by period</h3>
           <div class="act-tablewrap">
@@ -134,6 +179,8 @@
           </div>
           <p class="panel-note" data-ru="*Исходящие не-клейм: plain TON/комментарии, Jetton, NFT и прочие контрактные сообщения. Прочие/пустые сообщения не входят в последний столбец.">*Outgoing non-claim: plain TON/comments, Jetton, NFT and other contract messages. Other/empty messages are excluded from the last column.</p>
         </div>
+      </div>
+      <div class="act-bottom" id="ranking" hidden>
         <div class="act-panel">
           <h3 class="act-title" data-ru="Топ исходящих сообщений">Top outgoing messages</h3>
           <ul class="act-bars tops green">
@@ -173,6 +220,10 @@
 
 
     </details>
+
+    </div>
+
+    <div data-scope="all onchain">
     <section id="networks">
       <div class="wrap split">
         <div>
@@ -188,8 +239,58 @@
         </figure>
       </div>
     </section>
-    <section class="wrap" id="catalog">
-      <h2 data-ru="Каталог коллекций">Collection directory</h2>
+
+    </div>
+
+    <div class="csbt balance-band" data-scope="all csbt">
+<section class="wrap chapter" id="balances"><h2 data-ru="Адреса всего реестра">Full registry addresses</h2><p data-ru="Здесь учтены оба типа бейджей. Балансы рассчитаны по всем 3 811 коллекциям. Фильтры каталога на них не влияют.">Both badge types are included. Balances cover all 3,811 collections, regardless of directory filters.</p><div class="scope-wrap">
+        <dl class="stats">
+          <div><dt><svg><use href="#wallet"/></svg><span data-ru="Уникальных адресов">Unique addresses</span></dt><dd id="wallets">3,575,525</dd></div>
+          <div><dt><svg><use href="#badge"/></svg><span data-ru="Пар «адрес — коллекция»">Address–collection pairs</span></dt><dd id="pairs">18,365,202</dd></div>
+          <div><dt><svg><use href="#stack"/></svg><span data-ru="Коллекций">Collections</span></dt><dd id="collections">3,811</dd></div>
+          <div><dt><svg><use href="#pulse"/></svg><span data-ru="Адресов с 50+ коллекциями">Addresses with 50+ collections</span></dt><dd id="heavy">51,568</dd></div>
+        </dl>
+      </div>
+      <h3 data-ru="Балансы владельцев">Holder balances</h3>
+      <p id="summary">562,428 addresses have at least 0.1 GRAM. TON Center returned no record for 1,425,004 addresses.</p>
+      <div id="bands"></div>
+      <p class="note" id="status"></p>
+      <div class="breakdown" hidden>
+        <h3 data-ru="Как меняется баланс с числом коллекций">Balances by collection count</h3>
+        <p id="concentration"></p>
+        <table>
+          <thead><tr><th data-ru="Коллекций">Collections</th><th data-ru="Адресов">Addresses</th><th data-ru="Активны">Active</th><th data-ru="Нет записи">No record</th><th data-ru="≥ 0,1 GRAM">≥ 0.1 GRAM</th><th data-ru="Доля ≥ 0,1">Share ≥ 0.1</th></tr></thead>
+          <tbody id="cohorts"></tbody>
+        </table>
+        <p class="note" data-ru="Доля рассчитана от всех адресов в строке. Статус active описывает состояние аккаунта на момент запроса. По нему нельзя судить о недавних операциях.">The denominator includes every address in the row. Active is the account state at query time. It does not establish recent use.</p>
+      </div>
+    </section>
+
+    </div>
+<section class="wrap" id="catalog"><h2 data-ru="Каталог коллекций">Collection directory</h2><div class="segments" id="directories"><button aria-controls="registry" data-ru="Реестр и cSBT">Registry &amp; cSBT</button><button aria-controls="chain" data-ru="Ончейн">On-chain</button></div><div class="csbt" id="registry">
+      <p data-ru="3 811 коллекций в реестре, из них 1 817 есть в ончейн-срезе (226 050 пар, 226 432 бейджа), 1 994 без совпадений. В 728 коллекциях один адрес. «Реестр» показывает адреса, «≈ cSBT» — оценку числа сжатых бейджей.">3,811 collections in the registry. 1,817 appear on-chain (226,050 pairs, 226,432 badges), 1,994 have no match. 728 have one address. Registry counts addresses. ≈ cSBT estimates compressed badges.</p><div id="csbt-directory" hidden>
+        <div class="filters">
+          <input id="reg-search" type="search" autocomplete="off" placeholder="Name, ID or collection address">
+          <select id="reg-filter">
+            <option value="all" data-ru="Все коллекции">All collections</option>
+            <option value="overlap" data-ru="Есть и ончейн">Also on-chain</option>
+            <option value="only" data-ru="Без ончейн-пар">No on-chain pairs</option>
+            <option value="flag" data-ru="Возможные тестовые">Possible tests</option>
+            <option value="one" data-ru="Один владелец реестра">One registry holder</option>
+            <option value="small" data-ru="До 10 владельцев реестра">Up to 10 registry holders</option>
+            <option value="missing" data-ru="Без названия">Missing title</option>
+          </select>
+          <select id="reg-sort"><option value="estimate" data-ru="По оценке cSBT">By estimated cSBT</option><option selected value="big" data-ru="Сначала крупные">Largest first</option><option value="small" data-ru="Сначала малые">Smallest first</option><option value="onchain" data-ru="По ончейн-владельцам">By on-chain holders</option><option value="id" data-ru="По ID">By ID</option></select>
+          <button class="secondary button" id="reg-csv"><svg><use href="#down"/></svg>CSV</button>
+        </div>
+        <table>
+          <thead><tr><th>ID</th><th data-ru="Коллекция">Collection</th><th data-ru="Реестр">Registry</th><th data-ru="Ончейн">On-chain</th><th>≈ cSBT</th></tr></thead>
+          <tbody id="reg-rows"></tbody>
+        </table>
+        <div class="pager"><span id="reg-range" aria-live="polite"></span><button id="reg-prev">←</button><button id="reg-next">→</button></div>
+        <p class="note" data-ru="В столбце «Ончейн» — владельцы, а после слэша бейджи, если у владельца повторный минт. В CSV попадут все строки по фильтрам.">On-chain shows holders, with badges after “/” when a holder has repeats. CSV includes all filtered rows.</p>
+      </div>
+    </div><div id="chain">
       <p data-ru="В 1 817 коллекциях нашли 226 432 ончейн-бейджа с известным владельцем. У 206 коллекций один владелец. В двух небольших сериях название начинается с Test. Это повод для проверки.">Across 1,817 collections we found 226,432 on-chain badges with known holders. Of these collections, 206 have one holder. Two small series have names starting with Test and merit review.</p>
       <div id="directory" hidden>
         <div class="repeat-summary">
@@ -199,7 +300,7 @@
         <div class="filters">
           <input id="search" type="search" autocomplete="off" placeholder="Name, ID or collection address">
           <select id="filter">
-            <option value="all" data-ru="Все в выборке">All in scope</option>
+            <option value="all" data-ru="Все коллекции">All collections</option>
             <option value="repeats" data-ru="С расхождениями">With discrepancies</option>
             <option value="flag" data-ru="Возможные тестовые">Possible tests</option>
 
@@ -218,9 +319,10 @@
         <div class="pager"><span id="range" aria-live="polite"></span><button id="prev">←</button><button id="next">→</button></div>
         <p class="note" data-ru="Одно число означает, что каждому адресу соответствует один бейдж. Нажмите на жёлтую разницу, чтобы увидеть детали. В CSV попадут все строки по фильтрам.">A single count means one badge per address. Select a yellow difference for details. CSV includes all filtered rows.</p>
       </div>
-    </section>
+    </div></section>
+    <div data-scope="all onchain">
     <section class="wrap" id="payments">
-      <h2 data-ru="Выплаты The Open League">The Open League payments</h2>
+      <h2 data-ru="Выплаты The Open League">The Open League payments</h2><div class="pay-note"><p data-ru="Через Toncenter сверили 30 176 исходящих сообщений в 124 транзакциях. Откройте кампанию, чтобы проверить отправителя, число переводов и сумму каждой транзакции.">Toncenter confirms 30,176 outgoing messages across 124 transactions. Expand a campaign to inspect the sender, transfer count and amount for each transaction.</p><a class="jump" href="final/TON-batches.csv" download data-ru="Все 124 транзакции · CSV ↓">All 124 transactions · CSV ↓</a></div>
       <article class="split">
         <div>
           <h3>Junior Pilot</h3>
@@ -230,6 +332,14 @@
             <a class="link" href="https://t.me/gram/1199" target="_blank" rel="noopener"><span data-ru="Источник">Source</span><svg><use href="#arrow"/></svg></a>
             <a class="link" href="archive/sources/gram-1199.html" target="_blank" rel="noopener"><span data-ru="Архивная копия">Archived copy</span><svg><use href="#doc"/></svg></a>
           </div>
+          <details class="tx" id="tx-Junior-Pilot"><summary><span data-ru="Транзакции отправителя">Sender transactions</span> · 8</summary><ol><li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/40a73a17a43528ad6218cd37f54540f8772c2b4e2aaf3f89ca52937f4c32e116">2024-03-22 · 40a73a17… ↗</a><span>254 ×</span><b>2,540.00 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/8b638d7467e82f602861bffc3d22a7c69205b11c0b27970eb45b0cd9c330b53b">2024-03-22 · 8b638d74… ↗</a><span>246 ×</span><b>2,460.00 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/c6ea53cd7213062ef463eb59a3d33f6329a5f4b861f3d744ea69b0746b391a70">2024-03-22 · c6ea53cd… ↗</a><span>254 ×</span><b>2,540.00 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/7b1c354009767302e460dc652094beb08704c2d8042988e62254c4870050325e">2024-03-22 · 7b1c3540… ↗</a><span>246 ×</span><b>2,460.00 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/e8edda041084a75233e8dcabf27bd87b9e444e8fe0be4bf7ac2658801f180c87">2024-03-22 · e8edda04… ↗</a><span>254 ×</span><b>2,540.00 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/b6d740c5e0a683afb5904fe359d037ff800447efcb9348c309d4314b7f8b3514">2024-03-22 · b6d740c5… ↗</a><span>243 ×</span><b>2,430.00 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/b9b37583cbed2cf7170fbe69de2cd092004ae7d096eb7c4d5a065e96bd35048e">2024-03-22 · b9b37583… ↗</a><span>122 ×</span><b>1,220.00 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/04aae3331d64f4dd08b9a0277c157941b93cc427d3a9f48e25a405ed3790abf9">2024-03-28 · 04aae333… ↗</a><span>123 ×</span><b>1,230.00 TON</b></li></ol></details>
         </div>
         <div class="paid"><strong><span class="amount" data-ru="17 420">17,420</span> <span>TON</span></strong><b class="usd" data-ru="≈ $77 933">≈ $77,933</b></div>
       </article>
@@ -242,6 +352,17 @@
             <a class="link" href="https://t.me/gram/1695" target="_blank" rel="noopener"><span data-ru="Источник">Source</span><svg><use href="#arrow"/></svg></a>
             <a class="link" href="archive/sources/gram-1695.html" target="_blank" rel="noopener"><span data-ru="Архивная копия">Archived copy</span><svg><use href="#doc"/></svg></a>
           </div>
+          <details class="tx" id="tx-Degen"><summary><span data-ru="Транзакции отправителя">Sender transactions</span> · 11</summary><ol><li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/e9fee4ff5cb7f4163fb5ade2cb9349d5bfa0f56ae020cd69adb28ad3b87962b9">2024-11-11 · e9fee4ff… ↗</a><span>168 ×</span><b>354.01 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/26e1b1b53a2d48ca136d93d07e7f052ee68f7521c10c9a1b80af97448aa7631a">2024-11-11 · 26e1b1b5… ↗</a><span>222 ×</span><b>670.97 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/66aac58ef184faa16da9369b971045076a1d1ce101afa3b80af13ace6f94254b">2024-11-11 · 66aac58e… ↗</a><span>221 ×</span><b>1,032.62 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/2b37f885a8ed22edcbe8fccbc0b79fbfee3521e7b2f8296b5a0dbfa2a8c79a0a">2024-11-11 · 2b37f885… ↗</a><span>221 ×</span><b>1,704.23 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/303a26d356551a7cb3ebb027ce68f4caada18cbf21a6d46dc8ec0b81da5d32f4">2024-11-11 · 303a26d3… ↗</a><span>221 ×</span><b>3,232.19 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/863afa93e65457544c8ede711716ce217d0cfca72b9fe413df8ab7248c4f1d25">2024-11-11 · 863afa93… ↗</a><span>220 ×</span><b>11,909.61 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/fa7a06b26f98504c69cbf4fbb9b95903d98d38dab9d8f0153985522794e8b751">2024-11-11 · fa7a06b2… ↗</a><span>222 ×</span><b>370.11 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/e46f8d4449ba5c7224c8ed00943f1cce8921404dc9003992cffc0d2bfa20f66b">2024-11-11 · e46f8d44… ↗</a><span>221 ×</span><b>536.15 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/83d4c882fcbe051c508b2e4d31e1f51589684a805ddf392ae6fd7e49c6a3c622">2024-11-11 · 83d4c882… ↗</a><span>221 ×</span><b>923.97 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/abddea6649ba216f365a2ee2353f15f26792d581f672bc4e86d64b2f3bc76df8">2024-11-11 · abddea66… ↗</a><span>221 ×</span><b>2,146.40 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/f695f381f615c85f1ba19a741d18b5e93c2d424531a5cf4b869d3d3b388a454a">2024-11-11 · f695f381… ↗</a><span>220 ×</span><b>14,927.04 TON</b></li></ol></details>
         </div>
         <div class="paid"><strong><span class="amount" data-ru="37 807,30">37,807.30</span> <span>TON</span></strong><b class="usd" data-ru="≈ $207 946">≈ $207,946</b></div>
       </article>
@@ -254,6 +375,87 @@
             <a class="link" href="https://gramnews.org/ton-blog/open-league-season-6-recap" target="_blank" rel="noopener"><span data-ru="Источник">Source</span><svg><use href="#arrow"/></svg></a>
             <a class="link" href="archive/sources/season-six-results.html" target="_blank" rel="noopener"><span data-ru="Архивная копия">Archived copy</span><svg><use href="#doc"/></svg></a>
           </div>
+          <details class="tx" id="tx-Normie"><summary><span data-ru="Транзакции отправителя">Sender transactions</span> · 81</summary><ol><li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/9125e09fd5b5d643e2440c52ff0cde3f38cfa0f4694dfcfc06c6fa38a65a3a24">2024-11-19 · 9125e09f… ↗</a><span>249 ×</span><b>17,078.57 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/f0e31018eb760938840bf4e6b80b7815be317de77000c7a24fce99cbc8bf108c">2024-11-19 · f0e31018… ↗</a><span>250 ×</span><b>11,143.23 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/ffc6ef0c09fc510d4ab9b5dddeaaf63ed6918caca980fd0a93c337fb24e1f085">2024-11-19 · ffc6ef0c… ↗</a><span>250 ×</span><b>8,598.10 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/f1ff34c0f11b5c864998c3a26586cd1cc8a42eff15baa8375993cbdfeefe181e">2024-11-19 · f1ff34c0… ↗</a><span>250 ×</span><b>7,570.44 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/c7aeacb983a1d1f66fdc56335c737406187a29a7dd7080a120cc8cf8550f7c71">2024-11-19 · c7aeacb9… ↗</a><span>250 ×</span><b>793.74 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/1c49ddf7d7132b85a19117a984aba340d644ad48c801ef0f82f1443ebf6a191b">2024-11-19 · 1c49ddf7… ↗</a><span>250 ×</span><b>6,491.22 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/e1b54e61637d7a2870cfe53df44b10db07d586c7964198b707659cb114bd1280">2024-11-19 · e1b54e61… ↗</a><span>250 ×</span><b>785.56 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/81fcd7d79c3c7d2d67d8fbbed99884f3cb9f95141528f1f2c1bc22c617641d1d">2024-11-19 · 81fcd7d7… ↗</a><span>250 ×</span><b>791.43 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/ab2d7a494841e8610a1c0043e43a391a23689eafe36b5fdc9541778dd024153e">2024-11-19 · ab2d7a49… ↗</a><span>250 ×</span><b>5,671.41 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/ef16a4a8af393885205f7dc99866a8f5a34643bea5d57b8d819ecfd92316d1e0">2024-11-19 · ef16a4a8… ↗</a><span>250 ×</span><b>2,105.97 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/ead7d6ef9cf2737c4812e85b12c3a73d2605843ad7ae27468fe7835f9191c940">2024-11-19 · ead7d6ef… ↗</a><span>250 ×</span><b>5,177.39 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/a1742220981c3970e74ff44175deb9bd38d377913decb00353099f6a869fe047">2024-11-19 · a1742220… ↗</a><span>250 ×</span><b>790.32 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/174a24cc11fa71f9813ef5f3b013a1f5ce5047111a718624c037658bbe776666">2024-11-19 · 174a24cc… ↗</a><span>250 ×</span><b>2,005.38 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/2f94acb155167359999c77ce0a53b59120b96a4368f678d314e0f14132330c98">2024-11-19 · 2f94acb1… ↗</a><span>250 ×</span><b>4,889.93 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/f81786ddf72ea014d54d278e1c28d08518bd062e7c8503eb98f10ba4532eb3ea">2024-11-19 · f81786dd… ↗</a><span>250 ×</span><b>790.57 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/5d4017efe80bda637aaabc97f9f2efb6454a562ce8e8952439889273581dedd9">2024-11-19 · 5d4017ef… ↗</a><span>250 ×</span><b>1,850.67 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/a947b3c9a8960b67284c2ee019c264db3136fd5040a2de685c14321989e17e30">2024-11-19 · a947b3c9… ↗</a><span>250 ×</span><b>753.32 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/51fb0ecc16d41f5cf245fdc2be0aa996a985de4b2542a53737f1e15aac495624">2024-11-19 · 51fb0ecc… ↗</a><span>250 ×</span><b>4,659.71 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/80c424e82ce11896d392cf03b1b6915cbe8fe59e654cdefbb06b58bbbba46701">2024-11-19 · 80c424e8… ↗</a><span>250 ×</span><b>1,795.30 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/5d724820d823059aa8c94a429ac1f7b190d216f215cc5dc850c3720104412cc0">2024-11-19 · 5d724820… ↗</a><span>250 ×</span><b>1,648.91 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/a943e741d2b7b81cb9cef28f8c1a5f64cb69d17ddfef9b3e15fb52669cbbe241">2024-11-19 · a943e741… ↗</a><span>250 ×</span><b>717.91 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/64f1c61dc3089be4077a53f51471de70b54595d37e243b824fa5fd055e6f883e">2024-11-19 · 64f1c61d… ↗</a><span>250 ×</span><b>1,610.81 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/507abf75eccc38546f947571e01708442326a3e6141f270f9764b18f9da86eaa">2024-11-19 · 507abf75… ↗</a><span>250 ×</span><b>712.71 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/4ea5a2822cd1a58077e5fd63946410a3f35e7158e689282518abc8f14cdcdab6">2024-11-19 · 4ea5a282… ↗</a><span>250 ×</span><b>1,511.92 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/feeb005e645324114bb0528ba951aef4c1195067cc7579d0935485976f17e5d6">2024-11-19 · feeb005e… ↗</a><span>250 ×</span><b>720.03 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/945d8a47a46a62073d8c548cc1c11dfc11180890e41ea07e244172fdd973c804">2024-11-19 · 945d8a47… ↗</a><span>250 ×</span><b>1,406.89 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/808b29bf286cc4a4e3c34469e221f45345f3f18d7fecee645dcd85c05191626b">2024-11-19 · 808b29bf… ↗</a><span>250 ×</span><b>1,407.80 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/0260a302cafb14674dfed8a4b70ea0f1d0b4a27aaa7d4e8802091c4bd08d8fca">2024-11-19 · 0260a302… ↗</a><span>250 ×</span><b>718.79 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/5cae4d5c9778b817a14934e86596e92bf7362df3373a36793d57046bdefbcde2">2024-11-19 · 5cae4d5c… ↗</a><span>250 ×</span><b>644.84 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/01098a1fd0141e8141c534c6ba3f96fc95a58ccf8db62efa3cff527180cdbc68">2024-11-19 · 01098a1f… ↗</a><span>250 ×</span><b>624.27 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/7474a7a4aa5abc2f95c66d85eea4ad464c9669d0d5a19b53615f41f9ed797b14">2024-11-19 · 7474a7a4… ↗</a><span>250 ×</span><b>629.62 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/e8bd36bf50cb505e5f1897cad86015d6cd835401c14c480c658b715aeec2598a">2024-11-19 · e8bd36bf… ↗</a><span>250 ×</span><b>572.26 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/a89d63aea232e73095b0bf63bb7e356d99ec57a113abb5b92bd2d0b64b5ef49f">2024-11-19 · a89d63ae… ↗</a><span>250 ×</span><b>1,340.82 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/160b415e92a2fc5a09ae0b5f755915ddda1bd1068dfe46d8f640087325f9580c">2024-11-19 · 160b415e… ↗</a><span>250 ×</span><b>4,463.50 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/d7855c8c0f8021c60d8ebd52d5345659b42c37bb33b86bfb08f9445dbc6b5ef9">2024-11-19 · d7855c8c… ↗</a><span>250 ×</span><b>1,256.51 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/e535543abae0fd5632085c41d600a94cd0c78194c10146ac6b3354b474e6ce7b">2024-11-19 · e535543a… ↗</a><span>250 ×</span><b>572.35 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/ba9a35fe05306fb628284f2f2fdfd03f61fbcc3b1a0a049bfd53e586f9bec15f">2024-11-19 · ba9a35fe… ↗</a><span>250 ×</span><b>4,225.16 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/d7a17badb4207498848e5c3e58f7047bd40a09fa2026f21a66feaf3d0a1f06a6">2024-11-19 · d7a17bad… ↗</a><span>250 ×</span><b>1,204.15 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/633ad0795193b2abf36fea1ec567c8ea3812cb3c27f5f117a40865769642ae20">2024-11-19 · 633ad079… ↗</a><span>250 ×</span><b>576.75 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/1a04ce54cc1e5afd5a8a6371895c224dc52ed3b847191fb93f471e1db4fb9676">2024-11-19 · 1a04ce54… ↗</a><span>250 ×</span><b>576.63 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/335652ccbe8f3e5fc3bc9ffe5726ac6494aa51147afb8cafc2813148a5e5dd69">2024-11-19 · 335652cc… ↗</a><span>250 ×</span><b>1,200.50 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/1ca8f8394a52eee4e8eeede5880d9c89ea7534c36dbb4996ad88081b44acbfa5">2024-11-19 · 1ca8f839… ↗</a><span>250 ×</span><b>4,074.06 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/cd304a62db10b29ae4e8e1179bbcbf2a158f0dfc531270fb56eb2dc8ec39a38b">2024-11-19 · cd304a62… ↗</a><span>250 ×</span><b>575.08 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/8e1ec80b9ad6ae826240b07602850483b63ad04247ad3ed742cb76d2b3ecaf6d">2024-11-19 · 8e1ec80b… ↗</a><span>250 ×</span><b>578.12 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/ad53e8042991765a353b4b5fa694194671732cae9ff9b25bd36570d8a970e92f">2024-11-19 · ad53e804… ↗</a><span>250 ×</span><b>1,159.20 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/19d2607c591a74b4f46df020383cd0f8dccb58e5a5db815ef582a37a614f6820">2024-11-19 · 19d2607c… ↗</a><span>250 ×</span><b>576.90 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/ee16b66a89e0e5300a5a4d07e7a806204fc6cf404112caff320c3716e117827e">2024-11-19 · ee16b66a… ↗</a><span>250 ×</span><b>3,963.24 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/ea470f9949fc7f4718cc34f4e46bc8f8d0850be9f9359512382c29e9d67c149a">2024-11-19 · ea470f99… ↗</a><span>250 ×</span><b>574.42 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/25969325bdd78828932e6135cc6d75251fd83e125fb763fbc878eb65aca46674">2024-11-19 · 25969325… ↗</a><span>250 ×</span><b>3,842.21 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/38d414dc699a9dec24985418050e574b13534326bb1fac6e3468ee461091f6ac">2024-11-19 · 38d414dc… ↗</a><span>250 ×</span><b>571.88 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/8a89f8c35b8c8bed79aac42dcb4f2579ee0e4eb15094f0a32ee00bf9c6cad254">2024-11-19 · 8a89f8c3… ↗</a><span>250 ×</span><b>3,777.44 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/ee2c6e3fe579f8f88c346d081a9d8278928c5bedba396b2b82ec1f5b950f1770">2024-11-19 · ee2c6e3f… ↗</a><span>250 ×</span><b>572.14 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/eb9a49f5c7cb063bd7c61ded90450536b59b0324344babe38ed80653e92cbd96">2024-11-19 · eb9a49f5… ↗</a><span>250 ×</span><b>1,102.81 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/d79e64265a2e23dd9e43dfcf2022e14d5e91830336cf1c388a1035914fc3fedc">2024-11-19 · d79e6426… ↗</a><span>250 ×</span><b>3,590.70 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/8dd2fb6fac5d5941297a8e77007ce74048273d5467665844a4878e54c2fdada1">2024-11-19 · 8dd2fb6f… ↗</a><span>250 ×</span><b>3,524.34 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/6051d1d34099603b0390658da7f364269ca0b5e922137aa14d0adc3ac8a9d0a1">2024-11-19 · 6051d1d3… ↗</a><span>250 ×</span><b>1,033.22 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/414cf5241af5503a7f15650bb0642ff911893abf331b73dafb3a3df46803d3a6">2024-11-19 · 414cf524… ↗</a><span>250 ×</span><b>988.54 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/e9c5959f33d7fc76c42f04ae28f3afc8e00e387b9582df236cb57195b85134c9">2024-11-19 · e9c5959f… ↗</a><span>250 ×</span><b>3,557.60 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/da24d868b9ec179a5122b74aed1ca9358c34c170512ffc95574c71162c149d79">2024-11-19 · da24d868… ↗</a><span>250 ×</span><b>3,598.32 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/9203ffc20e8208a755e3174e352debabdca475844507bcfe2b22107728fae1a0">2024-11-19 · 9203ffc2… ↗</a><span>250 ×</span><b>3,376.70 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/c0e95da5a23e3eb129992d106bec85fc5cdfbcfdf1b0b5b27f25c780fd561207">2024-11-19 · c0e95da5… ↗</a><span>250 ×</span><b>986.10 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/1a64b382ff34fb61085d154c7ab998ba5f4009f563a63fae1953781f810f70d6">2024-11-19 · 1a64b382… ↗</a><span>250 ×</span><b>3,077.13 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/5836480af21a2c8a89fc3997807a6d8ddbbb107ad6cabe4b8154c6827d6113f1">2024-11-19 · 5836480a… ↗</a><span>250 ×</span><b>2,818.44 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/30136c667316b8f6af0475df11f5aee21b137c84ca2786c967b9b7b7685b31d3">2024-11-19 · 30136c66… ↗</a><span>250 ×</span><b>995.48 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/59ed58c819a5b67612312d76cb85901414add89c2f9a22338f81909bf7e7aa21">2024-11-19 · 59ed58c8… ↗</a><span>250 ×</span><b>2,636.48 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/0c0f280a48426becaffcb647fe29976ecd979c2b60c31b6a05f0a5ccb7dae5f2">2024-11-19 · 0c0f280a… ↗</a><span>250 ×</span><b>982.26 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/f033ad8d26675333bd9fc3dae83301454f3b964d7fe527c573727b6bac2ce814">2024-11-19 · f033ad8d… ↗</a><span>250 ×</span><b>2,408.57 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/e8b263d4f93967b6af9b9f04ad2eb27dc7775b024ab45fe13bf1334779b53fe2">2024-11-19 · e8b263d4… ↗</a><span>250 ×</span><b>941.31 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/8749daf7642145d5839157a353cc809c4c6cf2b78869e21a7768be11c81c9252">2024-11-19 · 8749daf7… ↗</a><span>250 ×</span><b>950.56 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/c68b5ebd08971e8fd01030e0bfb33d78b51798f9c30cd1f6861b187ee6f03334">2024-11-19 · c68b5ebd… ↗</a><span>250 ×</span><b>2,256.72 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/40e514d894d1fd811db4b2eb5331feb8a18bc52566bc448d10b1a6c3802bf7d6">2024-11-19 · 40e514d8… ↗</a><span>250 ×</span><b>839.13 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/f9e7d73408cb55dd638831862d28b94ead7091e78eef9c96ad01215774db0b6a">2024-11-19 · f9e7d734… ↗</a><span>250 ×</span><b>846.09 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/c5cb76468a17d411848874cd9411406227b7703bb0babab98ec857005d074bce">2024-11-19 · c5cb7646… ↗</a><span>250 ×</span><b>823.41 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/cbdba086760b7719beb05c7aa4a3db42c7410b008c460d0f14ce15f249e5c322">2024-11-20 · cbdba086… ↗</a><span>250 ×</span><b>566.87 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/15aaba9acb4dda8b83b328f89d947431e7e934cb7ca5d650d1893ab8b3ef6590">2024-11-20 · 15aaba9a… ↗</a><span>250 ×</span><b>577.53 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/0f4ca189f6d0d82e5cb441c58d89a75299ea9a26b3f576486622ad535c3cad82">2024-11-20 · 0f4ca189… ↗</a><span>250 ×</span><b>579.95 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/89da6f40cd760bbff1309fc8469dd419ec07cf9917b988665544c1c8ad5540bd">2024-11-20 · 89da6f40… ↗</a><span>250 ×</span><b>575.84 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/02be3b23cd27d0f1fe4af223758cfd83cb1a940a4ec8782b504469c241b2f562">2024-11-20 · 02be3b23… ↗</a><span>250 ×</span><b>575.45 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/848065b0a5edc1d7cdfaa2c7644093ea008ef3617817d178e03a384161588574">2024-11-20 · 848065b0… ↗</a><span>250 ×</span><b>583.20 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/808df7d39527c6a457abf9d01da8c3be33d8e125323a4ad0f34db83e257ee2da">2024-11-20 · 808df7d3… ↗</a><span>250 ×</span><b>575.67 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/47dc16bb3f988b4d9dfabc78a4bafdb9848a279bc601c09c01e756d2e8449ed7">2024-11-20 · 47dc16bb… ↗</a><span>95 ×</span><b>214.80 TON</b></li></ol></details>
         </div>
         <div class="paid"><strong><span class="amount" data-ru="177 933,30">177,933.30</span> <span>TON</span></strong><b class="usd" data-ru="≈ $969 811">≈ $969,811</b></div>
       </article>
@@ -266,6 +468,30 @@
             <a class="link" href="https://t.me/gram/1777" target="_blank" rel="noopener"><span data-ru="Источник">Source</span><svg><use href="#arrow"/></svg></a>
             <a class="link" href="archive/sources/gram-1777.html" target="_blank" rel="noopener"><span data-ru="Архивная копия">Archived copy</span><svg><use href="#doc"/></svg></a>
           </div>
+          <details class="tx" id="tx-New-Year"><summary><span data-ru="Транзакции отправителя">Sender transactions</span> · 24</summary><ol><li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/1897c12a5a4bd16f4686c740853fc5bb931a51e605358d10327cc692aed9483d">2024-12-25 · 1897c12a… ↗</a><span>213 ×</span><b>388.22 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/7bc2165e123f9f102996766706d319ad902334d64cef78609e49939d65d4e648">2024-12-25 · 7bc2165e… ↗</a><span>250 ×</span><b>537.77 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/ab0d67051e839a2e1b87156af749465357b456e24702d58cb525cf214a0faa85">2024-12-25 · ab0d6705… ↗</a><span>250 ×</span><b>642.05 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/50c9ece46648bb96b56454d5cb6f0e7b06acee7696ce2c329e49f6632fdfd1a8">2024-12-25 · 50c9ece4… ↗</a><span>250 ×</span><b>787.00 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/a80779ec5db29c22be3b3713ace76d73ee7625e8392713940cac9031c70ec065">2024-12-25 · a80779ec… ↗</a><span>250 ×</span><b>950.15 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/125e24818bcd363cb690e73e5c631448892b86d08c066ac88c1b93e0fa53c682">2024-12-25 · 125e2481… ↗</a><span>250 ×</span><b>1,068.12 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/83be03f31ed9751e53180fcb773e3863a85f36ccfb1c3f2b4d4b3515f932cfa4">2024-12-25 · 83be03f3… ↗</a><span>250 ×</span><b>1,268.33 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/9367d8baae05ad0389136f50693906690a900b5766d4343c7d5b8385c5baed66">2024-12-25 · 9367d8ba… ↗</a><span>250 ×</span><b>1,566.57 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/2754418790ff2738565c7f44b9e6ef5541be38c758f99f98413ae6ad39ae5fc6">2024-12-25 · 27544187… ↗</a><span>250 ×</span><b>1,848.81 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/5c751aa2207c0f7abc153ee286a4cc591aeb56b9cbece1c53a95f035917db825">2024-12-25 · 5c751aa2… ↗</a><span>250 ×</span><b>2,282.34 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/3d49b29d36fb9a7670157ab0a49871f09bc68871f640f6cda230ffe4d3684de0">2024-12-25 · 3d49b29d… ↗</a><span>250 ×</span><b>2,886.71 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/737c8c489778a1392c503fd539ff6d6784e63b6156149cf7d3b18ca48afee27a">2024-12-25 · 737c8c48… ↗</a><span>250 ×</span><b>3,739.49 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/1c89729ec4216ff7145393fe44984600a03a49f9af78656feec44c97fb867725">2024-12-25 · 1c89729e… ↗</a><span>250 ×</span><b>4,636.19 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/a700e0880a084bdc82bba890ddfa29620b91fda35b164f4376d7169f132f5635">2024-12-25 · a700e088… ↗</a><span>250 ×</span><b>5,585.43 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/bcaf6c8f97f6ffbc38039cfc46f1a0d4088ac8d81c44b0c4252d10195906c77a">2024-12-25 · bcaf6c8f… ↗</a><span>250 ×</span><b>7,138.39 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/3c190f68a053abc242352532bc925b4ef4ca64173c6cad3e55f71e64336b0c95">2024-12-25 · 3c190f68… ↗</a><span>250 ×</span><b>8,878.07 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/0df74a1b3f4dc081f4b3f2742c7d7fa5c2198704e33682bcebae39bb02c2ccf6">2024-12-25 · 0df74a1b… ↗</a><span>250 ×</span><b>10,332.73 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/e84a8e8d06988a6757953609ff138d3e6c4f13545a5943a678730150de3420de">2024-12-25 · e84a8e8d… ↗</a><span>250 ×</span><b>12,110.13 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/401f5620a1ae538c35bcd8428acf7ec89ddf96719222c8cc3de04012e37f67fd">2024-12-25 · 401f5620… ↗</a><span>250 ×</span><b>15,379.71 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/dfe0787dbf1fda38b9aaa963c83db3dc7bca7abec7a7d853ed81a0e0cf939734">2024-12-25 · dfe0787d… ↗</a><span>250 ×</span><b>21,391.13 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/5bcaa1d8bebc7ea48ebea5db0550e4b29707896d040489943a2854a1d1f5a0d5">2024-12-25 · 5bcaa1d8… ↗</a><span>250 ×</span><b>28,887.27 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/c58ea6bef7e795cb3e24d478c10bba711c73db7e01a9a1b1d75ef84a05cc96d7">2024-12-25 · c58ea6be… ↗</a><span>250 ×</span><b>38,224.17 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/ac9073bb9eff9e33594bff4182c3a592c4d783714564746696c18b926956f31d">2024-12-25 · ac9073bb… ↗</a><span>250 ×</span><b>42,590.00 TON</b></li>
+            <li><a target="_blank" rel="noopener" href="https://tonviewer.com/transaction/d1fb1ba707aba9bbdabba24dbee063fbb2d07971902d6f8570faa45da08c473e">2024-12-25 · d1fb1ba7… ↗</a><span>249 ×</span><b>42,419.64 TON</b></li></ol></details>
         </div>
         <div class="paid"><strong><span class="amount" data-ru="255 538,42">255,538.42</span> <span>TON</span></strong><b class="usd" data-ru="≈ $1 517 622">≈ $1,517,622</b></div>
       </article>
@@ -283,17 +509,32 @@
         <div class="paid"><strong><span class="amount" data-ru="488 699,02">488,699.02</span> <span>TON</span></strong><b class="usd" data-ru="≈ $2 773 312">≈ $2,773,312</b></div>
       </div>
     </section>
+<div class="wrap pending"><h3 data-ru="Late Night DeFi · отдельно от суммы">Late Night DeFi · excluded from total</h3><p data-ru="TON сообщил о выплате свыше $50 000 для 1 500 участников. В блокчейне подтверждён выпуск бейджей всех шести коллекций. Нашли две вероятные серии выплат от одного отправителя.">TON reported over $50,000 distributed to 1,500 participants. Deployments are confirmed for all six badge collections. We identified two likely distributions from the same sender.</p><a class="jump" href="timeline.html?view=all#defi" data-route data-ru="Источники и транзакции ↗">Sources and transactions ↗</a><p data-ru="15 и 18 ноября — 52 508 USDT на 1 571 адрес. 23 февраля — 9 923,09 TON на 3 450 адресов. Связь с кампанией установлена косвенно.">November 15 and 18 · 52,508 USDT to 1,571 addresses. February 23 · 9,923.09 TON to 3,450 addresses. Attribution is indirect.</p></div>
+    </div>
+
+    <div class="csbt" data-scope="all csbt">
+    <section class="wrap chapter" id="method">
+      <h2 data-ru="Как мы считали">Method</h2>
+      <p data-ru="В полном реестре 18 365 202 пары «адрес и коллекция». Из них 225 794 также встречаются в ончейн-каталоге. При сложении итогов эти пары учитывались бы дважды.">The full registry contains 18,365,202 address–collection pairs. Of these, 225,794 also appear in the on-chain catalog. Adding the two dataset totals would double-count entries.</p>
+      <p data-ru="Пример из архива Getgems по TON Helsinki Meetup 5. Из 1 636 адресов у 1 170 виден только сжатый бейдж, у 411 только ончейн-бейдж, у 55 обе записи. Все 466 адресов с ончейн-бейджем уже учтены в этих 1 636.">For TON Helsinki Meetup 5, the Getgems snapshot shows 1,636 addresses. Of those, 1,170 show only a compressed badge, 411 only an on-chain badge and 55 both records. All 466 on-chain addresses are already included in the 1,636.</p>
+      <p data-ru="Источник — реестр TON Society / TON ID из 3 811 коллекций. В нём 728 коллекций с одним адресом. У 37 небольших коллекций в названии есть признаки теста, у 16 — шаблонное название. Если их исключить, останется 3 575 518 адресов.">The TON Society / TON ID registry covers 3,811 collections. Of these, 728 have a single address. We flagged 37 small collections with test terms and 16 with placeholder titles. Excluding them leaves 3,575,518 addresses.</p>
+      <p data-ru="TON Center вернул 2 150 521 запись 14 декабря 2026 года с 08:59 до 09:46 МСК в два приёма. В полном реестре 2 038 331 аккаунт со статусом active, 112 065 uninit и 125 nonexist. Пропуски учитываем отдельно от нулей.">TON Center returned 2,150,521 records on 14 December 2026 in two batches between 08:59 and 09:46 Moscow time. The full registry includes 2,038,331 active, 112,065 uninit and 125 nonexist accounts. Missing records are counted separately from zero balances.</p>
+      <p data-ru="Метки проверки ставим только при 10 владельцах или меньше. Ищем слова test, demo, testing, «тест» и шаблоны вроде Activity Title. Малое число владельцев или отсутствие названия не подтверждает тест. При исключении коллекций пересчитываем пары и число оставшихся адресов.">Only collections with up to 10 holders are screened for test, demo, testing, the Russian equivalent and placeholders such as Activity Title. A small audience or missing title alone is inconclusive. Scope changes recalculate pairs and remaining addresses.</p>
+    </section>
+
+    </div>
     <section class="wrap split" id="reports">
       <div>
         <h2 data-ru="Материалы">Resources</h2>
       </div>
       <div class="resources">
+        <a data-route href="wallets.html"><svg><use href="#wallet"/></svg><span data-ru="Отбор кошельков">Wallet explorer</span><small>CSV</small></a>
         <a href="archive/sources/index.html"><svg><use href="#doc"/></svg><span data-ru="Архив статей и постов">Article and post archive</span><svg><use href="#arrow"/></svg></a>
-        <a href="#catalog"><svg><use href="#stack"/></svg><span data-ru="Каталог ончейн-коллекций">On-chain collection directory</span><svg><use href="#arrow"/></svg></a>
+        <a data-route href="index.html?view=onchain#catalog"><svg><use href="#stack"/></svg><span data-ru="Каталог ончейн-коллекций">On-chain collection directory</span><svg><use href="#arrow"/></svg></a>
         <a href="final/TON-SBT-Report-EN.pdf" target="_blank" rel="noopener"><svg><use href="#doc"/></svg><span data-ru="Отчёт на английском">Report in English</span><small>PDF</small><svg><use href="#arrow"/></svg></a>
         <a href="final/TON-SBT-Report-RU.pdf" target="_blank" rel="noopener"><svg><use href="#doc"/></svg><span data-ru="Отчёт на русском">Report in Russian</span><small>PDF</small><svg><use href="#arrow"/></svg></a>
         <a href="final/TON-SBT-Data.xlsx" download><svg><use href="#sheet"/></svg><span data-ru="Данные и расчёт выплат">Data and budget calculator</span><small>XLSX</small><svg><use href="#down"/></svg></a>
-        <a data-csbt href="csbt.html"><svg><use href="#stack"/></svg><span data-ru="Реестр cSBT и балансы">cSBT registry and balances</span><svg><use href="#arrow"/></svg></a>
+        <a data-route href="index.html?view=csbt#balances"><svg><use href="#stack"/></svg><span data-ru="Реестр cSBT и балансы">cSBT registry and balances</span><svg><use href="#arrow"/></svg></a>
         <a data-atlas href="map.html" target="_blank" rel="noopener"><svg><use href="#globe"/></svg><span data-ru="Интерактивная карта">Interactive wallet map</span><small>HTML</small><svg><use href="#arrow"/></svg></a>
         <a href="https://github.com/attikusfinch/SBT-research" target="_blank" rel="noopener"><svg><use href="#github"/></svg><span data-ru="Источники и скрипты">Sources and scripts</span><small>GitHub</small><svg><use href="#arrow"/></svg></a>
       </div>

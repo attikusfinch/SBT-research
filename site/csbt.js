@@ -1,6 +1,4 @@
-'use strict';
-// Keep links to the former activation map working after its move.
-if (location.hash === '#activation') location.replace('index.html' + location.search + '#networks');
+(() => {
 const $ = id => document.getElementById(id);
 const {views} = window.csbtData;
 const ru = new URLSearchParams(location.search).get('lang') === 'ru';
@@ -14,35 +12,16 @@ function element(tag, text) {
   if (text !== undefined) node.textContent = text;
   return node;
 }
-const lang = document.querySelector('.language');
-if (ru) {
-  document.documentElement.lang = loc;
-  document.title = 'Сжатые SBT в сети TON — независимое исследование';
-  document.querySelectorAll('[data-ru]').forEach(el => el.textContent=el.dataset.ru);
-  document.querySelectorAll('[data-home],[data-history]').forEach(a => a.search='?lang=ru');
-  lang.querySelector('span').textContent = 'RU';
-  lang.setAttribute('aria-label','Switch to English');
-  document.querySelector('.research').setAttribute('aria-label','Страницы исследования');
-}
-lang.addEventListener('click', () => {
-  const url = new URL(location.href);
-  if (ru) url.searchParams.delete('lang');
-  else url.searchParams.set('lang','ru');
-  location.href = url;
-});
-
 const labels = [t('No record','Нет записи'),'0',t('0 < x < 0.1','0 < x < 0,1'),t('0.1 ≤ x < 1','0,1 ≤ x < 1'),'1 ≤ x < 10','≥ 10'];
 const colors = ['#8396ac','#bdacff','#5098ec','#31cafb','#64dfc2','#ffd385'];
 const intervals = ['1','2–9','10–49','50–99','100–199','200+'];
 function stats(){
-  const v=views[$('scope').value];
+  const v=views.all;
   for (const id of ['wallets','pairs','collections']) $(id).textContent=num(v[id]);
   $('heavy').textContent=num(v.heavy.wallets);
-  $('delta').textContent=v===views.all ? t('Full registry','Полный реестр') :
-    t('Excluded ','Исключено · ')+num(views.all.wallets-v.wallets)+t(' addresses · ',' адресов · ')+num(views.all.pairs-v.pairs)+t(' pairs',' пар');
   const funded=num(v.funded)+' ('+share(v.funded,v.wallets)+')';
-  $('summary').textContent=t(funded+' have at least 0.1 GRAM. The chart shows balances in GRAM for all selected addresses.',
-    'Баланс от 0,1 GRAM имеют '+funded+' адресов. На графике показаны балансы в GRAM по всей выборке.');
+  $('summary').textContent=t(funded+' have at least 0.1 GRAM. The chart shows balances in GRAM for the full registry.',
+    'Баланс от 0,1 GRAM имеют '+funded+' адресов. На графике показаны балансы в GRAM по всему реестру.');
   const scale=element('div'), legend=element('div');
   scale.className='scale';
   legend.className='legend';
@@ -74,6 +53,6 @@ function stats(){
     return tr;
   }));
 }
-$('scope').onchange=stats;
 stats();
-for(const el of [lang,document.querySelector('.scope-tools'),document.querySelector('.breakdown')]) el.hidden=false;
+document.querySelector('.breakdown').hidden = false;
+})();

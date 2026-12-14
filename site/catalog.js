@@ -21,7 +21,7 @@ function query(){
   const url=new URL(location.href);
   if ($('filter').value==='all') url.searchParams.delete('filter');
   else url.searchParams.set('filter',$('filter').value);
-  if (url.href!==location.href) history.replaceState(null,'',url);
+  if (!document.getElementById('chain').hidden && url.href!==location.href) history.replaceState(null,'',url);
   matches=cols.filter(r=>filters[$('filter').value](r) &&
     (!term || r[1].toLowerCase().includes(term) || r[2].toLowerCase().includes(term) || String(r[0])===term));
   matches.sort((a,b)=>(order==='big'?b[3]-a[3]:order==='small'?a[3]-b[3]:order==='gap'?gap(b)-gap(a):0)||a[0]-b[0]);
@@ -122,7 +122,7 @@ function localize(){
   })) $(id).setAttribute('aria-label',label);
   list();
 }
-const queryFilter = new URLSearchParams(location.search).get('filter');
+const queryFilter = !document.getElementById('chain').hidden && new URLSearchParams(location.search).get('filter');
 if (Object.hasOwn(filters,queryFilter)) $('filter').value=queryFilter;
 query();
 localize();

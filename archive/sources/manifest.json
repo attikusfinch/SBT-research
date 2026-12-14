@@ -948,6 +948,59 @@
       "state_file": "vote-state.json",
       "state_sha256": "3954dd614c9dd23c9fa95af255b049459e9bb2c7008cdfa8b01a45c748c370f7",
       "extraction": "English description from the proposal contract data (BOC). The text includes the original video markup."
+    },
+    {
+      "type": "telegram",
+      "file": "gram-1701.html",
+      "source": "https://t.me/gram/1701",
+      "other_sources": {},
+      "author": "@gram",
+      "title": "The Late Night DeFi Campaign Roundup",
+      "language": "en",
+      "published": "2024-11-19T16:30:47+00:00",
+      "images": [
+        "media/5d06d9c247698efa2f.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "12b085b106bf0fd062269b0733b395acf269aa02161a251de7f5d67f850ccf84",
+      "body_text_sha256": "adfb7aba43348bc66458da93b0376a85da41ab9dfdfc794a13359b4c8c28dbbd"
+    },
+    {
+      "type": "telegram",
+      "file": "toncoin-rus-1535.html",
+      "source": "https://t.me/toncoin_rus/1535",
+      "other_sources": {},
+      "author": "@toncoin_rus",
+      "title": "Итоги программы Late Night DeFi",
+      "language": "ru",
+      "published": "2024-11-20T09:00:06+00:00",
+      "images": [
+        "media/5d06d9c247698efa2f.jpg"
+      ],
+      "video": null,
+      "source_html_sha256": "9495c9c617702e908b62238724ed3e03ddc2088cfa354c83995a2be941e0e641",
+      "body_text_sha256": "d4c35edf8dc22c915d7b71e5ed8f2e984ecef9c6e5b2958e055f4bf382d672e2"
+    },
+    {
+      "type": "blog",
+      "file": "new-year-review.html",
+      "source": "https://gramnews.org/ton-blog/the-open-league-new-year-season-review",
+      "other_sources": {
+        "TON Blog": "https://blog.ton.org/the-open-league-new-year-season-review",
+        "Wayback Machine": "https://web.archive.org/web/20241226140435/https://blog.ton.org/the-open-league-new-year-season-review"
+      },
+      "author": "TON Society",
+      "title": "The Open League New Year Season review",
+      "language": "en",
+      "published": "2024-12-26T11:30:00.000Z",
+      "images": [
+        "media/52bedb1d23924edf5b.png",
+        "media/ce9c7e3821688ae5a3.png",
+        "media/cfcf779dbde3cdf3e1.png"
+      ],
+      "video": null,
+      "source_html_sha256": "ee54b5f01cfcfbabeed29b8c1c16422e198e83c2f215fb00bb6d6a5de609076f",
+      "body_text_sha256": "7a1934d3f0af07c76de6fdc855b876ce48731d1e841f85a385a3de0f86dd3c7d"
     }
   ]
 }

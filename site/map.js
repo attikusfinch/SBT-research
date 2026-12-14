@@ -36,6 +36,7 @@ function localize() {
   document.documentElement.lang = lang;
   document.title = tr('Wallet map', 'Карта кошельков') + ' · TON SBT Research';
   for (const label of labels) label.node.textContent = label[lang];
+  $('#explore').href = './wallets.html' + (ru ? '?lang=ru' : '');
   $('#home').href = $('#return').href = './index.html' + (ru ? '?lang=ru' : '') + '#networks';
   $('#archive').href = 'draft/TON-SBT-Atlas.html' + (ru ? '' : '#en');
   $('.language span').textContent = lang.toUpperCase();
