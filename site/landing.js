@@ -11,7 +11,7 @@ function setLanguage(lang) {
   const en = lang === 'en';
   const pdf = 'final/TON-SBT-Report-' + lang.toUpperCase() + '.pdf';
   for (const entry of labels) entry.node.textContent = entry[lang];
-  document.title = en ? enTitle : 'Бейджи SBT в сети TON — независимое исследование';
+  document.title = en ? enTitle : 'Исследование SBT в TON Society';
   document.querySelector('#report').href = pdf;
   document.querySelector('#scenarios').href = pdf + '#page=3';
   for (const link of document.querySelectorAll('[data-atlas]')) link.href = en ? 'map.html' : 'map.html?lang=ru';

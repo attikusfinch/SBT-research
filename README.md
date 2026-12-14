@@ -1,4 +1,4 @@
-# TON Society и TON ID · исследование SBT
+# Исследование SBT в TON Society
 
 **[Сайт исследования](https://attikusfinch.github.io/SBT-research/)** · [Итоговый отчёт на русском](final/TON-SBT-Report-RU.pdf) · [English report](final/TON-SBT-Report-EN.pdf) · [Данные и расчёт выплат в Excel](final/TON-SBT-Data.xlsx)
 

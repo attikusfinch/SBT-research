@@ -302,7 +302,7 @@ function showGroup(groupIndex, index) {
   caption.id = 'transfer';
   field.classList.toggle('compact', chain.wallets.length < 7);
   field.append(caption);
-  $('#hint').textContent = tr('Each circle counts TON Society and TON ID badges in one wallet.', 'В круге — число SBT от TON Society и TON ID на одном кошельке.');
+  $('#hint').textContent = tr('Each circle counts TON Society SBTs in one wallet.', 'В круге — число SBT от TON Society на одном кошельке.');
   goTo(index);
 }
 
