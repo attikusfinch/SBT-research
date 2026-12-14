@@ -159,20 +159,33 @@ function fail(message) {
   $('loader').hidden=false;
   $('progress').hidden=true;
   $('status').textContent=t('Could not load data. Retry in a current browser. ','Не удалось загрузить данные. Повторите в современном браузере. ')+message;
+  $('load').hidden=false;
   $('load').disabled=false;
 }
-$('load').onclick=()=>{
+function start(restoreOnly) {
   $('load').disabled=true;
-  $('progress').hidden=false;
-  $('status').textContent=t('Loading…','Загрузка…');
+  $('load').hidden=restoreOnly;
+  $('progress').value=0;
+  $('progress').hidden=restoreOnly;
+  $('status').textContent=restoreOnly ? '' : t('Loading…','Загрузка…');
   try {
-    worker=new Worker('site/wallet-worker.js?v=20261214r3');
+    worker=new Worker('site/wallet-worker.js?v=20261214r6');
     worker.onerror=e=>fail(e.message||'Worker');
     worker.onmessage=({data})=>{
+      if (data.miss) {
+        worker.terminate();
+        $('status').textContent='';
+        $('progress').hidden=true;
+        $('load').disabled=false;
+        $('load').hidden=false;
+        return;
+      }
       if(data.error) return fail(data.error);
       if(data.progress!==undefined) {
+        $('progress').hidden=false;
         $('progress').value=data.progress;
-        $('status').textContent=(data.progress<80?t('Downloading','Загрузка'):t('Checking and indexing','Проверка и сортировка'))+' · '+data.progress+'%';
+        $('status').textContent=(restoreOnly ? t('Restoring saved data','Открываем сохранённые данные') :
+          data.progress<80?t('Downloading','Загрузка'):t('Checking and indexing','Проверка и сортировка'))+' · '+data.progress+'%';
       }
       if(data.exported) $('save').textContent=t('Preparing ','Подготовка ')+num(data.exported);
       if(data.csv) {
@@ -190,6 +203,8 @@ $('load').onclick=()=>{
         render(data);
       }
     };
-    worker.postMessage({load:true,query:query()});
+    worker.postMessage({load:true,restoreOnly,query:query()});
   } catch(e) {fail(e.message);}
-};
+}
+$('load').onclick=()=>start(false);
+start(true);

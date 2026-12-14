@@ -8,8 +8,9 @@ let loaded = 0, active = 0, historyCount = 0;
 let addresses, balance, collections, chain, annual, annualIndex, order, orderBy;
 let selection, selected = 0, last;
 const exact = new Map();
-async function download([file, length, digest]) {
-  const response = await fetch('../final/' + file);
+const cacheName = 'sbt-research-wallets-v1';
+
+async function verifiedBytes(response, [file, length, digest]) {
   if (!response.ok) throw Error(file + ' · HTTP ' + response.status);
   const out = new Uint8Array(length);
   let pos = 0;
@@ -27,6 +28,32 @@ async function download([file, length, digest]) {
     throw Error(file + ' · SHA-256');
   return out;
 }
+// A page visit may restore verified files, but only an explicit click can fetch them.
+async function input(spec, cache, restoreOnly) {
+  const url = '../final/' + spec[0];
+  const before = loaded;
+  if (cache) {
+    try {
+      const saved = await cache.match(url);
+      if (saved && saved.headers.get('X-Snapshot') === spec[2]) {
+        return await verifiedBytes(saved, spec);
+      }
+    } catch {
+      // Read failures and damaged entries are cache misses.
+      loaded = before;
+    }
+  }
+  if (restoreOnly) return null;
+  const bytes = await verifiedBytes(await fetch(url), spec);
+  if (cache) {
+    try {
+      await cache.put(url, new Response(bytes, {headers:{'X-Snapshot':spec[2]}}));
+    } catch {
+      // Storage can be full or unavailable in private browsing. Keep the current session usable.
+    }
+  }
+  return bytes;
+}
 function member(zip) {
   const v = new DataView(zip.buffer);
   for (let pos=0; v.getUint32(pos,true)===0x04034b50;) {
@@ -38,15 +65,23 @@ function member(zip) {
   }
   throw Error('csbt-balances.csv');
 }
-async function load() {
-  const compressed = await download(metrics);
+async function load(restoreOnly) {
+  let cache;
+  try {
+    cache = await self.caches.open(cacheName);
+  } catch {
+    // Storage can be disabled by the browser.
+  }
+  const compressed = await input(metrics, cache, restoreOnly);
+  if (!compressed) return false;
+  const zip = await input(archive, cache, restoreOnly);
+  if (!zip) return false;
   const bytes = await new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   collections = new Uint16Array(bytes,0,N);
   chain = new Uint16Array(bytes,N*2,N);
   annual = JSON.parse(utf.decode(new Uint8Array(bytes,N*4)));
   annualIndex = new Uint32Array(N);
   for (const row of annual) annualIndex[row[0]] = ++historyCount;
-  const zip = await download(archive);
   addresses = new Uint8Array(N*48);
   balance = new Float64Array(N);
   const stream = new Blob([member(zip)]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
@@ -74,6 +109,7 @@ async function load() {
   selection=new Uint32Array(N);
   for(let i=0;i<N;i++) order[i]=i;
   postMessage({progress:98});
+  return true;
 }
 function coin(n) {
   if (n===null) return '';
@@ -140,7 +176,10 @@ function exportRows() {
 }
 onmessage=async ({data})=>{
   try {
-    if(data.load) await load();
+    if (data.load && !await load(data.restoreOnly)) {
+      postMessage({miss:true});
+      return;
+    }
     if(data.query) filter(data.query);
     if(data.page!==undefined) page(data.page);
     if(data.csv) exportRows();
