@@ -29,22 +29,28 @@ function node(tag,text='') {
   el.textContent=text;
   return el;
 }
-const fields=[
+const periods=$('periods'), scopeNote=$('scope-note');
+const periodButtons = document.querySelectorAll('[data-period]');
+let year=false;
+const fieldsForPeriod=()=>[
   [t('Balance · GRAM','Баланс · GRAM'),10000,true],
   [t('Registry collections','Коллекции в реестре'),2756],
   [t('On-chain collections','Ончейн-коллекции'),747],
-  [t('Volume · TON','Объём · TON'),10000,true],
-  [t('Transactions','Транзакции'),10000],
-  [t('Active days','Активные дни'),365],
-  [t('Recipients','Получатели'),10000]
+  [year?t('Outgoing · TON','Исходящие · TON'):t('Volume · TON','Объём · TON'),10000,true],
+  [t('Transactions','Транзакции'),year?10000:561134],
+  [t('Active days','Активные дни'),year?365:1710],
+  ...(year ? [] : [
+    [t('Outgoing · TON','Исходящие · TON'),10000,true],
+    [t('Incoming · TON','Входящие · TON'),10000,true]
+  ])
 ];
-const limits=fields.map(()=>0);
+let fields,limits;
 let worker, offset=0, desc=true, timer, revision=0;
 const known=node('input');
 known.type='checkbox';
 known.setAttribute('role','switch');
 function query() {
-  return {revision,key:Number($('order').value),desc,csbt:$('compressed').checked,sbt:$('regular').checked,known:known.checked,limits};
+  return {revision,year,key:Number($('order').value),desc,csbt:$('compressed').checked,sbt:$('regular').checked,known:known.checked,limits};
 }
 function update() {
   revision++;
@@ -53,54 +59,94 @@ function update() {
   timer=setTimeout(()=>worker.postMessage({query:query()}),90);
 }
 const resets=[];
-$('heading').append(node('th',t('Address','Адрес')));
-fields.forEach(([title,max,money],i)=>{
-  if(i===0 || i===3) {
-    const intro=node('div');
-    intro.className='filter-title';
-    intro.append(node('h3',i===0?t('Snapshot · December 14, 2026','Срез · 14 декабря 2026'):t('Year · Dec 12, 2025 – Dec 11, 2026','Год · 12.12.2025 – 11.12.2026')));
-    if(i===3) {
-      const label=node('label');
-      label.append(known,t(' Only complete histories',' Только с полной историей'));
-      intro.append(label);
-    }
-    $('filters').append(intro);
+function buildFields() {
+  const previous=limits?.slice(0,3);
+  fields=fieldsForPeriod();
+  limits=fields.map((_,i)=>previous?.[i]??0);
+  resets.length=0;
+  $('heading').replaceChildren();
+  $('filters').replaceChildren();
+  $('order').replaceChildren();
+  for (const button of periodButtons) {
+    button.setAttribute('aria-pressed',String(year===(button.dataset.period==='year')));
   }
-  const option=node('option',title);
-  option.value=i;
-  $('order').append(option);
-  $('heading').append(node('th',title));
-  const wrap=node('div'), name=node('label',title+(money?' >':' ≥')), range=node('input'), value=node('input');
-  name.htmlFor='field-'+i;
-  value.id=name.htmlFor;
-  wrap.className='slider';
-  range.type='range';
-  value.type='number';
-  value.min=range.min=0;
-  value.step=money?'any':'1';
-  value.max=max;
-  value.inputMode=money?'decimal':'numeric';
-  range.max=money?1000:max;
-  range.setAttribute('aria-label',title);
-  const sync=(v,typing=false)=>{
-    const n=Math.min(max,Math.max(0,money?v:Math.round(v)));
-    limits[i]=n;
-    if(!typing) value.value=n;
-    range.value=money?Math.round(1000*Math.log1p(n)/Math.log1p(max)):n;
-    range.setAttribute('aria-valuetext',num(n));
-    range.style.setProperty('--at',(range.value/range.max*100)+'%');
-  };
-  range.oninput=()=>{
-    sync(money?Math.round(100*Math.expm1(range.value/1000*Math.log1p(max)))/100:Number(range.value));
+  $('heading').append(node('th',t('Address','Адрес')));
+  fields.forEach(([title,max,money],i)=>{
+    if(i===0 || i===3) {
+      const intro=node('div');
+      intro.className='filter-title';
+      if (i===0) intro.append(node('h3',t('Snapshot · December 14, 2026','Срез · 14 декабря 2026')));
+      else {
+        intro.append(periods);
+        scopeNote.textContent=year ?
+          t('Dec 12, 2025 – Dec 11, 2026 · outgoing activity for 60,845 addresses',
+            '12.12.2025 – 11.12.2026 · исходящая активность 60 845 адресов') :
+          t('Activity of 78,267 SBT claimers. Volume includes incoming and outgoing TON.',
+            'Активность 78 267 адресов из реестра клеймов. Объём включает входящие и исходящие TON.');
+      }
+      if(i===3) {
+        const label=node('label');
+        label.append(known,t(' Only with data',' Только с данными'));
+        intro.append(label);
+      }
+      $('filters').append(intro);
+      if (i===3) $('filters').append(scopeNote);
+    }
+    const option=node('option',title);
+    option.value=i;
+    $('order').append(option);
+    $('heading').append(node('th',title));
+    const wrap=node('div'), name=node('label',title+(money?' >':' ≥')), range=node('input'), value=node('input');
+    name.htmlFor='field-'+i;
+    value.id=name.htmlFor;
+    wrap.className='slider';
+    range.type='range';
+    value.type='number';
+    value.min=range.min=0;
+    value.step=money?'any':'1';
+    const ceiling=money?Number.MAX_SAFE_INTEGER:max;
+    if (!money) value.max=max;
+    value.inputMode=money?'decimal':'numeric';
+    const logScale=money || max>10000;
+    range.max=logScale?1000:max;
+    range.setAttribute('aria-label',title);
+    const sync=(v,typing=false)=>{
+      const n=Math.min(ceiling,Math.max(0,money?v:Math.round(v)));
+      limits[i]=n;
+      if(!typing) value.value=n;
+      range.value=logScale?Math.round(1000*Math.log1p(n)/Math.log1p(max)):n;
+      range.setAttribute('aria-valuetext',num(n));
+      range.style.setProperty('--at',(range.value/range.max*100)+'%');
+    };
+    range.oninput=()=>{
+      const raw=logScale?Math.expm1(range.value/1000*Math.log1p(max)):Number(range.value);
+      sync(money?Math.round(100*raw)/100:raw);
+      update();
+    };
+    value.oninput=()=>{sync(Number(value.value),true);update();};
+    value.onchange=()=>sync(limits[i]);
+    resets.push(()=>sync(0));
+    sync(limits[i]);
+    wrap.append(name,value,range,node('small','0'),node('small',num(max)));
+    $('filters').append(wrap);
+  });
+  $('order').value='3';
+}
+buildFields();
+for (const button of periodButtons) {
+  button.onclick=()=>{
+    const next=button.dataset.period==='year';
+    if (year===next) return;
+    year=next;
+    buildFields();
+    button.focus({preventScroll:true});
     update();
   };
-  value.oninput=()=>{sync(Number(value.value),true);update();};
-  value.onchange=()=>sync(limits[i]);
-  resets.push(()=>sync(0));
-  sync(0);
-  wrap.append(name,value,range,node('small','0'),node('small',num(max)));
-  $('filters').append(wrap);
-});
+}
+function amount(value) {
+  const [whole,frac]=String(value).split('.');
+  return num(Number(whole))+(frac?(ru?',':'.')+frac:'');
+}
 function direction() {
   $('direction').textContent=desc?t('Descending ↓','По убыванию ↓'):t('Ascending ↑','По возрастанию ↑');
 }
@@ -110,7 +156,7 @@ $('reset').onclick=()=>{
   resets.forEach(fn=>fn());
   known.checked=false;
   $('compressed').checked=$('regular').checked=true;
-  $('order').value='0';
+  $('order').value='3';
   desc=true;
   direction();
   update();
@@ -128,8 +174,8 @@ function render(data) {
   $('matches').textContent=num(data.selected);
   $('basis').textContent=t('Of ','Из ')+num(data.universe)+t(' addresses',' адресов')+' · '+
     num(+(100*data.selected/Math.max(1,data.universe)).toFixed(2))+'%';
-  $('help').textContent=!$('compressed').checked&&!$('regular').checked?t('Select a badge type.','Выберите тип бейджа.'):data.year?t('Yearly filters require complete histories.','Годовые фильтры требуют полной истории.'):
-    t('A dash means no complete yearly record.','Прочерк означает неполную или отсутствующую историю.');
+  $('help').textContent=data.selected===data.comparable ? '' :
+    t('With activity data · ','С данными об активности · ')+num(data.comparable);
   $('rows').replaceChildren(...data.rows.map(([address,...row])=>{
     const tr=node('tr');
     const addr=node('td'), a=node('a',address.slice(0,6)+'…'+address.slice(-5)+' ↗');
@@ -140,7 +186,7 @@ function render(data) {
     addr.append(a);
     tr.append(addr);
     row.forEach((value,i)=>{
-      const text=value===''?'—':num(Number(value));
+      const text=value===''?'—':amount(value);
       const td=node('td',text);
       td.dataset.label=fields[i][0];
       if(value==='') td.className='unknown';
@@ -169,10 +215,11 @@ function start(restoreOnly) {
   $('progress').hidden=restoreOnly;
   $('status').textContent=restoreOnly ? '' : t('Loading…','Загрузка…');
   try {
-    worker=new Worker('site/wallet-worker.js?v=20261214r6');
+    worker=new Worker('site/wallet-worker.js?v=20261214r7');
     worker.onerror=e=>fail(e.message||'Worker');
     worker.onmessage=({data})=>{
       if (data.miss) {
+        if (data.activityOnly) $('load').textContent=t('Load activity · 2.2 MB','Загрузить активность · 2,2 МБ');
         worker.terminate();
         $('status').textContent='';
         $('progress').hidden=true;
@@ -191,7 +238,7 @@ function start(restoreOnly) {
       if(data.csv) {
         const link=node('a');
         link.href=URL.createObjectURL(data.csv);
-        link.download='SBT-wallets-2026-12-14.csv';
+        link.download=year?'SBT-wallets-year-2026-12-11.csv':'SBT-wallets-history.csv';
         link.click();
         setTimeout(()=>URL.revokeObjectURL(link.href),60000);
         $('save').textContent=t('Export CSV','Скачать CSV');

@@ -10,6 +10,11 @@ from pathlib import Path
 
 import numpy as np
 
+if __package__:
+    from .build_activity import joined_rows
+else:
+    from build_activity import joined_rows
+
 root = Path(__file__).resolve().parent
 final = root.parent / "final"
 
@@ -21,7 +26,7 @@ def rows(name):
 
 def check_wallets():
     worker = (root / "wallet-worker.js").read_text(encoding="utf8")
-    for name in ("SBT-balances.zip", "SBT-metrics.gz"):
+    for name in ("SBT-balances.zip", "SBT-metrics.gz", "SBT-activity.gz"):
         assert hashlib.sha256((final / name).read_bytes()).hexdigest() in worker
     n = 2_038_331
     payload = gzip.decompress((final / "SBT-metrics.gz").read_bytes())
@@ -43,7 +48,12 @@ def check_wallets():
         for i, amount, ops, days, peers in history
     )
     assert sum(r[1] > 100 * 10**9 for r in history) == 4017
-    print("Wallet data and history coverage OK")
+    activity = json.loads(gzip.decompress((final / "SBT-activity.gz").read_bytes()))
+    assert activity == joined_rows()
+    assert len({r[0] for r in activity}) == 78267
+    assert sum(r[2] for r in activity) == 58879551
+    assert sum(Decimal(r[1]) for r in activity) == Decimal("453497603.942361196")
+    print("Wallet data, yearly histories and multi-year activity OK")
 
 
 def check_exports():

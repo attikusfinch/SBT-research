@@ -105,3 +105,15 @@ tbody tr:hover{background:var(--panel)}
   .types strong{font-size:clamp(18px,5.5vw,24px)}
   #reset{width:100%}
 }
+
+#periods{display:flex;gap:3px;padding:4px;border-radius:24px;background:#132134}
+#periods button{padding:9px 18px;color:var(--secondary);font-size:15px;font-weight:500;border-radius:20px}
+#periods button[aria-pressed=true]{background:#24507b;color:white}
+#periods button:hover{color:white}
+#scope-note{grid-column:1/-1;font-size:15px;margin:-12px 0 0;max-width:none}
+#help:empty{display:none}
+@media(min-width:721px){
+  #grid td{white-space:nowrap}
+  #grid td:first-child,#grid th:first-child{position:sticky;left:0;background:var(--base)}
+  #grid td:nth-child(5){color:#81dfcb}
+}
