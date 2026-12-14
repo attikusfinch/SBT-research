@@ -166,10 +166,12 @@ function coin(n) {
   const frac=s.slice(-9).replace(/0+$/,'');
   return s.slice(0,-9)+(frac ? '.'+frac : '');
 }
-function record(i) {
+function record(i, forCSV=false) {
   const r=dataset[rowIndex[i]-1];
   const row=[utf.decode(addresses.subarray(i*48,i*48+48)),coin(exact.get(i) ?? balance[i]),
-    seq[i] ? seq[i]-1 : '',kinds[kind[i]],lt[i]||'',collections[i],chain[i]&32767,r?.[1]??'',r?.[2]??'',r?.[3]??''];
+    seq[i] ? seq[i]-1 : '',kinds[kind[i]]];
+  if (forCSV) row.push(lt[i]||'');
+  row.push(collections[i],chain[i]&32767,r?.[1]??'',r?.[2]??'',r?.[3]??'');
   if (!year) row.push(r?.[4]??'',r?.[5]??'');
   return row;
 }
@@ -189,17 +191,17 @@ function filter(q) {
   rowIndex=year ? annualIndex : lifetimeIndex;
   const sortKey=[year,key,desc].join(':');
   if (orderBy!==sortKey) {
-    const snapshot=[balance,seq,kind,lt,collections,chain];
-    const value=key===5 ? i=>chain[i]&32767 : key<6 ? i=>snapshot[key][i] :
-      i=>Number(dataset[rowIndex[i]-1][key-5]);
+    const snapshot=[balance,seq,kind,collections,chain];
+    const value=key===4 ? i=>chain[i]&32767 : key<5 ? i=>snapshot[key][i] :
+      i=>Number(dataset[rowIndex[i]-1][key-4]);
     if (key===-1) {
       order.sort(desc ? (a,b)=>compareAddress(b,a) : compareAddress);
-    } else if (key>=1 && key<=3) {
+    } else if (key>=1 && key<=2) {
       // Missing states sort last. A real seqno of zero is encoded as one.
       const column=snapshot[key];
       order.sort((a,b)=>Number(!column[a])-Number(!column[b]) ||
         (desc ? column[b]-column[a] : column[a]-column[b]) || a-b);
-    } else if (key>=6) {
+    } else if (key>=5) {
       // Keep missing activity last in both directions.
       const ids = Uint32Array.from(dataset,r=>r[0]);
       ids.sort((a,b)=>(desc ? value(b)-value(a) : value(a)-value(b)) || a-b);
@@ -211,8 +213,8 @@ function filter(q) {
     }
     orderBy=sortKey;
   }
-  const [bal,minSeq,,,col,oc,vol,ops,days,sent=0,received=0]=limits;
-  const requireActivity=q.known || limits.slice(6).some(n=>n>0);
+  const [bal,minSeq,,col,oc,vol,ops,days,sent=0,received=0]=limits;
+  const requireActivity=q.known || limits.slice(5).some(n=>n>0);
   const minBal=Math.round(bal*1e9);
   selected=0;
   let comparable=0, universe=0;
@@ -239,7 +241,7 @@ function filter(q) {
 }
 function page(offset) {
   postMessage({...last,offset,rows:Array.from(selection.subarray(offset,Math.min(selected,offset+size)),i=>({
-    cells:record(i),hash:hashAt(i),observed:times[stamp[i]]
+    cells:record(i),observed:times[stamp[i]]
   }))});
 }
 function exportRows() {
@@ -252,7 +254,7 @@ function exportRows() {
     let chunk='';
     for (let j=i;j<Math.min(selected,i+10000);j++) {
       const idx=selection[j];
-      chunk+=record(idx).join(',')+','+(rowIndex[idx]?period:'')+',2026-12-14,'+Number(!!(chain[idx]&32768))+','+Number(!!(chain[idx]&32767))+
+      chunk+=record(idx,true).join(',')+','+(rowIndex[idx]?period:'')+',2026-12-14,'+Number(!!(chain[idx]&32768))+','+Number(!!(chain[idx]&32767))+
         ',active,'+(stamp[idx]?Number(!!kind[idx]):'')+','+hashAt(idx)+','+times[stamp[idx]]+','+
         (exact.get(idx) ?? balance[idx])+'\r\n';
     }

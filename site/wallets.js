@@ -37,7 +37,6 @@ const fieldsForPeriod=()=>[
   [t('Balance · GRAM','Баланс · GRAM'),10000,true],
   ['Seqno',384347],
   [t('Wallet type','Тип кошелька')],
-  [t('Last transaction · LT','Последняя транзакция · LT')],
   [t('Registry collections','Коллекции в реестре'),2756],
   [t('On-chain collections','Ончейн-коллекции'),747],
   [year?t('Outgoing · TON','Исходящие · TON'):t('Volume · TON','Объём · TON'),10000,true],
@@ -65,7 +64,7 @@ function update() {
 }
 const resets=[];
 function buildFields() {
-  const previous=limits?.slice(0,6);
+  const previous=limits?.slice(0,5);
   fields=fieldsForPeriod();
   limits=fields.map((_,i)=>previous?.[i]??0);
   resets.length=0;
@@ -79,7 +78,7 @@ function buildFields() {
   $('heading').append(node('th',address));
   $('order').add(new Option(address,'-1'));
   fields.forEach(([title,max,money],i)=>{
-    if(i===0 || i===6) {
+    if(i===0 || i===5) {
       const intro=node('div');
       intro.className='filter-title';
       if (i===0) {
@@ -94,14 +93,14 @@ function buildFields() {
           t('Activity of 78,267 SBT claimers. Volume includes incoming and outgoing TON.',
             'Активность 78 267 адресов из реестра клеймов. Объём включает входящие и исходящие TON.');
       }
-      if(i===6) {
+      if(i===5) {
         const label=node('label');
         label.append(known,t(' Only with data',' Только с данными'));
         intro.append(label);
       }
-      if (i===6) $('filters').append(stateNote);
+      if (i===5) $('filters').append(stateNote);
       $('filters').append(intro);
-      if (i===6) $('filters').append(scopeNote);
+      if (i===5) $('filters').append(scopeNote);
     }
     const option=node('option',title);
     option.value=i;
@@ -111,7 +110,6 @@ function buildFields() {
       $('filters').append(kindControl);
       return;
     }
-    if (i===3) return;
     const wrap=node('div'), name=node('label',title+(money?' >':' ≥')), range=node('input'), value=node('input');
     name.htmlFor='field-'+i;
     value.id=name.htmlFor;
@@ -146,14 +144,14 @@ function buildFields() {
     wrap.append(name,value,range,node('small','0'),node('small',num(max)));
     $('filters').append(wrap);
   });
-  $('order').value='6';
+  $('order').value='5';
   syncHeaders=tableSort.headers($('heading').closest('table'), (column, descending)=>{
     $('order').value=String(column-1);
     desc=descending;
     direction();
     update();
   }, [0,3]);
-  syncHeaders(7,desc);
+  syncHeaders(6,desc);
 }
 buildFields();
 for (const button of periodButtons) {
@@ -180,7 +178,7 @@ $('reset').onclick=()=>{
   kind.value='';
   known.checked=false;
   $('compressed').checked=$('regular').checked=true;
-  $('order').value='6';
+  $('order').value='5';
   desc=true;
   direction();
   update();
@@ -200,9 +198,9 @@ function render(data) {
     num(+(100*data.selected/Math.max(1,data.universe)).toFixed(2))+'%';
   $('help').textContent=data.selected===data.comparable ? '' :
     t('With activity data · ','С данными об активности · ')+num(data.comparable);
-  $('rows').replaceChildren(...data.rows.map(({cells:[address,...row],hash,observed})=>{
+  $('rows').replaceChildren(...data.rows.map(({cells:[address,...row],observed})=>{
     const tr=node('tr');
-    const addr=node('td'), a=node('a',address.slice(0,6)+'…'+address.slice(-5)+' ↗');
+    const addr=node('td'), a=node('a',address.slice(0,5)+'…'+address.slice(-5)+' ↗');
     a.href='https://tonviewer.com/'+address;
     a.title=address;
     a.target='_blank';
@@ -217,14 +215,6 @@ function render(data) {
         td.textContent=i===2 && observed ? t('Unrecognized','Не распознан') : '—';
       } else if (i===2) {
         td.textContent=value.replace('wallet ','').toUpperCase();
-      } else if (i===3) {
-        const hex=Array.from(atob(hash),c=>c.charCodeAt(0).toString(16).padStart(2,'0')).join('');
-        const link=node('a',value+' ↗');
-        link.href='https://tonviewer.com/transaction/'+hex;
-        link.title=hash;
-        link.target='_blank';
-        link.rel='noopener noreferrer';
-        td.append(link);
       } else td.textContent=amount(value);
       tr.append(td);
     });
@@ -251,7 +241,7 @@ function start(restoreOnly) {
   $('progress').hidden=restoreOnly;
   $('status').textContent=restoreOnly ? '' : t('Loading…','Загрузка…');
   try {
-    worker=new Worker('site/wallet-worker.js?v=20261214ws1');
+    worker=new Worker('site/wallet-worker.js?v=20261214ws2');
     worker.onerror=e=>fail(e.message||'Worker');
     worker.onmessage=({data})=>{
       if (data.miss) {
