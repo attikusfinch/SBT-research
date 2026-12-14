@@ -1,4 +1,5 @@
 const page = document.documentElement;
+if (location.hash === '#claimers') document.getElementById('claimers').open = true;
 const nav = document.querySelector('#nav');
 const menu = document.querySelector('.menu');
 const language = document.querySelector('.language');
@@ -33,6 +34,7 @@ function setLanguage(lang) {
   document.querySelector('#report').href = pdf;
   document.querySelector('#scenarios').href = pdf + '#page=3';
   for (const link of document.querySelectorAll('[data-atlas]')) link.href = en ? 'map.html' : 'map.html?lang=ru';
+  for (const link of document.querySelectorAll('[data-csbt]')) link.href = en ? 'csbt.html' : 'csbt.html?lang=ru';
   language.querySelector('span').textContent = lang.toUpperCase();
   language.setAttribute('aria-label', en ? 'Переключить на русский' : 'Switch to English');
   language.title = language.getAttribute('aria-label');

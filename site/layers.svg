@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 560 420">
+<defs>
+ <linearGradient id="side"><stop stop-color="#0571df"/><stop offset=".47" stop-color="#064998"/><stop offset=".51" stop-color="#48d6ff"/><stop offset=".56" stop-color="#167dd3"/><stop offset="1" stop-color="#05a9ff"/></linearGradient>
+ <linearGradient id="glass" x2=".88" y2=".7"><stop stop-color="#74ddff"/><stop offset=".48" stop-color="#168df7"/><stop offset="1" stop-color="#013db3"/></linearGradient>
+ <linearGradient id="rim" x2=".6" y2="1"><stop stop-color="#1b98ff"/><stop offset=".4" stop-color="#efffff"/><stop offset=".64" stop-color="#63d8ff"/><stop offset="1" stop-color="#c1f4ff"/></linearGradient>
+ <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="26" height="26" rx="5" fill="#abf6ff" fill-opacity=".23" stroke="#c2f9ff" stroke-opacity=".5"/></pattern>
+ <rect id="tile" x="-120" y="-120" width="240" height="240" rx="32"/>
+ <g id="facet" transform="matrix(.86 .49 -.86 .49 0 0)">
+   <use xlink:href="#tile" fill="url(#glass)" stroke="url(#rim)" stroke-width="2"/>
+   <use xlink:href="#tile" fill="url(#grid)"/>
+ </g>
+ <g id="layer">
+   <path d="M-190 0v12q0 8 16 17l146 83q28 16 56 0l146-83q16-9 16-17V0Z" fill="url(#side)" stroke="#36adff"/>
+   <use xlink:href="#facet"/>
+ </g>
+</defs>
+<g transform="translate(280 149)">
+ <g fill="none" stroke="#4abbff" stroke-opacity=".26">
+  <ellipse rx="262" ry="136" cy="74"/><ellipse rx="232" ry="116" cy="74"/>
+  <path d="M-255-60 255 230M255-60-255 230M0-140V265" stroke-dasharray="4 7"/>
+ </g>
+ <g fill="#77d9ff"><circle cx="218" cy="-1" r="3"/><circle cx="-225" cy="144" r="4"/><circle cx="142" cy="188" r="3"/></g>
+ <use xlink:href="#layer" y="114" opacity=".48"/>
+ <use xlink:href="#layer" y="76" opacity=".7"/>
+ <use xlink:href="#layer" y="38" opacity=".9"/>
+ <use xlink:href="#layer"/>
+ <g transform="matrix(.86 .49 -.86 .49 0 0)">
+  <rect x="-119" y="-119" width="238" height="238" rx="32" fill="url(#glass)" fill-opacity=".84"/>
+  <rect x="-110" y="-110" width="220" height="220" rx="26" fill="none" stroke="#bceeff" opacity=".6"/>
+ </g>
+ <g transform="translate(0 -7) scale(1 .7)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="14">
+  <path id="ton" d="M0 79-73-43Q-83-61-60-61H60Q83-61 73-43L0 79V-61" stroke="#0057be" transform="translate(0 9)"/>
+  <path d="M0 79-73-43Q-83-61-60-61H60Q83-61 73-43L0 79V-61" stroke="#efffff"/>
+ </g>
+</g></svg>

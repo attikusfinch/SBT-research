@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" class="csbt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Compressed SBTs on TON — Independent research</title>
+  <meta name="description" content="Explore 3,575,525 addresses across 3,811 collections, wallet balances and activation networks in the cSBT registry.">
+  <meta name="theme-color" content="#080e17">
+  <meta property="og:title" content="Compressed SBTs on TON">
+  <meta property="og:description" content="Explore 3,575,525 addresses across 3,811 collections, wallet balances and activation networks in the cSBT registry.">
+  <meta property="og:image" content="https://attikusfinch.github.io/SBT-research/site/share-en.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="site/favicon.svg">
+  <link rel="stylesheet" href="site/landing.css">
+  <link rel="stylesheet" href="site/csbt.css">
+  <script defer src="site/csbt-data.js"></script>
+  <script defer src="site/csbt.js"></script>
+</head>
+<body id="overview">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="sheet" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 9v12m-6-6h18"/></symbol>
+    <symbol id="doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M8 12h8m-8 4h5"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M7 3v4m10-4v4"/></symbol>
+    <symbol id="badge" viewBox="0 0 24 24"><path d="M10.5 2.4a3 3 0 0 1 3 0l6 3.45A3 3 0 0 1 21 8.45v7.1a3 3 0 0 1-1.5 2.6l-6 3.45a3 3 0 0 1-3 0l-6-3.45A3 3 0 0 1 3 15.55v-7.1a3 3 0 0 1 1.5-2.6Z"/><path d="m8.5 12 2.3 2.4 4.9-5"/></symbol>
+    <symbol id="wallet" viewBox="0 0 24 24"><path d="M19 8V5a2 2 0 0 0-2.5-2L5 5.6C2.6 6.1 2.5 8 2.5 9v9A2.5 2.5 0 0 0 5 20.5h14a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2H5a1.6 1.6 0 0 1-1.55-1.2"/><path d="M21 12h-4a2.2 2.2 0 0 0 0 4.4h4"/></symbol>
+    <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h4l3.5-9 5 18 3.5-9h4"/></symbol>
+    <symbol id="stack" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5Zm-10 10 10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55l-.01-2.16c-3.2.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.04-.72.08-.7.08-.7 1.16.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.12-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.75 0c2.2-1.49 3.15-1.18 3.15-1.18.64 1.58.24 2.75.12 3.04a4.46 4.46 0 0 1 1.19 3.09c0 4.42-2.69 5.39-5.25 5.68.42.36.78 1.06.78 2.15v3.17c0 .31.2.66.8.55A11.5 11.5 0 0 0 12 .7Z"/></symbol>
+  </svg>
+  <a href="#main" class="skip" data-ru="К результатам">Skip to findings</a>
+  <header>
+    <div class="wrap top">
+      <a class="brand" data-home href="index.html"><img src="draft/scripts/activity/book/ton-logo.svg" width="85" height="32" alt="TON"><span>SBT Research</span></a>
+      <nav id="nav" aria-label="Navigation">
+        <a href="#balances" data-ru="Балансы">Balances</a>
+        <a href="#catalog" data-ru="Коллекции">Collections</a>
+        <a href="#activation" data-ru="Связи">Networks</a>
+        <a href="#method" data-ru="Методика">Method</a>
+      </nav>
+      <div class="tools">
+        <button class="language" hidden type="button" aria-label="Переключить на русский"><svg><use href="#globe"/></svg><span>EN</span></button>
+        <a class="github" href="https://github.com/attikusfinch/SBT-research" aria-label="GitHub" target="_blank" rel="noopener"><svg><use href="#github"/></svg><span>GitHub</span></a>
+        <button class="menu" hidden type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <div class="intro">
+      <div class="wrap">
+        <div class="hero">
+          <div class="copy">
+            <div class="research"><a data-home href="index.html">On-chain SBT</a><a aria-current="page" href="#overview">cSBT</a></div>
+            <h1><span data-ru="Сжатые">Compressed</span> <em>SBT</em></h1>
+            <p class="lead" data-ru="Реестр cSBT учитывает каждый адрес один раз в каждой коллекции. Часть этих бейджей уже видна в блокчейне.">The cSBT registry counts each address once per collection. Some of these badges also appear on-chain.</p>
+            <div class="actions">
+              <a class="button primary" href="#catalog"><span data-ru="Каталог коллекций">Browse collections</span><svg><use href="#down"/></svg></a>
+              <a class="button secondary" href="#balances" data-ru="Балансы">Balances</a>
+            </div>
+            <p class="date"><svg><use href="#cal"/></svg><time datetime="2026-12-14" data-ru="Срез на 14 декабря 2026">Data as of 14 December 2026</time></p>
+          </div>
+          <img class="layers" src="site/layers.svg" width="560" height="420" alt="">
+        </div>
+        <div class="scope-tools" hidden>
+          <label for="scope" data-ru="Состав выборки">Registry scope</label>
+          <select id="scope">
+            <option value="all" data-ru="Все коллекции">All collections</option>
+            <option value="flag" data-ru="Без 53 возможных тестовых">Exclude 53 possible tests</option>
+            <option value="one" data-ru="От 2 владельцев">2+ holders</option>
+            <option value="five" data-ru="От 6 владельцев">6+ holders</option>
+            <option value="ten" data-ru="От 11 владельцев">11+ holders</option>
+          </select>
+          <span id="delta" aria-live="polite"></span>
+        </div>
+        <dl class="stats">
+          <div><dt><svg><use href="#wallet"/></svg><span data-ru="Уникальных адресов">Unique addresses</span></dt><dd id="wallets">3,575,525</dd></div>
+          <div><dt><svg><use href="#badge"/></svg><span data-ru="Пар «адрес — коллекция»">Address–collection pairs</span></dt><dd id="pairs">18,365,202</dd></div>
+          <div><dt><svg><use href="#stack"/></svg><span data-ru="Коллекций">Collections</span></dt><dd id="collections">3,811</dd></div>
+          <div><dt><svg><use href="#pulse"/></svg><span data-ru="Адресов с 50+ коллекциями">Addresses with 50+ collections</span></dt><dd id="heavy">51,568</dd></div>
+        </dl>
+      </div>
+    </div>
+    <section class="wrap chapter" id="balances">
+      <h2 data-ru="Балансы владельцев">Holder balances</h2>
+      <p id="summary">562,428 addresses have at least 0.1 GRAM. TON Center returned no record for 1,425,004 addresses.</p>
+      <div id="bands"></div>
+      <p class="note" id="status"></p>
+      <div class="breakdown" hidden>
+        <h3 data-ru="Как меняется баланс с числом коллекций">Balances by collection count</h3>
+        <p id="concentration"></p>
+        <table>
+          <thead><tr><th data-ru="Коллекций">Collections</th><th data-ru="Адресов">Addresses</th><th data-ru="Активны">Active</th><th data-ru="Нет записи">No record</th><th data-ru="≥ 0,1 GRAM">≥ 0.1 GRAM</th><th data-ru="Доля ≥ 0,1">Share ≥ 0.1</th></tr></thead>
+          <tbody id="cohorts"></tbody>
+        </table>
+        <p class="note" data-ru="Доля рассчитана от всех адресов в строке. Статус active описывает состояние аккаунта на момент запроса. По нему нельзя судить о недавних операциях.">The denominator includes every address in the row. Active is the account state at query time. It does not establish recent use.</p>
+      </div>
+    </section>
+    <section class="wrap chapter" id="catalog">
+      <h2 data-ru="Каталог коллекций">Collection directory</h2>
+      <p data-ru="В полном реестре нет пустых коллекций. У 728 только один владелец. У 37 небольших коллекций в названии есть признаки теста, ещё у 16 название похоже на шаблон.">Every collection in the full registry has at least one holder. Exactly 728 have just one. We flagged 37 small collections with test terms and 16 with placeholder titles.</p>
+      <a class="link" href="#scope" data-ru="Изменить состав выборки ↑">Change registry scope ↑</a>
+      <div id="directory" hidden>
+        <div class="filters">
+          <input id="search" type="search" autocomplete="off" placeholder="Name, ID or collection address">
+          <select id="filter">
+            <option value="all" data-ru="Все в выборке">All in scope</option>
+            <option value="flag" data-ru="Возможные тестовые">Possible tests</option>
+            <option value="test" data-ru="Тест в названии">Test terms</option>
+            <option value="placeholder" data-ru="Шаблонные названия">Placeholder titles</option>
+            <option value="one" data-ru="Один владелец">One holder</option>
+            <option value="small" data-ru="До 10 владельцев">Up to 10 holders</option>
+            <option value="missing" data-ru="Без названия">Missing title</option>
+          </select>
+          <select id="sort"><option value="big" data-ru="Сначала крупные">Largest first</option><option value="small" data-ru="Сначала малые">Smallest first</option><option value="id" data-ru="По ID">By ID</option></select>
+          <button class="secondary button" id="csv"><svg><use href="#down"/></svg>CSV</button>
+        </div>
+        <table>
+          <thead><tr><th>ID</th><th data-ru="Коллекция">Collection</th><th data-ru="Владельцы">Holders</th><th data-ru="Ончейн">On-chain</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="pager"><span id="range" aria-live="polite"></span><button id="prev">←</button><button id="next">→</button></div>
+        <p class="note" data-ru="Совпадение означает, что в ончейн-выборке найден тот же адрес в той же коллекции. CSV содержит все отфильтрованные строки.">A match means the same address and collection appear together in the on-chain sample. The CSV contains all filtered rows.</p>
+      </div>
+    </section>
+    <section id="activation">
+      <div class="wrap split">
+        <div>
+          <h2 data-ru="Сети активации">Activation networks</h2>
+          <p data-ru="На отдельной карте 1 884 сети объединяют 4 821 адрес. В исходной карте указано 35 823 успешных клейма. В полном реестре нашли 4 819 адресов с карты, из них у 1 076 есть 50 и более коллекций.">A separate map groups 4,821 addresses into 1,884 networks and reports 35,823 successful claims. The full registry includes 4,819 of these addresses, of which 1,076 hold at least 50 collections.</p>
+          <p data-ru="Точка обозначает адрес, линия показывает связь при активации. Общий источник средств сам по себе не доказывает фарминг.">Each dot is an address. Lines show activation links. A shared funding source alone does not establish farming.</p>
+          <a data-home class="link" href="index.html#claimers" data-ru="Взаимодействия ончейн-клеймеров ↗">On-chain claimant interactions ↗</a>
+        </div>
+        <figure class="distribution" id="net" hidden>
+          <div class="pager"><select id="size"><option value="0" data-ru="Все сети">All networks</option><option value="2">2</option><option value="3">3–5</option><option value="6">6–10</option><option value="11">11–30</option></select><button id="back">←</button><button id="forward">→</button></div>
+          <svg viewBox="0 0 500 280" id="tree" role="img"></svg>
+          <figcaption id="caption" aria-live="polite"></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="wrap chapter" id="method">
+      <h2 data-ru="Как мы считали">Method</h2>
+      <p data-ru="В реестре cSBT нет поля с типом бейджа. Из 226 050 уникальных ончейн-пар TON Society и TON ID в нём уже есть 225 794. Мы не складываем эти выборки. По одной записи в реестре нельзя определить затраты владельца.">The cSBT registry has no badge type field. It already contains 225,794 of the 226,050 unique TON Society and TON ID on-chain pairs. We keep these samples separate. Registry entries alone cannot establish holder costs.</p>
+      <p data-ru="TON Center вернул 2 150 521 запись 14 декабря 2026 года с 08:59 до 09:46 МСК в два приёма. В полном реестре 2 038 331 аккаунт со статусом active, 112 065 uninit и 125 nonexist. Пропуски учитываем отдельно от нулей.">TON Center returned 2,150,521 records on 14 December 2026 in two batches between 08:59 and 09:46 Moscow time. The full registry includes 2,038,331 active, 112,065 uninit and 125 nonexist accounts. Missing records are counted separately from zero balances.</p>
+      <p data-ru="Метки проверки ставим только при 10 владельцах или меньше. Ищем слова test, demo, testing, «тест» и шаблоны вроде Activity Title. Малое число владельцев или отсутствие названия не подтверждает тест. При исключении коллекций пересчитываем пары и число оставшихся адресов. Карта и методика всегда описывают полную выборку.">Only collections with up to 10 holders are screened for test, demo, testing, the Russian equivalent and placeholders such as Activity Title. A small audience or missing title alone is inconclusive. Scope changes recalculate pairs and remaining addresses. The map and method always refer to the full sample.</p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span data-ru="Независимое исследование">Independent research by</span>
+    <a class="social" href="https://t.me/fiscaldev" target="_blank" rel="noopener" title="Telegram · @fiscaldev" aria-label="@fiscaldev · Telegram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 4.6c.3-1.5-.6-2-1.8-1.5L2.7 9.8c-1.4.6-1.4 1.35-.24 1.72L7 12.94l10.66-6.7c.5-.31.93-.12.55.22L9.6 14.22l-.33 4.67c.46 0 .66-.21.91-.46l2.2-2.14 4.55 3.36c.84.46 1.44.21 1.65-.78Z"/></svg>@fiscaldev
+    </a>
+    <a class="social" href="https://x.com/d1therer" target="_blank" rel="noopener" title="X · @d1therer" aria-label="@d1therer · X">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.2 8.25L23.3 22h-6.68l-5.23-6.84L5.4 22H2.25l7.68-8.8L1.75 2h6.85l4.72 6.25zM17.8 20h1.85L7.57 3.88H5.59z"/></svg>@d1therer
+    </a>
+    <a class="up" href="#overview"><span data-ru="Наверх">Back to top</span><svg><use href="#arrow"/></svg></a>
+  </footer>
+</body>
+</html>
