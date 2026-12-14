@@ -4,6 +4,11 @@ const N = 2038331, size = 25;
 const archive = ['SBT-balances.zip',87052397,'8abd9f7bb16b4693692d735849ee6a7514b5fb452d8ae7d11c2cc1d3eeef4387'];
 const metrics = ['SBT-metrics.gz',1427261,'b2148cb3c23d0ed0e930afe11e12e50c2c7b0278374c66bcfeda577c75eaf849'];
 const activity = ['SBT-activity.gz',2197544,'79b7475d22b45584b51899eb68b142df6cc01b4a2e260c216ae179a8adc02195'];
+const states = ['SBT-walletStates.gz',80391188,'c361190959259177add251c2b859d7420eacc3948fa873f1e9ee8972f2fce155'];
+const files = [metrics,archive,activity,states];
+const totalBytes = files.reduce((sum,spec)=>sum+spec[1],0);
+const kinds = ['', 'wallet v3 r1','wallet v3 r2','wallet v4 r1','wallet v4 r2','wallet v5 beta','wallet v5 r1'];
+let lt, seq, kind, stamp, hashes;
 const utf = new TextDecoder(), encode = new TextEncoder();
 let loaded = 0, active = 0, historyCount = 0;
 let addresses, balance, collections, chain, annual, annualIndex, order, orderBy;
@@ -23,7 +28,7 @@ async function verifiedBytes(response, [file, length, digest]) {
     out.set(value, pos);
     pos += value.length;
     loaded += value.length;
-    postMessage({progress: Math.floor(80 * loaded / (metrics[1] + archive[1] + activity[1]))});
+    postMessage({progress: Math.floor(80 * loaded / totalBytes)});
   }
   const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', out));
   if (pos !== length || Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('') !== digest)
@@ -46,7 +51,12 @@ async function input(spec, cache, restoreOnly) {
     }
   }
   if (restoreOnly) {
-    postMessage({miss:true,activityOnly:spec===activity});
+    let missing=spec[1];
+    for (const other of files.slice(files.indexOf(spec)+1)) {
+      const saved=await cache?.match('../final/'+other[0]).catch(()=>null);
+      if (saved?.headers.get('X-Snapshot')!==other[2]) missing+=other[1];
+    }
+    postMessage({miss:true,missing});
     return null;
   }
   const bytes = await verifiedBytes(await fetch(url), spec);
@@ -83,6 +93,8 @@ async function load(restoreOnly) {
   if (!zip) return false;
   const extra = await input(activity, cache, restoreOnly);
   if (!extra) return false;
+  const supplement = await input(states, cache, restoreOnly);
+  if (!supplement) return false;
   lifetime = await new Response(new Blob([extra]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
   if (lifetime.length!==78267) throw Error(activity[0]);
   lifetimeIndex = new Uint32Array(N);
@@ -120,12 +132,34 @@ async function load(restoreOnly) {
   }
   if (rest) parse(rest);
   if (active!==N || historyCount!==60845) throw Error('CSV · '+active);
+  await applyStates(supplement);
   order=new Uint32Array(N);
   selection=new Uint32Array(N);
   for(let i=0;i<N;i++) order[i]=i;
   postMessage({progress:98});
   return true;
 }
+// Column offsets and sentinels mirror build_wallet_states.py. Only 6,698 balances changed.
+async function applyStates(compressed) {
+  const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const data=await new Response(stream).arrayBuffer();
+  lt=new Float64Array(data,0,N);
+  seq=new Uint32Array(data,8*N,N);
+  kind=new Uint8Array(data,12*N,N);
+  stamp=new Uint8Array(data,13*N,N);
+  hashes=new Uint8Array(data,14*N,32*N);
+  const changes=new DataView(data,46*N);
+  for (let j=0;j<changes.byteLength;j+=16) {
+    const i=Number(changes.getBigUint64(j,true)), value=changes.getBigUint64(j+8,true);
+    balance[i]=Number(value);
+    if (Number.isSafeInteger(balance[i])) exact.delete(i);
+    else exact.set(i,String(value));
+  }
+}
+function hashAt(i) {
+  return lt[i] ? btoa(String.fromCharCode(...hashes.subarray(i*32,i*32+32))) : '';
+}
+const times=Array.from({length:133},(_,i)=>i ? new Date(Date.UTC(2026,11,14,18,3,34+i)).toISOString().replace('.000Z','Z') : '');
 function coin(n) {
   if (n===null) return '';
   const s=String(n).padStart(10,'0');
@@ -135,7 +169,7 @@ function coin(n) {
 function record(i) {
   const r=dataset[rowIndex[i]-1];
   const row=[utf.decode(addresses.subarray(i*48,i*48+48)),coin(exact.get(i) ?? balance[i]),
-    collections[i],chain[i]&32767,r?.[1]??'',r?.[2]??'',r?.[3]??''];
+    seq[i] ? seq[i]-1 : '',kinds[kind[i]],lt[i]||'',collections[i],chain[i]&32767,r?.[1]??'',r?.[2]??'',r?.[3]??''];
   if (!year) row.push(r?.[4]??'',r?.[5]??'');
   return row;
 }
@@ -155,11 +189,17 @@ function filter(q) {
   rowIndex=year ? annualIndex : lifetimeIndex;
   const sortKey=[year,key,desc].join(':');
   if (orderBy!==sortKey) {
-    const value=key===0 ? i=>balance[i] : key===1 ? i=>collections[i] : key===2 ? i=>(chain[i]&32767) :
-      i=>Number(dataset[rowIndex[i]-1][key-2]);
+    const snapshot=[balance,seq,kind,lt,collections,chain];
+    const value=key===5 ? i=>chain[i]&32767 : key<6 ? i=>snapshot[key][i] :
+      i=>Number(dataset[rowIndex[i]-1][key-5]);
     if (key===-1) {
       order.sort(desc ? (a,b)=>compareAddress(b,a) : compareAddress);
-    } else if (key>=3) {
+    } else if (key>=1 && key<=3) {
+      // Missing states sort last. A real seqno of zero is encoded as one.
+      const column=snapshot[key];
+      order.sort((a,b)=>Number(!column[a])-Number(!column[b]) ||
+        (desc ? column[b]-column[a] : column[a]-column[b]) || a-b);
+    } else if (key>=6) {
       // Keep missing activity last in both directions.
       const ids = Uint32Array.from(dataset,r=>r[0]);
       ids.sort((a,b)=>(desc ? value(b)-value(a) : value(a)-value(b)) || a-b);
@@ -171,8 +211,8 @@ function filter(q) {
     }
     orderBy=sortKey;
   }
-  const [bal,col,oc,vol,ops,days,sent=0,received=0]=limits;
-  const requireActivity=q.known || limits.slice(3).some(n=>n>0);
+  const [bal,minSeq,,,col,oc,vol,ops,days,sent=0,received=0]=limits;
+  const requireActivity=q.known || limits.slice(6).some(n=>n>0);
   const minBal=Math.round(bal*1e9);
   selected=0;
   let comparable=0, universe=0;
@@ -180,6 +220,11 @@ function filter(q) {
     if (!(q.csbt && (chain[i]&32768)) && !(q.sbt && (chain[i]&32767))) continue;
     if (requireActivity && !rowIndex[i]) continue;
     universe++;
+    if (minSeq && seq[i]<=minSeq) continue;
+    if (q.kind==='known' && !seq[i]) continue;
+    if (q.kind==='unknown' && (!stamp[i] || kind[i])) continue;
+    if (q.kind==='outside' && stamp[i]) continue;
+    if (q.kind>0 && kind[i]!==Number(q.kind)) continue;
     if ((bal && balance[i]<=minBal) || collections[i]<col || (chain[i]&32767)<oc) continue;
     if (requireActivity) {
       const r=dataset[rowIndex[i]-1];
@@ -193,19 +238,23 @@ function filter(q) {
   page(0);
 }
 function page(offset) {
-  postMessage({...last,offset,rows:Array.from(selection.subarray(offset,Math.min(selected,offset+size)),record)});
+  postMessage({...last,offset,rows:Array.from(selection.subarray(offset,Math.min(selected,offset+size)),i=>({
+    cells:record(i),hash:hashAt(i),observed:times[stamp[i]]
+  }))});
 }
 function exportRows() {
   const columns=year ? 'outgoing_ton,transactions,active_days' :
     'volume_ton,transactions,active_days,outgoing_ton,incoming_ton';
-  const blobs=['\ufeffaddress,balance_gram,registry_collections,onchain_collections,'+
-    columns+',period_utc,balance_date,csbt_estimated,onchain_sbt\r\n'];
+  const blobs=['\ufeffaddress,balance_gram,seqno,wallet_type,last_transaction_lt,registry_collections,onchain_collections,'+
+    columns+',period_utc,balance_date,csbt_estimated,onchain_sbt,status,is_wallet,last_transaction_hash,observed_at_utc,balance_nanoton\r\n'];
   const period=year?'2025-12-12/2026-12-11':'cohort_history';
   for (let i=0;i<selected;i+=10000) {
     let chunk='';
     for (let j=i;j<Math.min(selected,i+10000);j++) {
       const idx=selection[j];
-      chunk+=record(idx).join(',')+','+(rowIndex[idx]?period:'')+',2026-12-14,'+Number(!!(chain[idx]&32768))+','+Number(!!(chain[idx]&32767))+'\r\n';
+      chunk+=record(idx).join(',')+','+(rowIndex[idx]?period:'')+',2026-12-14,'+Number(!!(chain[idx]&32768))+','+Number(!!(chain[idx]&32767))+
+        ',active,'+(stamp[idx]?Number(!!kind[idx]):'')+','+hashAt(idx)+','+times[stamp[idx]]+','+
+        (exact.get(idx) ?? balance[idx])+'\r\n';
     }
     blobs.push(new Blob([chunk]));
     postMessage({exported:Math.min(i+10000,selected)});

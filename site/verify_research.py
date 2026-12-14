@@ -12,8 +12,10 @@ import numpy as np
 
 if __package__:
     from .build_activity import joined_rows
+    from .build_wallet_states import verify as verify_states
 else:
     from build_activity import joined_rows
+    from build_wallet_states import verify as verify_states
 
 root = Path(__file__).resolve().parent
 final = root.parent / "final"
@@ -26,7 +28,7 @@ def rows(name):
 
 def check_wallets():
     worker = (root / "wallet-worker.js").read_text(encoding="utf8")
-    for name in ("SBT-balances.zip", "SBT-metrics.gz", "SBT-activity.gz"):
+    for name in ("SBT-balances.zip", "SBT-metrics.gz", "SBT-activity.gz", "SBT-walletStates.gz"):
         assert hashlib.sha256((final / name).read_bytes()).hexdigest() in worker
     n = 2_038_331
     payload = gzip.decompress((final / "SBT-metrics.gz").read_bytes())
@@ -53,6 +55,7 @@ def check_wallets():
     assert len({r[0] for r in activity}) == 78267
     assert sum(r[2] for r in activity) == 58879551
     assert sum(Decimal(r[1]) for r in activity) == Decimal("453497603.942361196")
+    verify_states()
     print("Wallet data, yearly histories and multi-year activity OK")
 
 

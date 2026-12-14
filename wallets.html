@@ -7,10 +7,10 @@
   <link rel="icon" href="site/favicon.svg">
   <link rel="stylesheet" href="site/landing.css?v=20261214r3">
   <link rel="stylesheet" href="site/study.css?v=20261214r3">
-  <link rel="stylesheet" href="site/wallets.css?v=20261214r7">
+  <link rel="stylesheet" href="site/wallets.css?v=20261214ws1">
   <link rel="stylesheet" href="site/table-sort.css?v=20261214s1">
   <script defer src="site/table-sort.js?v=20261214s1"></script>
-  <script defer src="site/wallets.js?v=20261214s1"></script>
+  <script defer src="site/wallets.js?v=20261214ws1"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -40,7 +40,7 @@
 <main class="wrap" id="main">
 <section class="welcome">
 <h1 data-ru="Отбор кошельков">Wallet explorer</h1>
-</section><section id="loader"><h2 data-ru="2 038 331 адрес со статусом active">2,038,331 addresses with active status</h2><p data-ru="Балансы на 14 декабря 2026 года. У 78 267 адресов есть данные об активности за весь период, у 60 845 — годовая история исходящих операций. Статус active означает, что контракт активирован.">Balances as of December 14, 2026. The SBT claimer dataset covers 78,267 addresses. Yearly outgoing histories cover 60,845. Active refers to contract status.</p><button id="load" hidden class="button primary" data-ru="Загрузить данные · 90,7 МБ">Load data · 90.7 MB</button><progress id="progress" max="100" value="0" hidden></progress><p role="status" id="status"></p></section><section id="workspace" hidden>
+</section><section id="loader"><h2 data-ru="2 038 331 адрес со статусом active">2,038,331 addresses with active status</h2><p data-ru="Балансы на 14 декабря 2026 года. Seqno доступен для 2 002 321 кошелька cSBT. У 78 267 адресов есть данные об активности за весь период, у 60 845 — годовая история исходящих операций. Статус active означает, что контракт активирован.">Balances as of December 14, 2026. Seqno is available for 2,002,321 cSBT wallets. The SBT claimer dataset covers 78,267 addresses. Yearly outgoing histories cover 60,845. Active refers to contract status.</p><button id="load" hidden class="button primary" data-ru="Загрузить данные · 171,1 МБ">Load data · 171.1 MB</button><progress id="progress" max="100" value="0" hidden></progress><p role="status" id="status"></p></section><section id="workspace" hidden>
   <div class="counter"><div><span data-ru="Подходят под условия">Matching addresses</span><strong id="matches" aria-live="polite"></strong></div><div><p id="basis"></p><p id="help"></p></div><button id="save" class="button primary" data-ru="Скачать CSV">Export CSV</button></div>
   <div class="types">
     <label>
@@ -61,6 +61,21 @@
     <button type="button" data-period="year" data-ru="За год">One year</button>
   </div>
   <p id="scope-note"></p>
+  <label class="wallet-kind"><span data-ru="Тип кошелька">Wallet type</span>
+    <select id="kind">
+      <option value="" data-ru="Все адреса">All addresses</option>
+      <option value="known" data-ru="С известным Seqno">With known Seqno</option>
+      <option value="4">V4 R2</option>
+      <option value="6">V5 R1</option>
+      <option value="2">V3 R2</option>
+      <option value="5">V5 Beta</option>
+      <option value="1">V3 R1</option>
+      <option value="3">V4 R1</option>
+      <option value="unknown" data-ru="Не распознан">Unrecognized</option>
+      <option value="outside" data-ru="Вне среза cSBT">Outside cSBT snapshot</option>
+    </select>
+  </label>
+  <p id="state-note" data-ru="Seqno отражает принятые запросы кошелька. Входящие переводы его не увеличивают. LT — логическое время последней транзакции.">Seqno tracks accepted wallet requests. Incoming transfers do not increase it. LT is the logical time of the last transaction.</p>
   <div id="filters"></div>
   <div class="reset-row">
     <button id="reset">
@@ -73,6 +88,10 @@
   <div class="bar"><span id="range"></span><button id="prev">←</button><button id="next">→</button></div>
 </section>
 <details class="method"><summary><span data-ru="Источники и методика">Sources and method</span></summary>
+<p data-ru="14 декабря 2026 с 18:03:35 по 18:05:46 UTC мы обновили балансы 2 002 567 адресов из оценочной группы cSBT через Toncenter walletStates. У 246 контрактов не определён тип кошелька, поэтому Seqno отсутствует. У 436 кошельков он равен нулю. Для остальных 35 764 адресов вне группы cSBT сохранён исходный баланс.">On December 14, 2026, from 18:03:35 to 18:05:46 UTC, we refreshed balances for 2,002,567 estimated cSBT addresses using Toncenter walletStates. For 246 unrecognized contracts Seqno is missing. For 436 wallets it is zero. The 35,764 addresses outside this group retain their original balances.</p>
+<p data-ru="В CSV поле observed_at_utc указывает время запроса к Toncenter. Хеш последней транзакции записан в Base64. Импортируйте LT и баланс в нанотонах как текст, чтобы избежать округления.">In the CSV, observed_at_utc records the Toncenter observation time. The last transaction hash uses Base64. Import LT and nanoton balances as text to avoid rounding.</p>
+<a class="jump" href="https://toncenter.com/api/v3/doc.json">Toncenter · walletStates ↗</a>
+<a class="jump" href="https://github.com/attikusfinch/SBT-research/blob/main/site/build_wallet_states.py" data-ru="Сборка среза cSBT ↗">cSBT snapshot build ↗</a>
 <p data-ru="«Вся история» охватывает 58 884 869 транзакций 78 291 отправителя запросов на выпуск SBT. Точные границы периода в TSV не указаны. Объём равен сумме входящих и исходящих TON. Это активность кошелька по всем операциям.">All history covers 58,884,869 transactions across 78,291 SBT claim senders. The TSV does not specify exact dates. Volume sums incoming and outgoing TON across wallet activity.</p>
 <p data-ru="В таблице 78 267 совпадений по адресу. У 78 250 из них есть ончейн-SBT, ещё 17 относятся только к группе cSBT по нашей оценке. В полной выгрузке есть ещё 24 адреса. У 22 нет записи о балансе, у двух статусы uninit и nonexist. Прочерк означает отсутствие данных.">The table matches 78,267 active addresses, including 78,250 on-chain holders and 17 in the estimated cSBT group only. The full export includes 24 additional addresses. Of these, 22 lack a balance record, one is uninit and one nonexist. A dash means missing data.</p>
 <a class="jump" href="final/cohort_wallets_volume_activity.tsv" download data-ru="Все 78 291 адрес · TSV">All 78,291 addresses · TSV</a>
