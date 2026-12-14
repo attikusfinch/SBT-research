@@ -44,7 +44,7 @@ const fieldsForPeriod=()=>[
     [t('Incoming · TON','Входящие · TON'),10000,true]
   ])
 ];
-let fields,limits;
+let fields,limits,syncHeaders;
 let worker, offset=0, desc=true, timer, revision=0;
 const known=node('input');
 known.type='checkbox';
@@ -53,6 +53,7 @@ function query() {
   return {revision,year,key:Number($('order').value),desc,csbt:$('compressed').checked,sbt:$('regular').checked,known:known.checked,limits};
 }
 function update() {
+  syncHeaders(Number($('order').value)+1,desc);
   revision++;
   $('save').disabled=$('prev').disabled=$('next').disabled=true;
   clearTimeout(timer);
@@ -70,7 +71,9 @@ function buildFields() {
   for (const button of periodButtons) {
     button.setAttribute('aria-pressed',String(year===(button.dataset.period==='year')));
   }
-  $('heading').append(node('th',t('Address','Адрес')));
+  const address = t('Address','Адрес');
+  $('heading').append(node('th',address));
+  $('order').add(new Option(address,'-1'));
   fields.forEach(([title,max,money],i)=>{
     if(i===0 || i===3) {
       const intro=node('div');
@@ -131,6 +134,13 @@ function buildFields() {
     $('filters').append(wrap);
   });
   $('order').value='3';
+  syncHeaders=tableSort.headers($('heading').closest('table'), (column, descending)=>{
+    $('order').value=String(column-1);
+    desc=descending;
+    direction();
+    update();
+  }, [0]);
+  syncHeaders(4,desc);
 }
 buildFields();
 for (const button of periodButtons) {
@@ -215,7 +225,7 @@ function start(restoreOnly) {
   $('progress').hidden=restoreOnly;
   $('status').textContent=restoreOnly ? '' : t('Loading…','Загрузка…');
   try {
-    worker=new Worker('site/wallet-worker.js?v=20261214r7');
+    worker=new Worker('site/wallet-worker.js?v=20261214s1');
     worker.onerror=e=>fail(e.message||'Worker');
     worker.onmessage=({data})=>{
       if (data.miss) {

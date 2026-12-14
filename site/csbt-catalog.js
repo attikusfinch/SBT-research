@@ -15,17 +15,22 @@ const filters = {all: () => true, overlap: r => r[4] !== null, only: r => r[4] =
   flag: r => !!r[6], one: r => r[3] === 1, small: r => r[3] <= 10, missing: r => !r[2]};
 let matches = [], page = 0;
 const perPage = 10;
+const sortMatches = tableSort.directory($('rows').closest('table'), $('sort'), [
+  {up:'id', down:'id-down', read:r=>r[0]},
+  {up:'name', down:'name-down', read:r=>r[2] || null},
+  {up:'small', down:'big', read:r=>r[3]},
+  {up:'onchain-up', down:'onchain', read:r=>r[4]},
+  {up:'estimate-up', down:'estimate', read:r=>window.csbtEstimates[r[0]]},
+], query);
 function query() {
   const term = $('search').value.trim().toLowerCase();
-  const order = $('sort').value;
   const url = new URL(location.href);
   if ($('filter').value === 'all') url.searchParams.delete('filter');
   else url.searchParams.set('filter', $('filter').value);
   if (!document.getElementById('registry').hidden && url.href !== location.href) history.replaceState(null, '', url);
   matches = cols.filter(r => filters[$('filter').value](r) &&
     (!term || r[1].toLowerCase().includes(term) || r[2].toLowerCase().includes(term) || String(r[0]) === term));
-  matches.sort((a, b) => (order === 'estimate' ? window.csbtEstimates[b[0]] - window.csbtEstimates[a[0]] : order === 'big' ? b[3] - a[3] : order === 'small' ? a[3] - b[3] :
-    order === 'onchain' ? (b[4] ?? -1) - (a[4] ?? -1) : 0) || a[0] - b[0]);
+  sortMatches(matches);
   page = 0;
   list();
 }

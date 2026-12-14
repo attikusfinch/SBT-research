@@ -139,6 +139,15 @@ function record(i) {
   if (!year) row.push(r?.[4]??'',r?.[5]??'');
   return row;
 }
+// Compare the full 48-byte displayed addresses without decoding millions of strings.
+function compareAddress(a,b) {
+  const start=a*48, other=b*48;
+  for (let i=0;i<48;i++) {
+    const delta=addresses[start+i]-addresses[other+i];
+    if (delta) return delta;
+  }
+  return a-b;
+}
 function filter(q) {
   const {key,desc,limits}=q;
   year=q.year;
@@ -148,7 +157,9 @@ function filter(q) {
   if (orderBy!==sortKey) {
     const value=key===0 ? i=>balance[i] : key===1 ? i=>collections[i] : key===2 ? i=>(chain[i]&32767) :
       i=>Number(dataset[rowIndex[i]-1][key-2]);
-    if (key>=3) {
+    if (key===-1) {
+      order.sort(desc ? (a,b)=>compareAddress(b,a) : compareAddress);
+    } else if (key>=3) {
       // Keep missing activity last in both directions.
       const ids = Uint32Array.from(dataset,r=>r[0]);
       ids.sort((a,b)=>(desc ? value(b)-value(a) : value(a)-value(b)) || a-b);

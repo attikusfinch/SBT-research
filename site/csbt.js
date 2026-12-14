@@ -54,5 +54,9 @@ function stats(){
   }));
 }
 stats();
+tableSort.ranges($('cohorts').closest('table'), (_,i) => {
+  const g = views.all.groups[i];
+  return [g.wallets, g.active, g.balances[0], g.funded, g.funded/g.wallets];
+});
 document.querySelector('.breakdown').hidden = false;
 })();
