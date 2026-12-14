@@ -35,6 +35,8 @@ function setLanguage(lang) {
   document.querySelector('#scenarios').href = pdf + '#page=3';
   for (const link of document.querySelectorAll('[data-atlas]')) link.href = en ? 'map.html' : 'map.html?lang=ru';
   for (const link of document.querySelectorAll('[data-csbt]')) link.href = en ? 'csbt.html' : 'csbt.html?lang=ru';
+  document.querySelector('[data-history]').href = en ? 'timeline.html' : 'timeline.html?lang=ru';
+  document.dispatchEvent(new Event('langchange'));
   language.querySelector('span').textContent = lang.toUpperCase();
   language.setAttribute('aria-label', en ? 'Переключить на русский' : 'Switch to English');
   language.title = language.getAttribute('aria-label');

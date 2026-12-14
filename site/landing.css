@@ -185,3 +185,12 @@ footer>span{color:var(--soft)}
   :root{scroll-behavior:auto}
   *{animation:none!important;transition:none!important}
 }
+
+@media(max-width:520px){
+  .research{font-size:14px;margin-bottom:18px}
+  .research a{padding:8px 12px}
+}
+@media(max-width:365px){
+  .research{font-size:13px}
+  .research a{padding-inline:9px}
+}

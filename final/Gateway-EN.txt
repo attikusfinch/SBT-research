@@ -1,0 +1,221 @@
+The Open League – TON Community Incentives System | TON Gateway Keynote
+
+Source: https://www.youtube.com/watch?v=FCX5uGvPiq4 | Duration: 18:06
+
+English transcription: tinyasr (en-ru-uk, English only), with light editing of names, terms and punctuation.
+
+[00:06–00:25] Today I'm going to talk about the Open League. The Open League is a passion project of mine. I've been working on it a long time to figure out how we get this done. It's a little bit different to other presentations today because this is actually a community proposal to you, our community.
+
+[00:27–00:35] But the Open League is a path forward. It's a path toward rewarding users to use the ecosystem's best projects.
+
+[00:36–00:44] But first, I want to start with a story. Obviously, many of you might have realized I'm English, so I'm going to start talking about football.
+
+[00:46–01:01] In 1991, there was a problem with English football. The top division teams, or all the teams in the Football League, all 60 of them, there was only one company selling the TV rights to all 60 games.
+
+[01:02–01:15] So the top division, made up of 22 teams, felt they would be better off if they separated from the rest and were able to control the sale of the TV rights to only the best games.
+
+[01:16–01:31] This would mean more money in the pockets of the best teams, so they could spend more on things that would improve the game: better stadiums with more seats; better players could be attracted by bigger salaries.
+
+[01:32–01:42] So, the Premier League was created in 1992, giving rise to an entirely new era of English football—not just English football, world football.
+
+[01:43–01:55] The model of the Premier League was soon copied by Spain, Portugal, Germany, France. Now, today, the Premier League attracts the world's best players.
+
+[01:56–01:58] They've built the world's best stadiums.
+
+[01:59–02:03] And to cater to the hundreds of millions of fans worldwide.
+
+[02:05–02:11] And frankly, it's kind of a defining force for why people even know about England at this stage.
+
+[02:13–02:20] I mean, can I get a show of hands? Who's met an English person and immediately talked about football within the first 10, 20 minutes?
+
+[02:21–02:34] Not a few of you. Okay, not as many as I thought. So what I will show you today is how we as a community could build the Premier League of Web3 projects.
+
+[02:35–02:40] Where the projects get all the glory and the users get the players' salaries.
+
+[02:42–02:50] The projects being the teams, the users the players, Telegram is the stadium, and TON is the nation.
+
+[02:51–02:59] We call it the Open League, and it's designed to do for Web3 what the Premier League did for football and for England.
+
+[03:00–03:07] Concentrate limited resources to give the biggest platform to the best projects.
+
+[03:07–03:15] A tide that raises all ships that will grow to attract millions of users to Web3.
+
+[03:17–03:26] A massive vision, ambitious, definitely, but today it's a public proposal.
+
+[03:26–03:39] It's not reality yet. The proposal's objective is to attract 5 million users in the next year with Toncoin-backed community incentives.
+
+[03:41–03:44] Tomorrow, we'll put this plan, revealed to all today, to a community vote.
+
+[03:45–03:50] And you, the community, will help us decide how we move forward with the Open League.
+
+[03:52–04:00] So let's dive into how it all works. Incentives would go to users in two ways.
+
+[04:00–04:07] The first way would be through collectibles, soulbound tokens—tokens that you cannot transfer from your wallet.
+
+[04:08–04:12] They would be given to you for achievements that you've made within the community.
+
+[04:13–04:30] Trading Guru for winning a trading contest, Social Butterfly for running an amazing community, Legendary Gamer for completing a ton of gaming tasks, or The Whale for bringing all of your money to TON, which is obviously a good thing to do.
+
+[04:33–04:36] Second, via projects.
+
+[04:37–04:49] So projects that launch on TON would apply to this program to receive incentives.
+
+[04:50–04:58] They would then give those incentives to their users in the form of a reward for completing particular tasks that they set out.
+
+[05:00–05:07] So first of all, through the bonuses, second of all, through the projects.
+
+[05:11–05:18] We will introduce a seasonal structure that gamifies the launch of mini apps.
+
+[05:19–05:26] For projects, it creates a very perfect moment to launch your new feature, your update, your application.
+
+[05:29–05:42] To onboard and captivate an active user base that's already following this program, they already know about it. It's structured, it's there. For users, it directs them to use only the best projects.
+
+[05:43–05:49] Gamifying onboarding, making their experience an incredible one from the very outset.
+
+[05:49–06:01] And rewarding them for TON mini-app usage. So the flow will look something like this. The project would apply to get into the season. The project is then approved by the community.
+
+[06:02–06:11] The project then gets promotion by TON Foundation on all of our channels and incentives for its users from the Foundation.
+
+[06:12–06:20] Projects will then list tasks for users to earn rewards, and users earn rewards for using projects.
+
+[06:20–06:36] They'll also get additional bonuses for referring new users to the tasks, to the quests, and bonus rewards for being valuable community members. So sustained activity over time, proving yourself to be a valuable person in the community gets you more rewards.
+
+[06:39–06:47] So, how are these rewards? What are they? What exactly do they do? Introducing experience points.
+
+[06:48–06:53] Experience points will be reputation points for the community and redeemable for TON.
+
+[06:55–07:00] So there is an unlimited supply. They're points, not tokens.
+
+[07:01–07:19] Very important point, with amounts issued based on the results of each season. So each season we'll review, we'll understand how it's gone: how have we got new users? Are those users sticky? And then we'll propose a report to the community to adapt the program.
+
+[07:19–07:22] To improve the budget, to change it.
+
+[07:22–07:25] XP is backed one-to-one by TON.
+
+[07:25–07:30] And redeemable anytime, but at a discount.
+
+[07:30–07:39] A time-based formula determines the exchange rate. So the more time left, the less TON you get for your XP.
+
+[07:40–07:49] Finally, then, on redemption day, the final day of Season 2, March 31, one XP will be worth one TON.
+
+[07:53–08:00] Community Bot will act as the front page for incentive season tasks.
+
+[08:02–08:05] The Community Bot will act as the entry point for the incentives program.
+
+[08:06–08:13] In fact, even to get any reward or qualify for any reward, you'll need to complete the onboarding quest.
+
+[08:14–08:20] With many quests per season, completing each task in the quest will award XP directly.
+
+[08:21–08:22] To your account.
+
+[08:22–08:30] Completing every task in the quest will get you one of those TON Foundation collectibles: soulbound tokens.
+
+[08:32–08:41] Each soulbound token will boost your rewards; it will multiply it. So the more soulbound tokens you collect, the more you earn from the program.
+
+[08:42–08:51] Each quest will have a referral link, linked to your wallet address, and users will earn additional rewards, additional XP, for referring friends.
+
+[08:53–09:07] Boosts for your XP earnings will be a major, major feature of this program and required if you want to earn the maximum amount. Boosts essentially do one thing for us. They prove that you're a valuable and unique user.
+
+[09:08–09:13] Over time, the more reputation and the more boosts you get, the more you'll be able to earn from the program.
+
+[09:13–09:32] So boosts will be things like having an SBT or completing tasks on a regular basis, on-chain activity, earning these achievement collectibles, and paying for services like TON DNS or Fragment Telegram ID or Telegram Premium.
+
+[09:33–09:43] These are all things that suggest you are one person, one user, one wallet. You're unique and you're valuable to the TON community and its projects that need to find you.
+
+[09:48–09:52] TON Society will be your profile.
+
+[09:53–10:06] So you can grow your reputation using TON. You'll see here we have three screens. The first is your profile. It shows your XP, the total earnings, and it shows your collectibles that you have in your account.
+
+[10:06–10:11] Those collectibles are related to your activity. You only get them from performing certain actions.
+
+[10:12–10:25] And then finally, in TON Society, you'll have your exchange function. You'll be able to exchange your XP to TON directly in TON Society, paying TON directly to your wallet.
+
+[10:26–10:32] Projects: TON Society will also act as the incentives governance platform.
+
+[10:33–10:41] So in order to get into the season, you'll need to apply. You'll need to put a public proposal forward to the community.
+
+[10:43–10:49] And propose why your project can contribute to TON's user goal.
+
+[10:50–10:56] This community here today needs to find 500 million users in the next five years to achieve the goal.
+
+[10:57–11:12] It's massive. We need to work together, we need to come together to complete this, and this is how we do it. Projects can submit proposals to be a part of the season anytime for inclusion in the next season.
+
+[11:15–11:30] Then community members will vote on TON Society to approve the XP grant. Once approved, TON Foundation will audit the team and the plans and assist in creating highly valuable tasks that bring in active real users.
+
+[11:30–11:33] There would be three tiers of proposal.
+
+[11:34–11:40] So you're a project, you believe you want to be part of this program, you can propose yourself in three ways.
+
+[11:41–11:44] You believe you can get 1 million users inside the season.
+
+[11:45–11:46] You get 500k XP.
+
+[11:48–11:53] You believe you can get 500k users in the season, you get 200K XP.
+
+[11:53–11:55] 50k users, 20k XP.
+
+[11:56–12:07] These are the three tiers, and each project will have to propose themselves under a specific tier and show why exactly they believe they can achieve this goal.
+
+[12:09–12:19] This is why the focus moves to user acquisition above all. Projects should understand that to be part of the season is an incredible opportunity.
+
+[12:20–12:29] You will not only get rewards to give away to your users, but also all the support of all the TON community channels and marketing programs.
+
+[12:31–12:36] This is why active wallets is, above all, the metric we're seeking to drive with the Open League.
+
+[12:38–12:57] We have shown the amazing value that our work with Telegram can have, and we've made ambitious targets. And with Wallet's announcement and now global rollout from today, more and more of Telegram's users will have access to your Web3 wallet.
+
+[12:57–13:06] So the Open League gives them a way to go from passive observers, people with wallets in their Telegram, to actively using that wallet.
+
+[13:06–13:12] And that's what we're trying to do here is activate users with these systems that we already have in place.
+
+[13:15–13:19] So the strategy here is to…
+
+[13:21–13:33] To get 500,000 users in the Pilot Season, one million users from 15 projects in Season 1, and 3.5 million users from 15 projects in Season 2.
+
+[13:37–13:46] The strategy is to spend one year with all of our resources focused on building TON-based Telegram Mini Apps.
+
+[13:48–13:53] Every project should consider building a mini-app, and in fact you won't be allowed into this program unless you do have a mini-app.
+
+[13:56–14:03] The pilot season is a first test period, then season one and season two are when things really should kick off.
+
+[14:07–14:17] Each season, at the end of it, we have a blackout period. This is where we review and understand what are the results here, how many users have we brought in, how sticky are they?
+
+[14:17–14:31] Then we present a project report back to the community to help them to see has this been successful and how should we allocate funds to the next seasons?
+
+[14:32–14:44] Should we raise budget? Should we raise the rewards? Should we lower them? These are all questions that can be answered by those reports after we have the data to understand how well this program has worked.
+
+[14:48–15:07] So, Pilot Season is a trial run. Changes will be made by community vote based on what happens in the pilot. It will be invite-only for the pilot, so we won't be opening up to a community proposal yet. The community proposals will be for Season 1.
+
+[15:09–15:22] Should this beta-phase, invite-only pilot be successful, should it deliver what we want—active users using TON—then the Foundation is prepared to really put a lot of resources into this program.
+
+[15:23–15:31] Potentially up to 100 million could go through this program into users' wallets and pockets over the next five years.
+
+[15:32–15:39] Becoming a significant force for how we activate users from Telegram to TON.
+
+[15:43–15:57] So, we're pleased to announce that the Pilot Season onboarding quest will soon be ready. We'll handpick the projects for the pilot and reach out to them directly to plan it.
+
+[15:59–16:04] And quests and incentives will begin for beta users as early as the 1st of December.
+
+[16:04–16:07] So it's coming in hot as long as you guys approve it.
+
+[16:09–16:24] We've got to vote for it first. So if you guys are game to do this, we'll do it. You'll see three things here in the onboarding quest. First of all, the stories that help educate the user.
+
+[16:26–16:31] Second of all, tasks that will be rewarded with XP in the second screen here.
+
+[16:31–16:36] And third, boosts. So boosts, as I said, will be a main feature.
+
+[16:36–16:54] They will multiply your earnings, and the sooner you get your boosts, the sooner you'll multiply those earnings, and they'll continue on for as long as you have those boosts in your wallet. So that is the Open League.
+
+[16:55–17:08] As I mentioned at the start of the presentation, I believe this is how we, as a community, can create a system that uses our limited resources to put the best projects onto the global stage.
+
+[17:10–17:14] To convert millions of users into paid players of our ecosystem.
+
+[17:15–17:19] And to turn TON into the hottest tourist destination on the planet.
+
+[17:20–17:24] But, unlike England, obviously, it will be a destination that people don't want to leave.
+
+[17:28–17:38] So thank you very much for listening and look forward to reading your feedback in the community and on the proposal.
+
+[17:39–17:57] Now you've heard it mentioned here today a few times, but many of you are probably new to TON Society and the pivotal role that it will take in this developing ecosystem. So it's time to dive a little deeper into that with Ekin Tuna, who's the TON Society lead.
+
+[17:58–17:59] Thank you very much, guys.

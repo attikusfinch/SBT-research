@@ -12,8 +12,11 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="site/favicon.svg">
   <link rel="preload" as="image" href="site/ton.webp">
-  <link rel="stylesheet" href="site/landing.css">
-  <script defer src="site/landing.js"></script>
+  <link rel="stylesheet" href="site/landing.css?v=20261214b">
+  <link rel="stylesheet" href="site/catalog.css?v=20261214b">
+  <script defer src="site/landing.js?v=20261214b"></script>
+  <script defer src="site/catalog-data.js?v=20261214b"></script>
+  <script defer src="site/catalog.js?v=20261214b"></script>
 </head>
 <body id="overview">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -34,7 +37,7 @@
     <div class="wrap top">
       <a class="brand" href="#overview"><img src="draft/scripts/activity/book/ton-logo.svg" width="85" height="32" alt="TON"><span>SBT Research</span></a>
       <nav id="nav" aria-label="Navigation">
-        <a href="#overview" data-ru="Обзор" aria-current="location">Overview</a>
+        <a href="#catalog" data-ru="Коллекции">Collections</a>
         <a href="#activity" data-ru="Активность">Activity</a>
         <a href="#networks" data-ru="Сети">Networks</a>
         <a href="#payments" data-ru="Выплаты">Payments</a>
@@ -52,7 +55,7 @@
       <div class="wrap">
         <div class="hero">
           <div class="copy">
-            <div class="research"><a aria-current="page" href="#overview">On-chain SBT</a><a data-csbt href="csbt.html">cSBT</a></div>
+            <div class="research"><a aria-current="page" href="#overview">On-chain SBT</a><a data-csbt href="csbt.html">cSBT</a><a data-history href="timeline.html" data-ru="Хронология">Timeline</a></div>
             <h1><span data-ru="Бейджи SBT">SBT badges</span><br><span data-ru="в сети ">on </span><em>TON</em></h1>
             <p class="lead" data-ru="Исследование TON Society и TON ID">A study of TON Society and TON ID</p>
             <div class="actions">
@@ -103,8 +106,8 @@
       <p data-ru="После последнего клейма у 66 384 адресов были другие операции, из них 64 621 сами отправляли сообщения. Спустя более 180 дней активность сохранялась у 41 203 адресов.">After their last claim, 66,384 addresses had other activity and 64,621 initiated outgoing messages. More than 180 days later, 41,203 still showed activity.</p>
       <p data-ru="Другие операции в первые 30 дней после клейма были у 58 461 адреса, на 31–90 день у 51 624, на 91–180 день у 44 525. Один адрес может входить в несколько периодов.">Other activity appeared at 58,461 addresses in days 1–30, 51,624 in days 31–90 and 44,525 in days 91–180. An address can appear in several periods.</p>
       <p data-ru="Внутри выборки 18 754 адреса обменялись 175 699 сообщениями. Нашли 32 624 пары адресов, направление для подсчёта пар не учитывали. У 9 687 адресов был ровно один контрагент в выборке. Это более широкий критерий, чем на карте ниже.">Within this sample, 18,754 addresses exchanged 175,699 messages across 32,624 unordered pairs. Exactly 9,687 had just one counterparty in the sample. This is a broader criterion than the one used on the map below.</p>
-      <p data-ru="Из этих 18 754 адресов в реестре cSBT нашли 18 749. У 5 167 из них есть 50 и более коллекций.">Of those 18,754 addresses, 18,749 appear in the cSBT registry and 5,167 hold 50 or more collections.</p>
-      <a class="link" data-csbt href="csbt.html" data-ru="Перейти к реестру cSBT →">Explore the cSBT registry →</a>
+
+
     </details>
     <section id="networks">
       <div class="wrap split">
@@ -118,6 +121,32 @@
           <img src="site/networks.svg" alt="" width="560" height="320" loading="lazy">
           <figcaption data-ru="13 основных сетей. Точка — кошелёк.">13 main networks. One dot per wallet.</figcaption>
         </figure>
+      </div>
+    </section>
+    <section class="wrap" id="catalog">
+      <h2 data-ru="Каталог коллекций">Collection directory</h2>
+      <p data-ru="В 1 817 коллекциях нашли 226 432 ончейн-бейджа с известным владельцем. У 206 коллекций один владелец. В двух небольших сериях название начинается с Test. Это повод для проверки.">Across 1,817 collections we found 226,432 on-chain badges with known holders. Of these collections, 206 have one holder. Two small series have names starting with Test and merit review.</p>
+      <div id="directory" hidden>
+        <div class="filters">
+          <input id="search" type="search" autocomplete="off" placeholder="Name, ID or collection address">
+          <select id="filter">
+            <option value="all" data-ru="Все в выборке">All in scope</option>
+            <option value="flag" data-ru="Возможные тестовые">Possible tests</option>
+
+
+            <option value="one" data-ru="Один владелец">One holder</option>
+            <option value="small" data-ru="До 10 владельцев">Up to 10 holders</option>
+            <option value="missing" data-ru="Без названия">Missing title</option>
+          </select>
+          <select id="sort"><option value="big" data-ru="Сначала крупные">Largest first</option><option value="small" data-ru="Сначала малые">Smallest first</option><option value="id" data-ru="По ID">By ID</option></select>
+          <button class="secondary button" id="csv"><svg><use href="#down"/></svg>CSV</button>
+        </div>
+        <table>
+          <thead><tr><th>ID</th><th data-ru="Коллекция">Collection</th><th data-ru="Владельцы">Holders</th><th data-ru="Бейджи">Badges</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="pager"><span id="range" aria-live="polite"></span><button id="prev">←</button><button id="next">→</button></div>
+        <p class="note" data-ru="У одного адреса может быть несколько бейджей из одной коллекции. В CSV попадут все строки, соответствующие фильтрам.">One address can hold several badges in a collection. CSV export includes all filtered rows.</p>
       </div>
     </section>
     <section class="wrap" id="payments">
@@ -184,6 +213,7 @@
         <h2 data-ru="Материалы">Resources</h2>
       </div>
       <div class="resources">
+        <a href="#catalog"><svg><use href="#stack"/></svg><span data-ru="Каталог ончейн-коллекций">On-chain collection directory</span><svg><use href="#arrow"/></svg></a>
         <a href="final/TON-SBT-Report-EN.pdf" target="_blank" rel="noopener"><svg><use href="#doc"/></svg><span data-ru="Отчёт на английском">Report in English</span><small>PDF</small><svg><use href="#arrow"/></svg></a>
         <a href="final/TON-SBT-Report-RU.pdf" target="_blank" rel="noopener"><svg><use href="#doc"/></svg><span data-ru="Отчёт на русском">Report in Russian</span><small>PDF</small><svg><use href="#arrow"/></svg></a>
         <a href="final/TON-SBT-Data.xlsx" download><svg><use href="#sheet"/></svg><span data-ru="Данные и расчёт выплат">Data and budget calculator</span><small>XLSX</small><svg><use href="#down"/></svg></a>

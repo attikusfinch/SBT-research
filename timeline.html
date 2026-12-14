@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en" class="history">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SBT and XP timeline · The Open League — Independent research</title>
+  <meta name="description" content="Follow The Open League from the first XP proposal to SBT campaigns, with original announcements, Telegram posts and transfer records.">
+  <meta name="theme-color" content="#080e17">
+  <meta property="og:title" content="SBT and XP timeline · The Open League">
+  <meta property="og:description" content="Follow The Open League from the first XP proposal to SBT campaigns, with original announcements, Telegram posts and transfer records.">
+  <meta property="og:image" content="https://attikusfinch.github.io/SBT-research/site/share-en.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="site/favicon.svg">
+  <link rel="stylesheet" href="site/landing.css?v=20261214b">
+  <link rel="stylesheet" href="site/timeline.css?v=20261214b">
+  <script defer src="site/timeline.js?v=20261214b"></script>
+</head>
+<body id="overview">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="sheet" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 9v12m-6-6h18"/></symbol>
+    <symbol id="doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M8 12h8m-8 4h5"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M7 3v4m10-4v4"/></symbol>
+    <symbol id="badge" viewBox="0 0 24 24"><path d="M10.5 2.4a3 3 0 0 1 3 0l6 3.45A3 3 0 0 1 21 8.45v7.1a3 3 0 0 1-1.5 2.6l-6 3.45a3 3 0 0 1-3 0l-6-3.45A3 3 0 0 1 3 15.55v-7.1a3 3 0 0 1 1.5-2.6Z"/><path d="m8.5 12 2.3 2.4 4.9-5"/></symbol>
+    <symbol id="wallet" viewBox="0 0 24 24"><path d="M19 8V5a2 2 0 0 0-2.5-2L5 5.6C2.6 6.1 2.5 8 2.5 9v9A2.5 2.5 0 0 0 5 20.5h14a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2H5a1.6 1.6 0 0 1-1.55-1.2"/><path d="M21 12h-4a2.2 2.2 0 0 0 0 4.4h4"/></symbol>
+    <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h4l3.5-9 5 18 3.5-9h4"/></symbol>
+    <symbol id="stack" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5Zm-10 10 10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55l-.01-2.16c-3.2.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.04-.72.08-.7.08-.7 1.16.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.12-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.75 0c2.2-1.49 3.15-1.18 3.15-1.18.64 1.58.24 2.75.12 3.04a4.46 4.46 0 0 1 1.19 3.09c0 4.42-2.69 5.39-5.25 5.68.42.36.78 1.06.78 2.15v3.17c0 .31.2.66.8.55A11.5 11.5 0 0 0 12 .7Z"/></symbol>
+  </svg>
+  <a href="#main" class="skip" data-ru="К результатам">Skip to findings</a>
+  <header>
+    <div class="wrap top">
+      <a class="brand" data-home href="index.html"><img src="draft/scripts/activity/book/ton-logo.svg" width="85" height="32" alt="TON"><span>SBT Research</span></a>
+      <nav id="nav" aria-label="Navigation">
+        <a href="#events" data-ru="События">Events</a>
+        <a href="#questions" data-ru="Вопросы">Open questions</a>
+        <a href="#sources" data-ru="Расшифровка">Transcript</a>
+      </nav>
+      <div class="tools">
+        <button class="language" hidden type="button" aria-label="Переключить на русский"><svg><use href="#globe"/></svg><span>EN</span></button>
+        <a class="github" href="https://github.com/attikusfinch/SBT-research" aria-label="GitHub" target="_blank" rel="noopener"><svg><use href="#github"/></svg><span>GitHub</span></a>
+        <button class="menu" hidden type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <div class="opening">
+      <div class="research"><a data-home href="index.html">On-chain SBT</a><a data-home href="csbt.html">cSBT</a><a aria-current="page" href="#overview" data-ru="Хронология">Timeline</a></div>
+      <h1 data-ru="Что обещали владельцам SBT">What SBT holders were told</h1>
+      <p data-ru="В The Open League сначала предлагали повышать будущие начисления XP за бейджи. На старте пилота их описали как билеты лотереи, а позднее сделали условием участия в аирдропах. Курс 1 TON относился к одному XP. Фиксированной цены за SBT в этих материалах нет.">The Open League first proposed an XP boost for badge holders. Badges later served as lottery entries and campaign requirements. The 1 TON rate applied to one XP. The materials specify no fixed value per SBT.</p>
+      <div class="route">
+        <a href="#gateway"><small>11 / 2023</small><b data-ru="Бонус к XP">XP boost</b></a>
+        <a href="#pilot"><small>01 / 2024</small><b data-ru="Лотерея XP">XP lottery</b></a>
+        <a href="#season-six"><small>09 / 2024</small><b data-ru="Допуск к аирдропам">Airdrop entry</b></a>
+        <a href="#deadline"><small>03 / 2025</small><b data-ru="Вопрос об обмене">Redemption status</b></a>
+      </div>
+    </div>
+    <div class="controls" id="events" hidden>
+      <button data-mode="all" aria-pressed="true" data-ru="Все события">All events</button>
+      <button data-mode="diff" aria-pressed="false" data-ru="Расхождения">Discrepancies</button>
+      <button data-mode="xp" aria-pressed="false" data-ru="Обмен XP">XP exchange</button>
+      <button data-mode="tg" aria-pressed="false">Telegram</button>
+      <span aria-live="polite" id="counter"></span>
+    </div>
+    <div class="road">
+      <article id="gateway" data-topics="xp">
+        <div class="when"><a href="#gateway" data-ru="16 ноя 2023">16 Nov 2023</a><small>TON Gateway</small></div>
+        <div class="entry">
+          <h2 data-ru="SBT должен был увеличивать будущие начисления XP">An SBT would boost future XP</h2>
+          <p data-ru="Джек Бут представил предложение. За задания и приглашения друзей участник получал бы XP, за весь квест — непередаваемый SBT, который повышал бы будущие начисления. На слайде 6 курс растёт с 0,25 TON за XP в декабре до 1 TON к 31 марта. На слайде 8 показан макет обмена.">Jack Booth presented a proposal. Tasks and referrals would earn XP. Completing a quest would unlock a non-transferable SBT that boosted future earnings. Slide 6 shows a pilot rate of 0.25 TON per XP in December and 1 TON on March 31. Slide 8 shows an exchange interface.</p>
+          <p class="finding" data-ru="В расшифровке на 06:55 говорится о неограниченной эмиссии. Объём выпуска предлагали пересматривать по итогам сезонов. Подтверждения заранее фиксированного общего лимита нет.">The transcript at 06:55 describes an unlimited supply. A seasonal review would determine how much to issue. The transcript provides no evidence of a fixed overall cap.</p>
+          <div class="refs">
+            <a href="https://www.youtube.com/watch?v=FCX5uGvPiq4&amp;t=197s" target="_blank" rel="noopener noreferrer">▶ 03:17</a>
+            <a href="https://www.youtube.com/watch?v=FCX5uGvPiq4&amp;t=415s" target="_blank" rel="noopener noreferrer">▶ 06:55</a>
+            <a href="https://www.youtube.com/watch?v=FCX5uGvPiq4&amp;t=494s" target="_blank" rel="noopener noreferrer">▶ 08:14</a>
+            <a href="https://www.youtube.com/watch?v=FCX5uGvPiq4&amp;t=612s" target="_blank" rel="noopener noreferrer">▶ 10:12</a>
+            <a href="https://drive.google.com/file/d/1gKuzQJjoC1sfsbY1GNTvNWeg1Eya5ua3/view" target="_blank" rel="noopener noreferrer" data-ru="Слайды 6, 8, 12">Slides 6, 8, 12</a>
+          </div>
+        </div>
+      </article>
+      <article id="vote" data-topics="xp tg">
+        <div class="when"><a href="#vote" data-ru="20 ноя 2023">20 Nov 2023</a><small>TON.Vote</small></div>
+        <div class="entry">
+          <h2 data-ru="В предложении появилась точная дата">A specific date for the exchange rate</h2>
+          <p data-ru="XP описывались как баллы опыта и репутации. В предложении указаны обеспечение XP в TON, постоянный бонус за SBT и возможность обмена в любой момент с дисконтом за досрочный обмен. К 31 марта 2025 года один XP должен был стоить 1 TON. Позже TON Foundation сообщила о 99,5% поддержки инициативы.">XP represented experience and reputation. The proposal described TON backing, a permanent SBT boost and redemption at any time with an early discount. It set a target of 1 TON per XP on March 31, 2025. TON Foundation later reported 99.5% support for the initiative.</p>
+          <p class="finding" data-ru="Целью голосования было собрать поддержку для пилота. В тексте нет подтверждения фактического резерва TON или количества начисленных XP.">The vote sought support for a pilot. The proposal does not show how much TON was reserved or how many XP were issued.</p>
+          <div class="refs">
+            <a href="https://ton.vote/EQCb8dxevgHhBnsTodJKXaCrafplHzAHf1V2Adj0GVlhA5xI/proposal/EQA5eyWDAAegbL5Ay1CfelGG3yY9Ow7bgpfocTV6KDt9zeIl" target="_blank" rel="noopener noreferrer">TON.Vote</a>
+            <a href="https://tonviewer.com/EQA5eyWDAAegbL5Ay1CfelGG3yY9Ow7bgpfocTV6KDt9zeIl" target="_blank" rel="noopener noreferrer">Tonviewer</a>
+            <a href="https://t.me/gram/1065" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1065</a>
+            <a href="https://t.me/toncoin_rus/996" target="_blank" rel="noopener noreferrer" class="tg">Telegram RU · 996</a>
+            <a href="https://web.archive.org/web/20240917194116mp_/https://blog.ton.org/the-open-league-pilot-season-is-now-live" target="_blank" rel="noopener noreferrer" data-ru="Статья о пилоте">Pilot article</a>
+          </div>
+        </div>
+      </article>
+      <article id="pilot" data-topics="xp diff tg">
+        <div class="when"><a href="#pilot" data-ru="29 янв 2024">29 Jan 2024</a><small>Pilot · Level 1</small></div>
+        <div class="entry">
+          <h2 data-ru="SBT становятся билетами лотереи">SBTs become lottery tickets</h2>
+          <p data-ru="На первом уровне выдавали бейджи за квесты. На втором планировали ввести обеспеченные TON баллы XP. Некоторые SBT давали несколько билетов в еженедельном розыгрыше. За приглашения добавляли билеты через Influencer SBT. На каждом уровне набор подходящих бейджей менялся. Бейджи отображались в профиле TON Society. Указанная на тот момент комиссия за выпуск составляла 0,07 TON.">Level 1 awarded badges for quests. Level 2 was to introduce off-chain XP backed by TON. Some badges counted as multiple entries in weekly draws. Referrals offered additional entries through Influencer SBTs. Eligible badges reset each level. Badges appeared in the TON Society profile. The stated mint fee was 0.07 TON.</p>
+          <p class="finding" data-ru="В презентации говорили о множителе будущих начислений, в пилоте — о вероятности выиграть XP. Курс 1 TON за XP в конце второго сезона сохранили. Условия пилота прямо допускали изменения.">The keynote described a multiplier. The pilot described chances of winning XP. It kept the end-of-Season-2 rate and explicitly allowed changes to all rules.</p>
+          <div class="refs">
+            <a href="https://web.archive.org/web/20240917194116mp_/https://blog.ton.org/the-open-league-pilot-season-is-now-live" target="_blank" rel="noopener noreferrer" data-ru="Статья о пилоте">Pilot article</a>
+            <a href="https://t.me/gram/1138" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1138</a>
+            <a href="https://t.me/toncoin_rus/1073" target="_blank" rel="noopener noreferrer" class="tg">Telegram RU · 1073</a>
+          </div>
+        </div>
+      </article>
+      <article id="season-one" data-topics="xp diff tg">
+        <div class="when"><a href="#season-one" data-ru="19 мар 2024">19 Mar 2024</a><small>Season 1</small></div>
+        <div class="entry">
+          <h2 data-ru="С 1 апреля меняется формат">A new format from April 1</h2>
+          <p data-ru="В анонсе объявили месячные сезоны. О пользе бейджей для владельца сказали лишь, что они могут пригодиться в будущем. Условия лотереи, доступа ко второму уровню и обмена XP в статье не описаны.">The announcement introduced monthly seasons. It described SBTs as collectibles that might prove useful later. It gave no details about the XP lottery, the exchange screen or the path to Level 2.</p>
+          <p class="finding" data-ru="По этому анонсу нельзя установить, отменили ли XP и когда могли измениться условия.">This leaves a gap in the public record. The omission alone does not establish that XP was cancelled.</p>
+          <div class="refs">
+            <a href="https://web.archive.org/web/20240320125215/https://blog.ton.org/april-1st-the-open-league-season-1-115-million-in-toncoin-community-rewards" target="_blank" rel="noopener noreferrer" data-ru="Сезон 1">Season 1</a>
+            <a href="https://t.me/gram/1220" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1220</a>
+            <a href="https://t.me/gram/1195" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1195</a>
+          </div>
+        </div>
+      </article>
+      <article id="junior" data-topics="diff xp tg">
+        <div class="when"><a href="#junior" data-ru="22–28 мар 2024">22–28 Mar 2024</a><small>Junior Pilot</small></div>
+        <div class="entry">
+          <h2 data-ru="Выплата за прохождение первого уровня">A payout for completing Level 1</h2>
+          <p data-ru="22 марта канал TON сообщил о награде для владельцев Junior Pilot, завершивших все квесты первого уровня. В выборке за этот день нашлось 1 619 переводов по 10 TON. Ещё 123 перевода на 1 230 TON прошли 28 марта.">The March 22 announcement linked rewards to Junior Pilot holders who completed all Level 1 quests. Our transfer data shows 1,619 payments of 10 TON that day. On March 28 we found 123 more, totalling 1,230 TON.</p>
+          <p class="finding" data-ru="В посте указаны 16 222 TON. За 22 марта нашли 16 190 TON. Разница в 32 TON пока не объяснена. Вторая партия учтена отдельно. В переводах нет данных о списании XP.">The post reported 16,222 TON. We found 16,190 TON on March 22, a difference of 32 TON. The second batch is separate. Neither set of transfers identifies an XP balance being redeemed.</p>
+          <div class="refs">
+            <a href="https://t.me/gram/1199" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1199</a>
+            <a href="final/Junior-Pilot-payments.csv" download>Junior Pilot · CSV</a>
+            <a href="final/Payments-by-day.csv" download data-ru="По дням · CSV">Transfers by day</a>
+          </div>
+        </div>
+      </article>
+      <article id="season-two" data-topics="xp diff tg">
+        <div class="when"><a href="#season-two" data-ru="1–15 мая 2024">1–15 May 2024</a><small>Season 2</small></div>
+        <div class="entry">
+          <h2 data-ru="Второй сезон закончился 15 мая">Season 2 ends on May 15</h2>
+          <p data-ru="TON объявил старт 1 мая и завершение 15 мая. В итогах объяснили сокращение сезона до двух недель. Сразу начался третий сезон.">TON announced the start on May 1 and the end on May 15. The recap explains the switch to two-week seasons. Season 3 started immediately.</p>
+          <p class="finding" data-ru="В исходном плане курс 1 к 1 был привязан и к финалу второго сезона, и к 31 марта 2025 года. Эти даты разошлись. В итогах второго сезона новую дату обмена не назвали.">The original proposal tied parity to both the last day of Season 2 and March 31, 2025. Those dates no longer coincided. The recap did not specify a revised redemption date.</p>
+          <div class="refs">
+            <a href="https://t.me/gram/1284" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1284</a>
+            <a href="https://t.me/gram/1307" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1307</a>
+            <a href="https://gramnews.org/ton-blog/tol-season-2-results-just-landed" target="_blank" rel="noopener noreferrer" data-ru="Итоги сезона 2">Season 2 recap</a>
+            <a href="https://ton.vote/EQCb8dxevgHhBnsTodJKXaCrafplHzAHf1V2Adj0GVlhA5xI/proposal/EQA5eyWDAAegbL5Ay1CfelGG3yY9Ow7bgpfocTV6KDt9zeIl" target="_blank" rel="noopener noreferrer">TON.Vote</a>
+          </div>
+        </div>
+      </article>
+      <article id="mission" data-topics="">
+        <div class="when"><a href="#mission" data-ru="22 авг 2024">22 Aug 2024</a><small>TON Society</small></div>
+        <div class="entry">
+          <h2 data-ru="Бейдж как подтверждение участия">A lasting record of participation</h2>
+          <p data-ru="TON Society описала бейджи как постоянное непередаваемое подтверждение активности и достижений. Платформа сообщила о выдаче более 600 тысяч SBT на более чем 500 тысяч кошельков. Это заявленный охват платформы на тот момент.">TON Society described badges as permanent, non-transferable records of activity and achievement. It reported over 600,000 SBTs across more than 500,000 wallets. These figures cover the platform as described at that time.</p>
+          <div class="refs">
+            <a href="https://web.archive.org/web/20240822133130/https://blog.ton.org/the-new-mission-for-ton-society" target="_blank" rel="noopener noreferrer" data-ru="TON Society">TON Society</a>
+          </div>
+        </div>
+      </article>
+      <article id="season-six" data-topics="tg">
+        <div class="when"><a href="#season-six" data-ru="2–12 сен 2024">2–12 Sep 2024</a><small>Season 6</small></div>
+        <div class="entry">
+          <h2 data-ru="Бейдж даёт допуск к кампании">A badge opens access to a campaign</h2>
+          <p data-ru="Для участия требовалось получить Normie или Degen SBT и выполнить целевые действия. После выпуска бейджа учитывали активность кошелька. В день запуска 12 сентября срок участия указали до 10 октября.">To join, users had to mint Normie or Degen badges and complete qualifying actions. TON Society would track activity after minting. The September 12 announcement initially gave participants until October 10.</p>
+          <div class="refs">
+            <a href="https://web.archive.org/web/20240903095242/https://blog.ton.org/open-league-season-6-is-bringing-airdrops-and-new-changes" target="_blank" rel="noopener noreferrer" data-ru="Сезон 6">Season 6</a>
+            <a href="https://t.me/gram/1505" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1505</a>
+            <a href="https://t.me/gram/1529" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1529</a>
+          </div>
+        </div>
+      </article>
+      <article id="pause" data-topics="diff tg">
+        <div class="when"><a href="#pause" data-ru="19 сен — 15 окт 2024">19 Sep – 15 Oct 2024</a><small>Season 6</small></div>
+        <div class="entry">
+          <h2 data-ru="После паузы изменились сроки">The deadline moves after a pause</h2>
+          <p data-ru="19 сентября организаторы объявили паузу с 20 сентября. 15 октября они сообщили, что Normie возобновится на следующий день и продлится до 6 ноября. Уже учтённую активность обещали сохранить.">On September 19 the channel announced a pause starting September 20. On October 15 it announced the Normie restart for the following day, with activity retained and a new end date of November 6.</p>
+          <p class="finding" data-ru="Перенос объявили публично. Новый срок 6 ноября относился к Normie.">The revised timetable was announced publicly. The new November 6 deadline applied to Normie.</p>
+          <div class="refs">
+            <a href="https://t.me/gram/1546" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1546</a>
+            <a href="https://t.me/gram/1607" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1607</a>
+          </div>
+        </div>
+      </article>
+      <article id="wording" data-topics="diff tg">
+        <div class="when"><a href="#wording" data-ru="28–29 окт 2024">28–29 Oct 2024</a><small>Telegram · RU / EN</small></div>
+        <div class="entry">
+          <h2 data-ru="Выше награда или шанс её получить?">A larger reward or a better chance?</h2>
+          <p data-ru="В русском посте сказано «Чем больше SBT, тем выше вознаграждения». На следующий день англоязычный канал сообщил, что дополнительные SBT от TBook повышают шансы получить часть призового фонда. Оба поста продвигали те же кампании.">The Russian post linked more SBTs to larger rewards. A day later the English channel described more TBook SBTs as improving the chances of sharing the pool. Both posts promoted the same campaigns.</p>
+          <p class="finding" data-ru="Размер выплаты и вероятность её получить — разные показатели. Ни один пост не устанавливает ставку за бейдж. Это два самостоятельных анонса одной кампании.">Reward size and probability are different. Neither post gives a fixed rate per badge. These are separate announcements, not necessarily translations.</p>
+          <div class="refs">
+            <a href="https://t.me/toncoin_rus/1496" target="_blank" rel="noopener noreferrer" class="tg">Telegram RU · 1496</a>
+            <a href="https://t.me/gram/1643" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1643</a>
+            <a href="https://gramnews.org/ton-blog/open-league-season-6-recap" target="_blank" rel="noopener noreferrer" data-ru="Итоги сезона 6">Season 6 recap</a>
+          </div>
+        </div>
+      </article>
+      <article id="outcome" data-topics="diff tg">
+        <div class="when"><a href="#outcome" data-ru="15 ноя 2024">15 Nov 2024</a><small>Season 6</small></div>
+        <div class="entry">
+          <h2 data-ru="Кто прошёл отбор">Who actually qualified</h2>
+          <p data-ru="По данным TON, выпустили около 1,8 млн Normie. Примерно 176 тысяч кошельков провели операции минимум в двух приложениях. Для выплаты требовался также рейтинг Normie от 8 баллов. Право на награду получили 20 094 кошелька.">TON reported about 1.8 million Normie badges. About 176,000 wallets transacted in at least two participating apps. Eligibility also required a Normie score of at least 8. The reported eligible count was 20,094 wallets.</p>
+          <p class="finding" data-ru="По Degen организаторы указали 1 947 получателей. В выборке переводов 11 ноября нашли 1 962 уникальных адреса. Причина разницы в 15 адресов неизвестна.">For Degen the recap lists 1,947 rewarded wallets. Our November 11 transfer sample includes 1,962 unique recipients. The 15-address difference remains unexplained.</p>
+          <div class="refs">
+            <a href="https://t.me/gram/1695" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1695</a>
+            <a href="https://gramnews.org/ton-blog/open-league-season-6-recap" target="_blank" rel="noopener noreferrer" data-ru="Итоги сезона 6">Season 6 recap</a>
+            <a href="final/Degen-payments.csv" download>Degen · CSV</a>
+            <a href="final/Normie-payments.csv" download>Normie · CSV</a>
+          </div>
+        </div>
+      </article>
+      <article id="winter" data-topics="tg">
+        <div class="when"><a href="#winter" data-ru="3–26 дек 2024">3–26 Dec 2024</a><small>Season 7</small></div>
+        <div class="entry">
+          <h2 data-ru="Участие и выплаты посчитали отдельно">Participation and rewards are counted separately</h2>
+          <p data-ru="В обучающей серии TON назвал SBT личным подтверждением достижений. В итогах седьмого сезона указаны более 499 тысяч бейджей участия и 5 962 кошелька с наградами. В выборке переводов за 25 декабря также 5 962 адреса.">The educational series presented an SBT as a personal record of achievements. In the Season 7 results, TON reported over 499,000 participation badges and 5,962 rewarded wallets. The December 25 transfer sample also contains 5,962 recipients.</p>
+          <div class="refs">
+            <a href="https://t.me/gram/1732" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1732</a>
+            <a href="https://t.me/toncoin_rus/1564" target="_blank" rel="noopener noreferrer" class="tg">Telegram RU · 1564</a>
+            <a href="https://t.me/gram/1777" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1777</a>
+            <a href="final/New-Year-payments.csv" download>New Year · CSV</a>
+          </div>
+        </div>
+      </article>
+      <article id="identity" data-topics="tg">
+        <div class="when"><a href="#identity" data-ru="28 янв 2025">28 Jan 2025</a><small>TON Society</small></div>
+        <div class="entry">
+          <h2 data-ru="Цифровая идентичность и сжатые бейджи">Digital identity and compressed badges</h2>
+          <p data-ru="Каналы рассказывали об идентичности и подтверждении участия. В английской публикации отдельно упомянули сжатые cSBT и верифицируемые бейджи TBook. Условия обмена XP в этих постах не приводятся.">The channels discussed verifiable participation and community tools. The English post specifically introduced compressed SBTs and TBook’s verifiable badges. It did not set an XP exchange rate.</p>
+          <div class="refs">
+            <a href="https://t.me/gram/1810" target="_blank" rel="noopener noreferrer" class="tg">Telegram EN · 1810</a>
+            <a href="https://t.me/toncoin_rus/1632" target="_blank" rel="noopener noreferrer" class="tg">Telegram RU · 1632</a>
+          </div>
+        </div>
+      </article>
+      <article id="deadline" data-topics="xp diff">
+        <div class="when"><a href="#deadline" data-ru="31 мар 2025">31 Mar 2025</a><small>TON.Vote</small></div>
+        <div class="entry">
+          <h2 data-ru="Дата из предложения">The date in the proposal</h2>
+          <p data-ru="На эту дату в предложении назначили курс 1 TON за XP. Из проверенных материалов неизвестно, могли ли участники провести обмен по этому курсу, сколько баллов начислили и заменяли ли аирдропы прежнюю механику.">March 31 was the target for 1 TON per XP. The reviewed documents do not establish whether participants could redeem XP at that rate, how many points were credited or whether airdrops replaced the original mechanism.</p>
+          <p class="finding" data-ru="Для расчёта нужны реестр XP, окончательные правила и данные об обменах. Из количества SBT сумму к выплате определить нельзя.">A settlement calculation needs the XP ledger, the final rules and redemption records. Counting badges alone cannot establish an amount due.</p>
+          <div class="refs">
+            <a href="https://ton.vote/EQCb8dxevgHhBnsTodJKXaCrafplHzAHf1V2Adj0GVlhA5xI/proposal/EQA5eyWDAAegbL5Ay1CfelGG3yY9Ow7bgpfocTV6KDt9zeIl" target="_blank" rel="noopener noreferrer">TON.Vote</a>
+            <a href="https://www.youtube.com/watch?v=FCX5uGvPiq4&amp;t=460s" target="_blank" rel="noopener noreferrer">▶ 07:40</a>
+            <a href="https://web.archive.org/web/20240917194116mp_/https://blog.ton.org/the-open-league-pilot-season-is-now-live" target="_blank" rel="noopener noreferrer" data-ru="Статья о пилоте">Pilot article</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <section id="questions">
+      <h2 data-ru="Какие данные нужны для сверки">What would resolve the gaps?</h2>
+      <ol>
+        <li data-ru="Дата запуска второго уровня и результаты еженедельных розыгрышей XP.">A launch date for Level 2 and results of weekly XP draws.</li>
+        <li data-ru="Правила обмена после изменения календаря сезонов и решение о судьбе ранее начисленных XP.">Redemption rules after the season schedule changed, including the treatment of existing XP.</li>
+        <li data-ru="Реестр начислений, обменов и списаний XP с датами, курсами и хешами переводов.">A ledger of XP credits, exchanges and deductions with dates, rates and transfer hashes.</li>
+      </ol>
+    </section>
+    <section id="sources">
+      <h2 data-ru="Выступление на TON Gateway">TON Gateway keynote</h2>
+      <p data-ru="Джек Бут, 16 ноября 2023 года. Видео опубликовано 20 ноября. В расшифровке TinyASR вручную уточнены термины и имена. Перевод и распознавание могут содержать ошибки. Таймкоды ведут к оригиналу.">Jack Booth spoke on November 16, 2023. TON published the video on November 20. The TinyASR transcript includes manual corrections to names and terms. The transcript and translation may contain errors. Timestamps link to the original recording.</p>
+      <div class="refs">
+        <a href="https://www.youtube.com/watch?v=FCX5uGvPiq4" target="_blank" rel="noopener" data-ru="Видео · 18:06">Video · 18:06</a>
+        <a href="final/Gateway-EN.txt" data-ru="Расшифровка · EN">Transcript · EN</a>
+        <a href="final/Gateway-RU.txt" data-ru="Перевод · RU">Translation · RU</a>
+      </div>
+      <p data-ru="В хронологии приведены даты заявлений. Последняя дата взята из предложения. Подтверждения обмена в этот день мы не нашли. В выборке переводов считаем уникальные адреса по каждой кампании. По одному переводу нельзя установить, сколько XP было списано.">Entries use publication or event dates. The final date comes from the proposal and does not establish that redemption occurred. Payment counts use unique addresses per campaign. A transfer alone cannot establish an XP debit.</p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span data-ru="Независимое исследование">Independent research by</span>
+    <a class="social" href="https://t.me/fiscaldev" target="_blank" rel="noopener" title="Telegram · @fiscaldev" aria-label="@fiscaldev · Telegram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 4.6c.3-1.5-.6-2-1.8-1.5L2.7 9.8c-1.4.6-1.4 1.35-.24 1.72L7 12.94l10.66-6.7c.5-.31.93-.12.55.22L9.6 14.22l-.33 4.67c.46 0 .66-.21.91-.46l2.2-2.14 4.55 3.36c.84.46 1.44.21 1.65-.78Z"/></svg>@fiscaldev
+    </a>
+    <a class="social" href="https://x.com/d1therer" target="_blank" rel="noopener" title="X · @d1therer" aria-label="@d1therer · X">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.2 8.25L23.3 22h-6.68l-5.23-6.84L5.4 22H2.25l7.68-8.8L1.75 2h6.85l4.72 6.25zM17.8 20h1.85L7.57 3.88H5.59z"/></svg>@d1therer
+    </a>
+    <a class="up" href="#overview"><span data-ru="Наверх">Back to top</span><svg><use href="#arrow"/></svg></a>
+  </footer>
+</body>
+</html>

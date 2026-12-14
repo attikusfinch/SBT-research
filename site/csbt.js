@@ -1,6 +1,6 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const {views, cols, trees} = window.csbtData;
+const {views, trees} = window.csbtData;
 const ru = new URLSearchParams(location.search).get('lang') === 'ru';
 const loc = ru ? 'ru' : 'en';
 const t = (en, russian) => ru ? russian : en;
@@ -29,7 +29,7 @@ if (ru) {
   document.documentElement.lang = loc;
   document.title = 'Сжатые SBT в сети TON — независимое исследование';
   document.querySelectorAll('[data-ru]').forEach(el => el.textContent=el.dataset.ru);
-  document.querySelectorAll('[data-home]').forEach(a => a.search='?lang=ru');
+  document.querySelectorAll('[data-home],[data-history]').forEach(a => a.search='?lang=ru');
   lang.querySelector('span').textContent = 'RU';
   lang.setAttribute('aria-label','Switch to English');
   menu.setAttribute('aria-label','Меню');
@@ -41,11 +41,8 @@ lang.addEventListener('click', () => {
   else url.searchParams.set('lang','ru');
   location.href = url;
 });
-$('search').placeholder = t('Name, ID or collection address','Название, ID или адрес коллекции');
 for (const [id,label] of Object.entries({
-  search:$('search').placeholder, filter:t('Filter collections','Фильтр коллекций'),sort:t('Sort by','Сортировка'),
-  csv:t('Export matches to CSV','Скачать результаты в CSV'),size:t('Addresses per network','Адресов в сети'),
-  prev:t('Previous page','Предыдущая страница'),next:t('Next page','Следующая страница'),
+  size:t('Addresses per network','Адресов в сети'),
   back:t('Previous network','Предыдущая сеть'),forward:t('Next network','Следующая сеть')
 })) $(id).setAttribute('aria-label',label);
 
@@ -92,59 +89,7 @@ function stats(){
     return tr;
   }));
 }
-const include = {all:()=>true, flag:r=>!r[5], one:r=>r[3]>1, five:r=>r[3]>5, ten:r=>r[3]>10};
-const filters = {all:()=>true, flag:r=>!!r[5],test:r=>r[5]==='test',placeholder:r=>r[5]==='placeholder',
-  one:r=>r[3]===1, small:r=>r[3]<=10, missing:r=>!r[2]};
-let matches=[], page=0;
-const perPage=10;
-function query(){
-  const term=$('search').value.trim().toLowerCase();
-  const order=$('sort').value;
-  matches=cols.filter(r=>include[$('scope').value](r) && filters[$('filter').value](r) &&
-    (!term || r[1].toLowerCase().includes(term) || r[2].toLowerCase().includes(term) || String(r[0])===term));
-  matches.sort((a,b)=>(order==='big'?b[3]-a[3]:order==='small'?a[3]-b[3]:0)||a[0]-b[0]);
-  page=0;
-  list();
-}
-function list(){
-  const start=page*perPage, end=Math.min(start+perPage,matches.length);
-  $('rows').replaceChildren(...matches.slice(start,end).map(([id,addr,name,n,both,reason])=>{
-    const tr=element('tr');
-    const title=element('td',name||t('Untitled','Без названия'));
-    if (reason) title.append(element('small',reason==='test'?t('Test term','Признак теста'):t('Placeholder','Шаблон')));
-    const link=element('a',addr.slice(0,7)+'…'+addr.slice(-6)+' ↗');
-    link.href='https://tonviewer.com/'+addr;
-    link.title=addr;
-    link.target='_blank';
-    link.rel='noopener noreferrer';
-    title.append(link);
-    tr.append(element('td',id),title,element('td',num(n)),element('td',num(both)));
-    return tr;
-  }));
-  $('range').textContent=matches.length ? num(start+1)+'–'+num(end)+t(' of ',' из ')+num(matches.length) :
-    t('No matches. Check the scope and filters.','Нет совпадений. Проверьте выборку и фильтры.');
-  $('prev').disabled=page===0;
-  $('next').disabled=end===matches.length;
-  $('csv').disabled=!matches.length;
-}
-$('scope').onchange=()=>{stats();query()};
-$('filter').onchange=$('sort').onchange=$('search').oninput=query;
-$('prev').onclick=()=>{page--;list()};
-$('next').onclick=()=>{page++;list()};
-$('csv').onclick=()=>{
-  const escape=value=>{
-    let s=String(value);
-    if (/^\s*[=+@-]/.test(s)) s="'"+s;
-    return '"'+s.replaceAll('"','""')+'"';
-  };
-  const content=['collection_id,address,title,holders,onchain_matches,review',...matches.map(r=>r.map(escape).join(','))];
-  const a=element('a');
-  a.href=URL.createObjectURL(new Blob(['\ufeff'+content.join('\r\n')],{type:'text/csv;charset=utf-8'}));
-  a.download='csbt-'+$('scope').value+'-'+$('filter').value+'.csv';
-  a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
-};
-
+$('scope').onchange=stats;
 let networks=[], pos=0;
 function draw(){
   const id=networks[pos], parents=trees[id];
@@ -188,9 +133,6 @@ $('size').onchange=()=>{
 };
 $('back').onclick=()=>{pos--;draw()};
 $('forward').onclick=()=>{pos++;draw()};
-const queryFilter = new URLSearchParams(location.search).get('filter');
-if (Object.hasOwn(filters,queryFilter)) $('filter').value=queryFilter;
 stats();
-query();
 $('size').onchange();
-for(const el of [menu,lang,$('net'),$('directory'),document.querySelector('.scope-tools'),document.querySelector('.breakdown')]) el.hidden=false;
+for(const el of [menu,lang,$('net'),document.querySelector('.scope-tools'),document.querySelector('.breakdown')]) el.hidden=false;

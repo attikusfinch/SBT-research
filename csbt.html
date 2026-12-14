@@ -11,10 +11,10 @@
   <meta property="og:image" content="https://attikusfinch.github.io/SBT-research/site/share-en.jpg">
   <meta property="og:type" content="website">
   <link rel="icon" href="site/favicon.svg">
-  <link rel="stylesheet" href="site/landing.css">
-  <link rel="stylesheet" href="site/csbt.css">
-  <script defer src="site/csbt-data.js"></script>
-  <script defer src="site/csbt.js"></script>
+  <link rel="stylesheet" href="site/landing.css?v=20261214b">
+  <link rel="stylesheet" href="site/csbt.css?v=20261214b">
+  <script defer src="site/csbt-data.js?v=20261214b"></script>
+  <script defer src="site/csbt.js?v=20261214b"></script>
 </head>
 <body id="overview">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -36,7 +36,6 @@
       <a class="brand" data-home href="index.html"><img src="draft/scripts/activity/book/ton-logo.svg" width="85" height="32" alt="TON"><span>SBT Research</span></a>
       <nav id="nav" aria-label="Navigation">
         <a href="#balances" data-ru="Балансы">Balances</a>
-        <a href="#catalog" data-ru="Коллекции">Collections</a>
         <a href="#activation" data-ru="Связи">Networks</a>
         <a href="#method" data-ru="Методика">Method</a>
       </nav>
@@ -52,12 +51,12 @@
       <div class="wrap">
         <div class="hero">
           <div class="copy">
-            <div class="research"><a data-home href="index.html">On-chain SBT</a><a aria-current="page" href="#overview">cSBT</a></div>
+            <div class="research"><a data-home href="index.html">On-chain SBT</a><a aria-current="page" href="#overview">cSBT</a><a data-history href="timeline.html" data-ru="Хронология">Timeline</a></div>
             <h1><span data-ru="Сжатые">Compressed</span> <em>SBT</em></h1>
-            <p class="lead" data-ru="Реестр cSBT учитывает каждый адрес один раз в каждой коллекции. Часть этих бейджей уже видна в блокчейне.">The cSBT registry counts each address once per collection. Some of these badges also appear on-chain.</p>
+            <p class="lead" data-ru="Реестр cSBT учитывает каждый адрес один раз в каждой коллекции.">The cSBT registry counts each address once per collection.</p>
             <div class="actions">
-              <a class="button primary" href="#catalog"><span data-ru="Каталог коллекций">Browse collections</span><svg><use href="#down"/></svg></a>
-              <a class="button secondary" href="#balances" data-ru="Балансы">Balances</a>
+              <a class="button primary" href="#balances"><span data-ru="Балансы">Balances</span><svg><use href="#down"/></svg></a>
+              <a class="button secondary" href="#activation" data-ru="Сети активации">Networks</a>
             </div>
             <p class="date"><svg><use href="#cal"/></svg><time datetime="2026-12-14" data-ru="Срез на 14 декабря 2026">Data as of 14 December 2026</time></p>
           </div>
@@ -97,40 +96,13 @@
         <p class="note" data-ru="Доля рассчитана от всех адресов в строке. Статус active описывает состояние аккаунта на момент запроса. По нему нельзя судить о недавних операциях.">The denominator includes every address in the row. Active is the account state at query time. It does not establish recent use.</p>
       </div>
     </section>
-    <section class="wrap chapter" id="catalog">
-      <h2 data-ru="Каталог коллекций">Collection directory</h2>
-      <p data-ru="В полном реестре нет пустых коллекций. У 728 только один владелец. У 37 небольших коллекций в названии есть признаки теста, ещё у 16 название похоже на шаблон.">Every collection in the full registry has at least one holder. Exactly 728 have just one. We flagged 37 small collections with test terms and 16 with placeholder titles.</p>
-      <a class="link" href="#scope" data-ru="Изменить состав выборки ↑">Change registry scope ↑</a>
-      <div id="directory" hidden>
-        <div class="filters">
-          <input id="search" type="search" autocomplete="off" placeholder="Name, ID or collection address">
-          <select id="filter">
-            <option value="all" data-ru="Все в выборке">All in scope</option>
-            <option value="flag" data-ru="Возможные тестовые">Possible tests</option>
-            <option value="test" data-ru="Тест в названии">Test terms</option>
-            <option value="placeholder" data-ru="Шаблонные названия">Placeholder titles</option>
-            <option value="one" data-ru="Один владелец">One holder</option>
-            <option value="small" data-ru="До 10 владельцев">Up to 10 holders</option>
-            <option value="missing" data-ru="Без названия">Missing title</option>
-          </select>
-          <select id="sort"><option value="big" data-ru="Сначала крупные">Largest first</option><option value="small" data-ru="Сначала малые">Smallest first</option><option value="id" data-ru="По ID">By ID</option></select>
-          <button class="secondary button" id="csv"><svg><use href="#down"/></svg>CSV</button>
-        </div>
-        <table>
-          <thead><tr><th>ID</th><th data-ru="Коллекция">Collection</th><th data-ru="Владельцы">Holders</th><th data-ru="Ончейн">On-chain</th></tr></thead>
-          <tbody id="rows"></tbody>
-        </table>
-        <div class="pager"><span id="range" aria-live="polite"></span><button id="prev">←</button><button id="next">→</button></div>
-        <p class="note" data-ru="Совпадение означает, что в ончейн-выборке найден тот же адрес в той же коллекции. CSV содержит все отфильтрованные строки.">A match means the same address and collection appear together in the on-chain sample. The CSV contains all filtered rows.</p>
-      </div>
-    </section>
     <section id="activation">
       <div class="wrap split">
         <div>
           <h2 data-ru="Сети активации">Activation networks</h2>
           <p data-ru="На отдельной карте 1 884 сети объединяют 4 821 адрес. В исходной карте указано 35 823 успешных клейма. В полном реестре нашли 4 819 адресов с карты, из них у 1 076 есть 50 и более коллекций.">A separate map groups 4,821 addresses into 1,884 networks and reports 35,823 successful claims. The full registry includes 4,819 of these addresses, of which 1,076 hold at least 50 collections.</p>
           <p data-ru="Точка обозначает адрес, линия показывает связь при активации. Общий источник средств сам по себе не доказывает фарминг.">Each dot is an address. Lines show activation links. A shared funding source alone does not establish farming.</p>
-          <a data-home class="link" href="index.html#claimers" data-ru="Взаимодействия ончейн-клеймеров ↗">On-chain claimant interactions ↗</a>
+
         </div>
         <figure class="distribution" id="net" hidden>
           <div class="pager"><select id="size"><option value="0" data-ru="Все сети">All networks</option><option value="2">2</option><option value="3">3–5</option><option value="6">6–10</option><option value="11">11–30</option></select><button id="back">←</button><button id="forward">→</button></div>
@@ -141,7 +113,7 @@
     </section>
     <section class="wrap chapter" id="method">
       <h2 data-ru="Как мы считали">Method</h2>
-      <p data-ru="В реестре cSBT нет поля с типом бейджа. Из 226 050 уникальных ончейн-пар TON Society и TON ID в нём уже есть 225 794. Мы не складываем эти выборки. По одной записи в реестре нельзя определить затраты владельца.">The cSBT registry has no badge type field. It already contains 225,794 of the 226,050 unique TON Society and TON ID on-chain pairs. We keep these samples separate. Registry entries alone cannot establish holder costs.</p>
+      <p data-ru="Источник — реестр cSBT из 3 811 коллекций. В нём 728 коллекций с одним адресом. У 37 небольших коллекций в названии есть признаки теста, у 16 — шаблонное название. Если их исключить, останется 3 575 518 адресов.">The cSBT registry covers 3,811 collections. Of these, 728 have a single address. We flagged 37 small collections with test terms and 16 with placeholder titles. Excluding them leaves 3,575,518 addresses.</p>
       <p data-ru="TON Center вернул 2 150 521 запись 14 декабря 2026 года с 08:59 до 09:46 МСК в два приёма. В полном реестре 2 038 331 аккаунт со статусом active, 112 065 uninit и 125 nonexist. Пропуски учитываем отдельно от нулей.">TON Center returned 2,150,521 records on 14 December 2026 in two batches between 08:59 and 09:46 Moscow time. The full registry includes 2,038,331 active, 112,065 uninit and 125 nonexist accounts. Missing records are counted separately from zero balances.</p>
       <p data-ru="Метки проверки ставим только при 10 владельцах или меньше. Ищем слова test, demo, testing, «тест» и шаблоны вроде Activity Title. Малое число владельцев или отсутствие названия не подтверждает тест. При исключении коллекций пересчитываем пары и число оставшихся адресов. Карта и методика всегда описывают полную выборку.">Only collections with up to 10 holders are screened for test, demo, testing, the Russian equivalent and placeholders such as Activity Title. A small audience or missing title alone is inconclusive. Scope changes recalculate pairs and remaining addresses. The map and method always refer to the full sample.</p>
     </section>

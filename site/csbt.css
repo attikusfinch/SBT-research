@@ -12,14 +12,14 @@
 .chapter+.chapter{border-top:1px solid var(--edge)}
 .chapter p{font-size:18px;color:var(--secondary);max-width:74ch;margin-top:18px}
 .chapter .note,.scope-tools #delta,.pager{color:var(--soft);font-size:15px}
-.scope-tools,.filters,.pager{display:flex;align-items:center;gap:12px}
+.scope-tools,.pager{display:flex;align-items:center;gap:12px}
 .scope-tools{padding-bottom:17px;flex-wrap:wrap}
 #delta{margin-left:auto}
 .csbt :is(input,select){min-width:0;max-width:100%;border:1px solid #35475e;padding:10px 14px;border-radius:12px;color:var(--ink);background:#101b2a;font:inherit;caret-color:var(--blue)}
 .csbt select{cursor:pointer}
 .csbt input::placeholder{color:var(--soft)}
 .csbt :is(select,input):hover{border-color:var(--sky)}
-.csbt :is(.filters,.scope-tools,.pager) select{padding-right:9px}
+.csbt :is(.scope-tools,.pager) select{padding-right:9px}
 #bands{margin-block:32px}
 .scale{height:30px;display:flex;overflow:hidden;border-radius:7px}
 .scale i{border-right:2px solid var(--base)}
@@ -37,17 +37,7 @@
 .csbt tr>:first-child{text-align:left;padding-left:0}
 .csbt tr>:last-child{padding-right:0}
 .breakdown td:last-child{color:var(--sky);width:25%;background:linear-gradient(to right,#153758 var(--pct),transparent var(--pct)) left center/75% 12px no-repeat}
-#catalog .link{margin-top:9px}
-.filters{margin-block:24px}
-.filters input{flex:1}
-.filters .button{font-size:16px;border-radius:12px;padding:13px 18px;line-height:1}
 .csbt button:disabled{opacity:.45;cursor:default}
-#directory :is(td,th):nth-child(2){text-align:left}
-#directory tr>:first-child{color:var(--soft);width:8%}
-#directory td:nth-child(2){overflow-wrap:anywhere;width:57%}
-#directory td a:hover{text-decoration:underline}
-#directory td a{color:var(--sky);font-size:14px;display:block;width:fit-content;margin-top:3px}
-#directory td small{color:#ffca83;display:block}
 .pager{margin-top:20px}
 .pager button{width:46px;height:42px;background:#1c2c41;border-radius:12px;font-size:22px;color:var(--ink)}
 .pager button:enabled:hover{background:#265677}
@@ -74,8 +64,6 @@
   #delta{margin:0;width:100%}
   .csbt .stats{grid-template-columns:1fr 1fr;row-gap:22px}
   .csbt .stats>div:nth-child(odd){padding:0;border:none}
-  .filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
-  #search,#filter{grid-column:1/-1}
   .breakdown td:last-child{background:none;width:auto}
   .chapter p{font-size:16px}
 }
@@ -91,13 +79,6 @@
   .breakdown td:before{content:attr(data-label);font-size:12px;color:var(--soft)}
   .breakdown tr td:first-child{grid-column:1/-1;justify-content:start;font-size:17px;font-weight:600}
   .breakdown tr td:first-child:before{font:inherit;color:inherit}
-  #directory table{table-layout:fixed}
-  #directory table tr>:first-child{width:13%}
-  #directory table tr>:nth-child(2){width:46%}
-  #directory table tr>:nth-child(3){width:21%}
-  #directory th{font-size:12px;overflow-wrap:anywhere}
-  #directory table tr>:last-child{padding-right:0}
-  #directory td a{font-size:12px}
   .csbt .stats dd{font-size:clamp(24px,7vw,32px)}
   .csbt .stats dt{font-size:12px}
   .csbt h1{font-size:clamp(36px,9vw,50px)}
@@ -113,8 +94,5 @@
   .pager button{flex-shrink:0;width:40px}
   .csbt .hero{padding-bottom:26px}
   .csbt .button{font-size:14px}
-  #directory table :is(th,td):first-child{display:none}
-  #directory table tr>:nth-child(2){width:48%}
-  #directory table tr>:nth-child(3){width:24%}
   .breakdown tr td:last-child{background-size:38% 9px}
 }

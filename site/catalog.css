@@ -1,0 +1,44 @@
+#catalog{padding-block:60px;border-bottom:1px solid var(--edge);font-variant-numeric:tabular-nums}
+#catalog p{max-width:74ch;color:var(--secondary);margin-top:18px;font-size:17px}
+#catalog .note{font-size:15px;color:var(--soft)}
+#catalog .pager{display:flex;align-items:center;gap:12px;color:var(--soft)}
+.filters,.pager{display:flex;align-items:center;gap:12px}
+#catalog :is(input,select){min-width:0;max-width:100%;border:1px solid #35475e;padding:10px 14px;border-radius:12px;color:var(--ink);background:#101b2a;font:inherit;caret-color:var(--blue)}
+#catalog select{cursor:pointer}
+#catalog input::placeholder{color:var(--soft)}
+#catalog :is(select,input):hover{border-color:var(--sky)}
+#catalog :is(.filters,.pager) select{padding-right:9px}
+#catalog table{width:100%;border-collapse:collapse;margin-top:22px}
+#catalog td,#catalog th{text-align:right;padding:15px 8px;border-bottom:1px solid var(--edge)}
+#catalog th{color:var(--secondary);font-weight:500;font-size:15px}
+#catalog tr>:first-child{text-align:left;padding-left:0}
+#catalog tr>:last-child{padding-right:0}
+.filters{margin-block:24px}
+.filters input{flex:1}
+.filters .button{font-size:16px;border-radius:12px;padding:13px 18px;line-height:1}
+#catalog button:disabled{opacity:.45;cursor:default}
+#directory :is(td,th):nth-child(2){text-align:left}
+#directory tr>:first-child{color:var(--soft);width:8%}
+#directory td:nth-child(2){overflow-wrap:anywhere;width:57%}
+#directory td a:hover{text-decoration:underline}
+#directory td a{color:var(--sky);font-size:14px;display:block;width:fit-content;margin-top:3px}
+#directory td small{color:#ffca83;display:block}
+.pager{margin-top:20px}
+.pager button{width:46px;height:42px;background:#1c2c41;border-radius:12px;font-size:22px;color:var(--ink)}
+.pager button:enabled:hover{background:#265677}
+.pager button:first-of-type{margin-left:auto}
+@media(max-width:800px){  .filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}}
+@media(max-width:800px){  #search,#filter{grid-column:1/-1}}
+@media(max-width:670px){  #catalog table :is(td,th){font-size:14px;padding:12px 4px}}
+@media(max-width:670px){  #directory table{table-layout:fixed}}
+@media(max-width:670px){  #directory table tr>:first-child{width:13%}}
+@media(max-width:670px){  #directory table tr>:nth-child(2){width:46%}}
+@media(max-width:670px){  #directory table tr>:nth-child(3){width:21%}}
+@media(max-width:670px){  #directory th{font-size:12px;overflow-wrap:anywhere}}
+@media(max-width:670px){  #directory table tr>:last-child{padding-right:0}}
+@media(max-width:670px){  #directory td a{font-size:12px}}
+@media(max-width:420px){  .pager{gap:6px}}
+@media(max-width:420px){  .pager button{flex-shrink:0;width:40px}}
+@media(max-width:420px){  #directory table :is(th,td):first-child{display:none}}
+@media(max-width:420px){  #directory table tr>:nth-child(2){width:48%}}
+@media(max-width:420px){  #directory table tr>:nth-child(3){width:24%}}
