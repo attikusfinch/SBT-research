@@ -21,9 +21,10 @@ lang.addEventListener('click', () => {
 });
 
 const modes = [...document.querySelectorAll('[data-mode]')];
+const defaultMode = modes.find(button => button.getAttribute('aria-pressed') === 'true').dataset.mode;
 const events = [...document.querySelectorAll('.road article')];
 function selectMode(mode, save=false) {
-  if (!modes.some(button=>button.dataset.mode===mode)) mode='all';
+  if (!modes.some(button=>button.dataset.mode===mode)) mode=defaultMode;
   for (const button of modes) button.setAttribute('aria-pressed',button.dataset.mode===mode);
   for (const event of events) event.hidden=mode!=='all'&&!event.dataset.topics.split(' ').includes(mode);
   $('society-note').hidden=mode!=='society';
@@ -31,7 +32,7 @@ function selectMode(mode, save=false) {
   $('counter').textContent=t('Events','Событий')+' · '+count+' / '+events.length;
   if(save){
     const url=new URL(location.href);
-    if(mode==='all') url.searchParams.delete('view');
+    if(mode===defaultMode) url.searchParams.delete('view');
     else url.searchParams.set('view',mode);
     url.hash='events';
     history.replaceState(null,'',url);
