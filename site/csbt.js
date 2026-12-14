@@ -1,6 +1,6 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const {views, trees} = window.csbtData;
+const {views} = window.csbtData;
 const ru = new URLSearchParams(location.search).get('lang') === 'ru';
 const loc = ru ? 'ru' : 'en';
 const t = (en, russian) => ru ? russian : en;
@@ -21,7 +21,6 @@ if (ru) {
   lang.querySelector('span').textContent = 'RU';
   lang.setAttribute('aria-label','Switch to English');
   document.querySelector('.research').setAttribute('aria-label','Страницы исследования');
-  $('nav').setAttribute('aria-label','На этой странице');
 }
 lang.addEventListener('click', () => {
   const url = new URL(location.href);
@@ -29,10 +28,6 @@ lang.addEventListener('click', () => {
   else url.searchParams.set('lang','ru');
   location.href = url;
 });
-for (const [id,label] of Object.entries({
-  size:t('Addresses per network','Адресов в сети'),
-  back:t('Previous network','Предыдущая сеть'),forward:t('Next network','Следующая сеть')
-})) $(id).setAttribute('aria-label',label);
 
 const labels = [t('No record','Нет записи'),'0',t('0 < x < 0.1','0 < x < 0,1'),t('0.1 ≤ x < 1','0,1 ≤ x < 1'),'1 ≤ x < 10','≥ 10'];
 const colors = ['#8396ac','#bdacff','#5098ec','#31cafb','#64dfc2','#ffd385'];
@@ -78,49 +73,5 @@ function stats(){
   }));
 }
 $('scope').onchange=stats;
-let networks=[], pos=0;
-function draw(){
-  const id=networks[pos], parents=trees[id];
-  const children=parents.map(()=>[]), depths=[0], slots=[];
-  parents.forEach((p,i)=>{if(i){children[p].push(i);depths[i]=depths[p]+1}});
-  let leaves=0;
-  function visit(i){
-    const kids=children[i];
-    kids.forEach(visit);
-    slots[i]=kids.length?(slots[kids[0]]+slots[kids[kids.length-1]])/2:leaves++;
-  }
-  visit(0);
-  const depth=Math.max(...depths);
-  const points=parents.map((_,i)=>depth===1 && parents.length>3 ?
-    (i===0?[250,140]:[250+202*Math.cos(2*Math.PI*i/leaves),140+110*Math.sin(2*Math.PI*i/leaves)]) :
-    [42+416*depths[i]/depth,leaves===1?140:12+256*slots[i]/(leaves-1)]);
-  const tree=$('tree');
-  tree.replaceChildren();
-  function add(type,props){
-    const shape=document.createElementNS('http://www.w3.org/2000/svg',type);
-    Object.entries(props).forEach(([k,v])=>shape.setAttribute(k,v));
-    tree.append(shape);
-  }
-  points.forEach(([x,y],i)=>{
-    if(!i)return;
-    const [a,b]=points[parents[i]];
-    add('line',{x1:a,y1:b,x2:x,y2:y,stroke:'#386b96','stroke-width':1.8});
-  });
-  points.forEach(([cx,cy],i)=>add('circle',{cx,cy,r:i?Math.min(9,115/leaves):11,fill:i?'#24b5ff':'#77edd0'}));
-  const count=num(parents.length);
-  $('caption').textContent=t('Network ','Сеть ')+num(id+1)+' · '+t('Addresses ','Адресов ')+count+' · '+num(pos+1)+' / '+num(networks.length);
-  tree.setAttribute('aria-label',$('caption').textContent);
-  $('back').disabled=!pos;
-  $('forward').disabled=pos===networks.length-1;
-}
-$('size').onchange=()=>{
-  const min=Number($('size').value);
-  networks=trees.map((_,i)=>i).filter(i=>trees[i].length>=min&&trees[i].length<=({0:30,2:2,3:5,6:10,11:30})[min]);
-  pos=0;
-  draw();
-};
-$('back').onclick=()=>{pos--;draw()};
-$('forward').onclick=()=>{pos++;draw()};
 stats();
-$('size').onchange();
-for(const el of [lang,$('net'),document.querySelector('.scope-tools'),document.querySelector('.breakdown')]) el.hidden=false;
+for(const el of [lang,document.querySelector('.scope-tools'),document.querySelector('.breakdown')]) el.hidden=false;

@@ -11,7 +11,6 @@ if (ru) {
   lang.querySelector('span').textContent = 'RU';
   lang.setAttribute('aria-label','Switch to English');
   document.querySelector('.research').setAttribute('aria-label','Страницы исследования');
-  $('nav').setAttribute('aria-label','На этой странице');
 }
 lang.addEventListener('click', () => {
   const url = new URL(location.href);

@@ -1,28 +1,10 @@
 const page = document.documentElement;
 if (location.hash === '#claimers') document.getElementById('claimers').open = true;
-const nav = document.querySelector('#nav');
 const language = document.querySelector('.language');
 const labels = Array.from(document.querySelectorAll('[data-ru]'), node => ({
   node, en: node.textContent, ru: node.dataset.ru,
 }));
 const enTitle = document.title;
-const switcher = document.querySelector('.switch');
-const series = Array.from(document.querySelectorAll('.bars li'), li => ({
-  li,
-  values: [Number(li.querySelector('b').textContent.replace(/[,\s]/g, '')), Number(li.dataset.sbt)],
-}));
-const buttons = [...switcher.querySelectorAll('button')];
-
-function showDistribution(index) {
-  const max = Math.max(...series.map(row => row.values[index]));
-  const formatter = new Intl.NumberFormat(page.lang, {useGrouping: 'always'});
-  for (const {li, values} of series) {
-    li.querySelector('b').textContent = formatter.format(values[index]);
-    li.querySelector('i').style.setProperty('--size', (values[index] / max * 100) + '%');
-  }
-  buttons.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
-  document.querySelector('.bars').setAttribute('aria-label', buttons[index].textContent);
-}
 
 function setLanguage(lang) {
   page.lang = lang;
@@ -39,9 +21,7 @@ function setLanguage(lang) {
   language.querySelector('span').textContent = lang.toUpperCase();
   language.setAttribute('aria-label', en ? 'Переключить на русский' : 'Switch to English');
   language.title = language.getAttribute('aria-label');
-  nav.setAttribute('aria-label', en ? 'On this page' : 'На этой странице');
   document.querySelector('.research').setAttribute('aria-label', en ? 'Research pages' : 'Страницы исследования');
-  showDistribution(buttons.findIndex(b => b.getAttribute('aria-pressed') === 'true'));
 }
 
 language.addEventListener('click', () => {
@@ -52,9 +32,8 @@ language.addEventListener('click', () => {
   else url.searchParams.delete('lang');
   history.replaceState(null, '', url);
 });
-buttons.forEach((button, index) => button.addEventListener('click', () => showDistribution(index)));
 setLanguage(new URLSearchParams(location.search).get('lang') === 'ru' ? 'ru' : 'en');
-language.hidden = switcher.hidden = false;
+language.hidden = false;
 
 // 36 views of the same model, rendered in Blender. Load them only on interaction.
 const mark = document.querySelector('.ton-mark');

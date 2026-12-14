@@ -12,11 +12,15 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="site/favicon.svg">
   <link rel="preload" as="image" href="site/ton.webp">
-  <link rel="stylesheet" href="site/landing.css?v=20261214f">
+  <link rel="stylesheet" href="site/landing.css?v=20261214i">
   <link rel="stylesheet" href="site/catalog.css?v=20261214f">
-  <script defer src="site/landing.js?v=20261214f"></script>
+  <script defer src="site/landing.js?v=20261214g"></script>
   <script defer src="site/catalog-data.js?v=20261214f"></script>
   <script defer src="site/catalog.js?v=20261214f"></script>
+  <script defer src="site/activation-data.js?v=20261214a"></script>
+  <script defer src="site/activation.js?v=20261214a"></script>
+  <script defer src="site/activity-data.js?v=20261214a"></script>
+  <script defer src="site/activity-chart.js?v=20261214a"></script>
 </head>
 <body id="overview">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -46,13 +50,6 @@
   <main id="main">
     <div class="intro">
       <div class="wrap">
-        <nav id="nav" aria-label="On this page">
-          <a href="#catalog" data-ru="Коллекции">Collections</a>
-          <a href="#activity" data-ru="Активность">Activity</a>
-          <a href="#networks" data-ru="Сети">Networks</a>
-          <a href="#payments" data-ru="Выплаты">Payments</a>
-          <a href="#reports" data-ru="Материалы">Resources</a>
-        </nav>
         <div class="hero">
           <div class="copy">
             <h1><span data-ru="Бейджи SBT">SBT badges</span><br><span data-ru="в сети ">on </span><em>TON</em></h1>
@@ -71,33 +68,131 @@
             </div>
           </div>
         </div>
-        <dl class="stats">
+        <dl class="stats three">
           <div><dt><svg><use href="#badge"/></svg><span data-ru="Бейджей SBT">SBTs held</span></dt><dd data-ru="226 432">226,432</dd></div>
           <div><dt><svg><use href="#wallet"/></svg><span data-ru="Кошельков с SBT">Holder wallets</span></dt><dd data-ru="78 277">78,277</dd></div>
           <div><dt><svg><use href="#pulse"/></svg><span data-ru="Активны в 2026 году">Active in 2026</span></dt><dd data-ru="46 075">46,075</dd></div>
-          <div><dt><svg><use href="#stack"/></svg><span data-ru="Кошелька с 50+ SBT">Wallets with 50+ SBTs</span></dt><dd>442</dd></div>
+
         </dl>
       </div>
     </div>
-    <section class="wrap split" id="activity">
-      <div>
-        <h2 data-ru="Активность кошельков">Wallet activity</h2>
-        <p data-ru="35% всех SBT хранятся на кошельках, с которых отправили более 1 000 транзакций.">Wallets with over 1,000 outgoing transactions hold 35% of all badges.</p>
+    <section class="wrap activity" id="activity">
+      <div class="activity-head">
+        <div>
+          <h2 data-ru="Активность кошельков">Wallet activity</h2>
+          <p data-ru="Активность вне клеймов SBT — до начала охоты, между клеймами и долго после окончания эпохи.">Activity beyond SBT claims — before the hunt, between claims and long after the era ended.</p>
+        </div>
         <a class="link" href="final/TON-SBT-Data.xlsx" download><span data-ru="Данные по адресам">Wallet data in Excel</span><svg><use href="#down"/></svg></a>
       </div>
-      <figure class="distribution">
-        <figcaption data-ru="Исходящие операции за всё время">Lifetime outgoing transactions</figcaption>
-        <div class="switch" hidden><button type="button" data-ru="Кошельки" aria-pressed="true">Wallets</button><button type="button" aria-pressed="false">SBT</button></div>
-        <ul class="bars" aria-live="polite">
-          <li data-sbt="8973"><span>1–10</span><i style="--size:31.39%"></i><b>7,705</b></li>
-          <li data-sbt="28593"><span>11–50</span><i style="--size:86.97%"></i><b>21,351</b></li>
-          <li data-sbt="19617"><span>51–100</span><i style="--size:50.37%"></i><b>12,366</b></li>
-          <li data-sbt="59796"><span>101–500</span><i style="--size:100%"></i><b>24,549</b></li>
-          <li data-sbt="30174"><span data-ru="501–1 000">501–1,000</span><i style="--size:25.96%"></i><b>6,374</b></li>
-          <li data-sbt="79278"><span data-ru="&gt; 1 000">&gt; 1,000</span><i style="--size:24.16%"></i><b>5,931</b></li>
-        </ul>
-        <small data-ru="Без истории операций — 1 адрес с 1 SBT.">One wallet with one SBT has no transaction history.</small>
-      </figure>
+      <div class="act-kpis">
+        <div>
+          <div class="act-kpi" data-ru="78 285">78,285</div>
+          <p data-ru="100% были активны вне клеймов ещё до своего первого клейма">had non-claim activity before their first claim · 100%</p>
+        </div>
+        <div>
+          <div class="act-kpi" data-ru="15 523">15,523</div>
+          <p data-ru="57,3% мульти-клеймеров из 27 097 были активны между первым и последним клеймом">were active between first and last claim · 57.3% of 27,097 repeat claimers</p>
+        </div>
+        <div>
+          <div class="act-kpi" data-ru="66 384">66,384</div>
+          <p data-ru="84,8% продолжили активность вне клеймов после последнего клейма · из 78 291">continued after their last claim · 84.8% of 78,291 wallets</p>
+        </div>
+        <div>
+          <div class="act-kpi" data-ru="41 203">41,203</div>
+          <p data-ru="52,6% всё ещё активны вне клеймов спустя более 180 дней после последнего клейма">still active beyond claims over 180 days later · 52.6%</p>
+        </div>
+      </div>
+      <div class="act-main">
+        <div class="act-panel">
+          <div class="panel-head">
+            <h3 data-ru="Динамика по месяцам">Monthly dynamics</h3>
+            <ul class="legend">
+              <li><i style="--c:#e5484d"></i><span data-ru="Клеймы SBT">SBT claims</span></li>
+              <li><i style="--c:#3fb68b"></i><span data-ru="Исходящие не-клейм">Outgoing non-claim</span></li>
+              <li><i style="--c:#4f8ff7"></i><span data-ru="Входящие plain TON">Incoming plain TON</span></li>
+              <li><i style="--c:#8b93a7"></i><span data-ru="Уведомления/прочие">Notifications / other</span></li>
+            </ul>
+          </div>
+          <div id="activity-chart" class="act-chart" role="img" aria-label="Monthly messages by type. Peak in September 2024."></div>
+          <div id="activity-axis" class="act-axis" aria-hidden="true"></div>
+          <p class="panel-note" data-ru="Сообщения по месяцам. Пик — сентябрь 2024: 3 857 436. Декабрь 2026 — неполный месяц в исходной выборке.">Messages per month. Peak: September 2024 — 3,857,436. December 2026 is a partial month in the source extract.</p>
+        </div>
+        <div class="act-panel">
+          <div class="act-sub">
+            <h4 data-ru="Во время движа">During the hunt</h4>
+            <p data-ru="Между первым и последним клеймом · 27 097 мульти-клеймеров">Between first and last claim · 27,097 repeat claimers</p>
+            <ul class="act-bars">
+              <li><span data-ru="Сами инициировали исходящие · 14 690">Initiated outgoing messages · 14,690</span><i style="--size:54.2%"></i><b data-ru="54,2%">54.2%</b></li>
+              <li><span data-ru="Активность вне клеймов ≥5 транзакций · 13 212">Non-claim activity ≥5 transactions · 13,212</span><i style="--size:48.8%"></i><b data-ru="48,8%">48.8%</b></li>
+              <li><span data-ru="Активность вне клеймов ≥20 транзакций · 10 956">Non-claim activity ≥20 transactions · 10,956</span><i style="--size:40.4%"></i><b data-ru="40,4%">40.4%</b></li>
+            </ul>
+            <p data-ru="Любая не-клейм транзакция — 15 553 (57,4%) · медиана вне клеймов — 3">Any non-claim transaction: 15,553 (57.4%) · median beyond claims: 3</p>
+          </div>
+          <div class="act-sub">
+            <h4 data-ru="После эпохи">After the era</h4>
+            <p data-ru="После последнего клейма · 78 291 кошелёк">After the last claim · 78,291 wallets</p>
+            <ul class="act-bars">
+              <li><span data-ru="Сами инициировали исходящие · 64 621">Initiated outgoing · 64,621</span><i style="--size:82.5%"></i><b data-ru="82,5%">82.5%</b></li>
+              <li><span data-ru="Активность в первые 30 дней · 58 461">Days 1–30 · 58,461</span><i style="--size:74.7%"></i><b data-ru="74,7%">74.7%</b></li>
+              <li><span data-ru="На 31–90 день · 51 624">Days 31–90 · 51,624</span><i style="--size:65.9%"></i><b data-ru="65,9%">65.9%</b></li>
+              <li><span data-ru="Транзакций вне клеймов ≥10 · 51 466">≥10 transactions beyond claims · 51,466</span><i style="--size:65.7%"></i><b data-ru="65,7%">65.7%</b></li>
+              <li><span data-ru="На 91–180 день · 44 525">Days 91–180 · 44,525</span><i style="--size:56.9%"></i><b data-ru="56,9%">56.9%</b></li>
+              <li><span data-ru="Спустя более 180 дней · 41 203">Over 180 days · 41,203</span><i style="--size:52.6%"></i><b data-ru="52,6%">52.6%</b></li>
+              <li><span data-ru="Транзакций вне клеймов ≥50 · 32 549">≥50 transactions beyond claims · 32,549</span><i style="--size:41.6%"></i><b data-ru="41,6%">41.6%</b></li>
+            </ul>
+            <p data-ru="Любая не-клейм транзакция — 67 334 (86,0%) · медиана / p90 / p99 вне клеймов — 29 / 521 / 4 093">Any non-claim transaction: 67,334 (86.0%) · median / p90 / p99 beyond claims: 29 / 521 / 4,093</p>
+          </div>
+        </div>
+      </div>
+      <div class="act-bottom">
+        <div class="act-panel">
+          <h3 class="act-title" data-ru="Типы транзакций по периодам">Transaction types by period</h3>
+          <div class="act-tablewrap">
+            <table class="act-table">
+              <thead><tr>
+                <th data-ru="Период">Period</th><th data-ru="Всего">Total</th><th data-ru="Клеймы SBT">SBT claims</th><th data-ru="Исходящие*">Outgoing*</th><th data-ru="Входящие plain">Incoming plain</th><th data-ru="Уведомления">Notifications</th>
+              </tr></thead>
+              <tbody>
+                <tr><td data-ru="До первого клейма">Before first claim</td><td>29 032 413</td><td>40 457</td><td>13 444 351</td><td>13 619 786</td><td>1 833 942</td></tr>
+                <tr><td data-ru="Между клеймами">Between claims</td><td>6 680 521</td><td>201 362</td><td>2 944 554</td><td>3 144 781</td><td>374 788</td></tr>
+                <tr><td data-ru="После: 0–30 дн.">After: 0–30 days</td><td>3 447 828</td><td>7 145</td><td>1 634 759</td><td>1 628 796</td><td>162 419</td></tr>
+                <tr><td data-ru="31–90 дн.">31–90 days</td><td>4 476 321</td><td>3 878</td><td>2 154 263</td><td>2 098 768</td><td>202 226</td></tr>
+                <tr><td data-ru="91–180 дн.">91–180 days</td><td>4 501 734</td><td>3 310</td><td>2 028 025</td><td>2 234 811</td><td>221 211</td></tr>
+                <tr><td data-ru="Больше 180 дн.">Over 180 days</td><td>10 746 052</td><td>6 274</td><td>4 279 223</td><td>5 890 879</td><td>548 464</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="panel-note" data-ru="*Исходящие не-клейм: plain TON/комментарии, Jetton, NFT и прочие контрактные сообщения. Прочие/пустые сообщения не входят в последний столбец.">*Outgoing non-claim: plain TON/comments, Jetton, NFT and other contract messages. Other/empty messages are excluded from the last column.</p>
+        </div>
+        <div class="act-panel">
+          <h3 class="act-title" data-ru="Топ исходящих сообщений">Top outgoing messages</h3>
+          <ul class="act-bars tops green">
+            <li><span>Plain transfer</span><i style="--size:100%"></i><b>12 372 642</b></li>
+            <li><span>Jetton transfer</span><i style="--size:38.3%"></i><b>4 742 283</b></li>
+            <li><span>CatizenInGameTaskRecord1</span><i style="--size:17.9%"></i><b>2 220 232</b></li>
+            <li><span>NFT transfer</span><i style="--size:17%"></i><b>2 106 179</b></li>
+            <li><span>DedustSwap</span><i style="--size:4.8%"></i><b>599 119</b></li>
+            <li><span>TeleitemStartAuction</span><i style="--size:4.8%"></i><b>591 790</b></li>
+            <li><span>PtonTonTransfer</span><i style="--size:4.2%"></i><b>519 020</b></li>
+            <li><span>GetgemsEvent</span><i style="--size:4%"></i><b>500 159</b></li>
+          </ul>
+          <p class="panel-note" data-ru="Запросы минта SBT — на десятом месте: 385 777 исходящих сообщений.">SBT mint requests rank tenth: 385,777 outgoing messages.</p>
+        </div>
+        <div class="act-panel">
+          <h3 class="act-title" data-ru="Топ входящих (internal) сообщений">Top incoming (internal) messages</h3>
+          <ul class="act-bars tops blue">
+            <li><span>Excesses</span><i style="--size:100%"></i><b>12 364 325</b></li>
+            <li><span>Plain transfer</span><i style="--size:87.1%"></i><b>10 764 936</b></li>
+            <li><span>Jetton transfer notification</span><i style="--size:27%"></i><b>3 343 053</b></li>
+            <li><span>NftOwnershipAssigned</span><i style="--size:17.9%"></i><b>2 213 039</b></li>
+            <li><span>Opcode 2742684035</span><i style="--size:6.4%"></i><b>797 595</b></li>
+            <li><span>Opcode 4294967295</span><i style="--size:4.2%"></i><b>520 785</b></li>
+            <li><span>Opcode 1196394191</span><i style="--size:4.2%"></i><b>520 251</b></li>
+            <li><span>PtonTonTransfer</span><i style="--size:4.1%"></i><b>507 253</b></li>
+          </ul>
+          <p class="panel-note" data-ru="Несколько ведущих входящих опкодов не названы в исходных данных. По всем клеймам встречается 1 888 различных контрактов коллекций SBT; крупнейший — 27 059 сообщений о клеймах.">Several top incoming opcodes are unnamed in the source data. Across all claims, 1,888 distinct SBT collection contracts appear; the largest accounts for 27,059 claim messages.</p>
+        </div>
+      </div>
     </section>
     <details id="claimers" class="wrap cohort">
       <summary data-ru="После клейма и связи между отправителями">After the claim and links between senders</summary>
@@ -111,14 +206,15 @@
     <section id="networks">
       <div class="wrap split">
         <div>
-          <h2 data-ru="Связанные кошельки">Linked wallets</h2>
-          <p data-ru="В 13 основных сетях (173 кошелька) с переводами связаны 173 из 181 SBT. На всей карте (260 кошельков) — 296 из 737 SBT.">We linked transfers to 173 of 181 SBTs held by 173 wallets in the 13 main networks. Across all 260 wallets on the map, the figure is 296 of 737 SBTs.</p>
-          <p class="scope" data-ru="Считаем только SBT из коллекций TON Society и TON ID. Связи не доказывают фарминг.">Counts cover TON Society and TON ID badges only. Transfers alone do not prove farming.</p>
-          <a data-atlas href="map.html" class="link" target="_blank" rel="noopener"><span data-ru="Все 34 сети на карте">All 34 networks on the map</span><svg><use href="#arrow"/></svg></a>
+          <h2 data-ru="Сети активации">Activation networks</h2>
+          <p data-ru="На отдельной карте 1 884 сети объединяют 4 821 адрес. В исходной карте указано 35 823 успешных клейма. В полном реестре нашли 4 819 адресов с карты, из них у 1 076 есть 50 и более коллекций.">A separate map groups 4,821 addresses into 1,884 networks and reports 35,823 successful claims. The full registry includes 4,819 of these addresses, of which 1,076 hold at least 50 collections.</p>
+          <p data-ru="Точка обозначает адрес, линия показывает связь при активации. Общий источник средств сам по себе не доказывает фарминг.">Each dot is an address. Lines show activation links. A shared funding source alone does not establish farming.</p>
+
         </div>
-        <figure class="clusters">
-          <img src="site/networks.svg" alt="" width="560" height="320" loading="lazy">
-          <figcaption data-ru="13 основных сетей. Точка — кошелёк.">13 main networks. One dot per wallet.</figcaption>
+        <figure class="distribution" id="net" hidden>
+          <div class="pager"><select id="size"><option value="0" data-ru="Все сети">All networks</option><option value="2">2</option><option value="3">3–5</option><option value="6">6–10</option><option value="11">11–30</option></select><button id="back">←</button><button id="forward">→</button></div>
+          <svg viewBox="0 0 500 280" id="tree" role="img"></svg>
+          <figcaption id="caption" aria-live="polite"></figcaption>
         </figure>
       </div>
     </section>
