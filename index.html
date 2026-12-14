@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="site/favicon.svg">
   <link rel="preload" as="image" href="site/ton.webp">
-  <link rel="stylesheet" href="site/landing.css?v=20261214j">
+  <link rel="stylesheet" href="site/landing.css?v=20261214k">
   <link rel="stylesheet" href="site/catalog.css?v=20261214f">
   <script defer src="site/landing.js?v=20261214k"></script>
   <script defer src="site/catalog-data.js?v=20261214f"></script>
@@ -20,7 +20,7 @@
   <script defer src="site/activation-data.js?v=20261214a"></script>
   <script defer src="site/activation.js?v=20261214a"></script>
   <script defer src="site/activity-data.js?v=20261214a"></script>
-  <script defer src="site/activity-chart.js?v=20261214b"></script>
+  <script defer src="site/activity-chart.js?v=20261214c"></script>
 </head>
 <body id="overview">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -58,7 +58,6 @@
               <a class="button primary" href="final/TON-SBT-Report-EN.pdf" id="report" target="_blank" rel="noopener"><span data-ru="Читать отчёт">Read report</span><svg><use href="#arrow"/></svg></a>
               <a class="button secondary" href="final/TON-SBT-Data.xlsx" download><svg><use href="#down"/></svg><span data-ru="Скачать Excel">Download Excel</span></a>
             </div>
-            <p class="date"><svg><use href="#cal"/></svg><time datetime="2026-12-12" data-ru="Срез на 12 декабря 2026">Data as of 12 December 2026</time></p>
           </div>
           <div class="art" aria-hidden="true">
             <img class="orbits" src="site/orbits.svg" alt="" width="840" height="640">
@@ -86,20 +85,16 @@
       </div>
       <div class="act-kpis">
         <div>
-          <div class="act-kpi" data-ru="78 285">78,285</div>
-          <p data-ru="из 78 291 адреса имели другие операции до первого клейма · 99,99%">of 78,291 addresses had other activity before the first claim · 99.99%</p>
-        </div>
-        <div>
-          <div class="act-kpi" data-ru="15 523">15,523</div>
-          <p data-ru="57,3% мульти-клеймеров из 27 097 были активны между первым и последним клеймом">were active between first and last claim · 57.3% of 27,097 repeat claimers</p>
-        </div>
-        <div>
           <div class="act-kpi" data-ru="66 384">66,384</div>
           <p data-ru="84,8% продолжили активность вне клеймов после последнего клейма · из 78 291">continued after their last claim · 84.8% of 78,291 wallets</p>
         </div>
         <div>
           <div class="act-kpi" data-ru="41 203">41,203</div>
           <p data-ru="52,6% всё ещё активны вне клеймов спустя более 180 дней после последнего клейма">still active beyond claims over 180 days later · 52.6%</p>
+        </div>
+        <div>
+          <div class="act-kpi" data-ru="15 523">15,523</div>
+          <p data-ru="57,3% мульти-клеймеров из 27 097 были активны между первым и последним клеймом">were active between first and last claim · 57.3% of 27,097 repeat claimers</p>
         </div>
       </div>
       <div class="act-main">
@@ -113,35 +108,10 @@
               <li><i style="--c:#8b93a7"></i><span data-ru="Уведомления/прочие">Notifications / other</span></li>
             </ul>
           </div>
-          <div id="activity-chart" class="act-chart" role="img" aria-label="Monthly messages by type. Peak in September 2024."></div>
+          <div id="activity-chart" class="act-chart" role="group" aria-label="Monthly messages by type. Peak in September 2024."></div>
           <div id="activity-axis" class="act-axis" aria-hidden="true"></div>
+          <div id="activity-tooltip" class="act-tooltip" role="tooltip" hidden></div>
           <p class="panel-note" data-ru="Сообщения по месяцам. Пик — сентябрь 2024: 3 857 436. Декабрь 2026 — неполный месяц в исходной выборке.">Messages per month. Peak: September 2024 — 3,857,436. December 2026 is a partial month in the source extract.</p>
-        </div>
-        <div class="act-panel">
-          <div class="act-sub">
-            <h4 data-ru="Во время движа">During the hunt</h4>
-            <p data-ru="Между первым и последним клеймом · 27 097 мульти-клеймеров">Between first and last claim · 27,097 repeat claimers</p>
-            <ul class="act-bars">
-              <li><span data-ru="Сами инициировали исходящие · 14 690">Initiated outgoing messages · 14,690</span><i style="--size:54.2%"></i><b data-ru="54,2%">54.2%</b></li>
-              <li><span data-ru="Активность вне клеймов ≥5 транзакций · 13 212">Non-claim activity ≥5 transactions · 13,212</span><i style="--size:48.8%"></i><b data-ru="48,8%">48.8%</b></li>
-              <li><span data-ru="Активность вне клеймов ≥20 транзакций · 10 956">Non-claim activity ≥20 transactions · 10,956</span><i style="--size:40.4%"></i><b data-ru="40,4%">40.4%</b></li>
-            </ul>
-            <p data-ru="Любая не-клейм транзакция — 15 553 (57,4%) · медиана вне клеймов — 3">Any non-claim transaction: 15,553 (57.4%) · median beyond claims: 3</p>
-          </div>
-          <div class="act-sub">
-            <h4 data-ru="После эпохи">After the era</h4>
-            <p data-ru="После последнего клейма · 78 291 кошелёк">After the last claim · 78,291 wallets</p>
-            <ul class="act-bars">
-              <li><span data-ru="Сами инициировали исходящие · 64 621">Initiated outgoing · 64,621</span><i style="--size:82.5%"></i><b data-ru="82,5%">82.5%</b></li>
-              <li><span data-ru="Активность в первые 30 дней · 58 461">Days 1–30 · 58,461</span><i style="--size:74.7%"></i><b data-ru="74,7%">74.7%</b></li>
-              <li><span data-ru="На 31–90 день · 51 624">Days 31–90 · 51,624</span><i style="--size:65.9%"></i><b data-ru="65,9%">65.9%</b></li>
-              <li><span data-ru="Транзакций вне клеймов ≥10 · 51 466">≥10 transactions beyond claims · 51,466</span><i style="--size:65.7%"></i><b data-ru="65,7%">65.7%</b></li>
-              <li><span data-ru="На 91–180 день · 44 525">Days 91–180 · 44,525</span><i style="--size:56.9%"></i><b data-ru="56,9%">56.9%</b></li>
-              <li><span data-ru="Спустя более 180 дней · 41 203">Over 180 days · 41,203</span><i style="--size:52.6%"></i><b data-ru="52,6%">52.6%</b></li>
-              <li><span data-ru="Транзакций вне клеймов ≥50 · 32 549">≥50 transactions beyond claims · 32,549</span><i style="--size:41.6%"></i><b data-ru="41,6%">41.6%</b></li>
-            </ul>
-            <p data-ru="Любая не-клейм транзакция — 67 334 (86,0%) · медиана / p90 / p99 вне клеймов — 29 / 521 / 4 093">Any non-claim transaction: 67,334 (86.0%) · median / p90 / p99 beyond claims: 29 / 521 / 4,093</p>
-          </div>
         </div>
       </div>
       <div class="act-bottom">
@@ -251,18 +221,6 @@
     </section>
     <section class="wrap" id="payments">
       <h2 data-ru="Выплаты The Open League">The Open League payments</h2>
-      <div class="split total">
-        <div>
-          <h3 data-ru="Всего за четыре кампании">Total across four campaigns</h3>
-          <p data-ru="2024 год · 30 176 переводов · 25 062 уникальных адреса">2024 · 30,176 transfers · 25,062 unique addresses</p>
-          <p class="method" data-ru="Оценка в долларах по курсу закрытия TON за каждый день выплат (UTC). Источник — CoinMarketCap.">USD estimates use CoinMarketCap’s closing TON price for each payment day (UTC).</p>
-          <div class="evidence">
-            <a class="link" href="final/Payments-by-day.csv" download><span data-ru="Курсы и расчёт">Daily rates and totals</span><svg><use href="#down"/></svg></a>
-            <a class="link" id="scenarios" href="final/TON-SBT-Report-EN.pdf#page=3" target="_blank" rel="noopener"><span data-ru="Сценарии компенсации">Compensation scenarios</span><svg><use href="#arrow"/></svg></a>
-          </div>
-        </div>
-        <div class="paid"><strong><span class="amount" data-ru="488 699,02">488,699.02</span> <span>TON</span></strong><b class="usd" data-ru="≈ $2 773 312">≈ $2,773,312</b></div>
-      </div>
       <article class="split">
         <div>
           <h3>Junior Pilot</h3>
@@ -311,6 +269,19 @@
         </div>
         <div class="paid"><strong><span class="amount" data-ru="255 538,42">255,538.42</span> <span>TON</span></strong><b class="usd" data-ru="≈ $1 517 622">≈ $1,517,622</b></div>
       </article>
+      <div class="split total">
+        <div>
+          <h3 data-ru="Σ Всего за четыре кампании">Σ Total across four campaigns</h3>
+          <p class="total-formula" data-ru="Junior Pilot 17 420 + Degen 37 807,30 + Normie 177 933,30 + New Year 255 538,42 = 488 699,02 TON">Junior Pilot 17,420 + Degen 37,807.30 + Normie 177,933.30 + New Year 255,538.42 TON</p>
+          <p data-ru="2024 год · 30 176 переводов · 25 062 уникальных адреса">2024 · 30,176 transfers · 25,062 unique addresses</p>
+          <p class="method" data-ru="Оценка в долларах по курсу закрытия TON за каждый день выплат (UTC). Источник — CoinMarketCap.">USD estimates use CoinMarketCap’s closing TON price for each payment day (UTC).</p>
+          <div class="evidence">
+            <a class="link" href="final/Payments-by-day.csv" download><span data-ru="Курсы и расчёт">Daily rates and totals</span><svg><use href="#down"/></svg></a>
+            <a class="link" id="scenarios" href="final/TON-SBT-Report-EN.pdf#page=3" target="_blank" rel="noopener"><span data-ru="Сценарии компенсации">Compensation scenarios</span><svg><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="paid"><strong><span class="amount" data-ru="488 699,02">488,699.02</span> <span>TON</span></strong><b class="usd" data-ru="≈ $2 773 312">≈ $2,773,312</b></div>
+      </div>
     </section>
     <section class="wrap split" id="reports">
       <div>
@@ -336,6 +307,7 @@
     <a class="social" href="https://x.com/d1therer" target="_blank" rel="noopener" title="X · @d1therer" aria-label="@d1therer · X">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.2 8.25L23.3 22h-6.68l-5.23-6.84L5.4 22H2.25l7.68-8.8L1.75 2h6.85l4.72 6.25zM17.8 20h1.85L7.57 3.88H5.59z"/></svg>@d1therer
     </a>
+    <span class="foot-date"><svg><use href="#cal"/></svg><time datetime="2026-12" data-ru="Срез на декабрь 2026">Data as of December 2026</time></span>
     <a class="up" href="#overview"><span data-ru="Наверх">Back to top</span><svg><use href="#arrow"/></svg></a>
   </footer>
 </body>
