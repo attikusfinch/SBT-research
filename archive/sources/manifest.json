@@ -1,5 +1,5 @@
 {
-  "archived": "2026-12-14",
+  "archived": "2026-12-15",
   "items": [
     {
       "type": "telegram",
@@ -1001,6 +1001,20 @@
       "video": null,
       "source_html_sha256": "ee54b5f01cfcfbabeed29b8c1c16422e198e83c2f215fb00bb6d6a5de609076f",
       "body_text_sha256": "7a1934d3f0af07c76de6fdc855b876ce48731d1e841f85a385a3de0f86dd3c7d"
+    },
+    {
+      "type": "x",
+      "file": "x-2132783869212659841.html",
+      "source": "https://x.com/jbfxdotme/status/2132783869212659841",
+      "other_sources": {},
+      "author": "Jack Booth · @jbfxdotme",
+      "title": "Redeeming points for TON never made it into the Open League",
+      "language": "en",
+      "images": [],
+      "video": null,
+      "source_html_sha256": "edf09035a4a9f6c053dc22c8488d4c9e7787c8e604ecc235722a077c27c8c4d1",
+      "body_text_sha256": "eaf17276032929ff45a428955a3adeaee54fb092918027d149f6885c49b6c7a7",
+      "published": "2026-12-15T10:24:34+00:00"
     }
   ]
 }
