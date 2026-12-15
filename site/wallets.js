@@ -222,8 +222,6 @@ function render(data) {
   $('matches').textContent=num(data.selected);
   $('basis').textContent=t('Of ','Из ')+num(data.universe)+t(' addresses',' адресов')+' · '+
     num(+(100*data.selected/Math.max(1,data.universe)).toFixed(2))+'% · '+num(data.collectionsTotal||0)+' SBT';
-  $('help').textContent=data.selected===data.comparable ? '' :
-    t('With activity data · ','С данными об активности · ')+num(data.comparable);
   $('rows').replaceChildren(...data.rows.map(({cells:[address,...row],observed,dates,firstTx},pos)=>{
     const tr=node('tr');
     const rank=node('td',(offset+pos+1)+'.');
