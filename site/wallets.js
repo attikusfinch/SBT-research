@@ -39,13 +39,9 @@ const fieldsForPeriod=()=>[
   [t('Wallet type','Тип кошелька')],
   [t('Registry collections','Коллекции в реестре'),2756],
   [t('On-chain collections','Ончейн-коллекции'),747],
-  [year?t('Outgoing · TON','Исходящие · TON'):t('Volume · TON','Объём · TON'),10000,true],
+  ...(year ? [] : [[t('Volume · TON','Объём · TON'),10000,true]]),
   [t('Transactions','Транзакции'),year?10000:3560389],
-  [t('Active days','Активные дни'),year?365:1710],
-  ...(year ? [] : [
-    [t('Outgoing · TON','Исходящие · TON'),10000,true],
-    [t('Incoming · TON','Входящие · TON'),10000,true]
-  ])
+  [t('Active days','Активные дни'),year?365:1710]
 ];
 let fields,limits,syncHeaders;
 let worker, offset=0, desc=true, timer, revision=0;
@@ -53,10 +49,10 @@ const known=node('input');
 known.type='checkbox';
 known.setAttribute('role','switch');
 function query() {
-  return {revision,year,kind:kind.value,key:Number($('order').value),desc,csbt:$('compressed').checked,sbt:$('regular').checked,known:known.checked,limits};
+  return {revision,year,kind:kind.value,key:Number($('order').value),desc,csbt:$('compressed').checked,sbt:$('regular').checked,known:known.checked,search:$('search').value.trim(),limits};
 }
 function update() {
-  syncHeaders(Number($('order').value)+1,desc);
+  syncHeaders(Number($('order').value)+2,desc);
   revision++;
   $('save').disabled=$('prev').disabled=$('next').disabled=true;
   clearTimeout(timer);
@@ -75,7 +71,7 @@ function buildFields() {
     button.setAttribute('aria-pressed',String(year===(button.dataset.period==='year')));
   }
   const address = t('Address','Адрес');
-  $('heading').append(node('th',address));
+  $('heading').append(node('th','#'),node('th',address));
   $('order').add(new Option(address,'-1'));
   fields.forEach(([title,max,money],i)=>{
     if(i===0 || i===5) {
@@ -88,8 +84,8 @@ function buildFields() {
       else {
         intro.append(periods);
         scopeNote.textContent=year ?
-          t('Dec 12, 2025 – Dec 11, 2026 · outgoing activity for 60,845 addresses',
-            '12.12.2025 – 11.12.2026 · исходящая активность 60 845 адресов') :
+          t('Dec 12, 2025 – Dec 11, 2026 · activity for 60,845 addresses',
+            '12.12.2025 – 11.12.2026 · активность 60 845 адресов') :
           t('2,038,325 addresses with activity data. Volume includes incoming and outgoing TON.',
             'Данные об активности есть для 2 038 325 адресов. Объём включает входящие и исходящие TON.');
       }
@@ -144,14 +140,22 @@ function buildFields() {
     wrap.append(name,value,range,node('small','0'),node('small',num(max)));
     $('filters').append(wrap);
   });
+  const firstOption=node('option',t('First transaction','Первая транзакция'));
+  firstOption.value=String(fields.length);
+  $('order').append(firstOption);
+  $('heading').append(node('th',t('First transaction','Первая транзакция')));
   $('order').value='5';
   syncHeaders=tableSort.headers($('heading').closest('table'), (column, descending)=>{
-    $('order').value=String(column-1);
+    if (!column) return;
+    $('order').value=String(column-2);
     desc=descending;
     direction();
     update();
-  }, [0,3]);
-  syncHeaders(6,desc);
+  }, [1,4]);
+  syncHeaders(7,desc);
+  const rankHead=$('heading').cells[0];
+  rankHead.querySelector('button')?.remove();
+  rankHead.textContent='#';
 }
 buildFields();
 for (const button of periodButtons) {
@@ -172,10 +176,13 @@ function direction() {
   $('direction').textContent=desc?t('Descending ↓','По убыванию ↓'):t('Ascending ↑','По возрастанию ↑');
 }
 kind.onchange=$('compressed').onchange=$('regular').onchange=known.onchange=$('order').onchange=update;
+$('search').placeholder=t('EQ… or full address','EQ… или адрес целиком');
+$('search').oninput=update;
 $('direction').onclick=()=>{desc=!desc;direction();update();};
 $('reset').onclick=()=>{
   resets.forEach(fn=>fn());
   kind.value='';
+  $('search').value='';
   known.checked=false;
   $('compressed').checked=$('regular').checked=true;
   $('order').value='5';
@@ -217,8 +224,12 @@ function render(data) {
     num(+(100*data.selected/Math.max(1,data.universe)).toFixed(2))+'%';
   $('help').textContent=data.selected===data.comparable ? '' :
     t('With activity data · ','С данными об активности · ')+num(data.comparable);
-  $('rows').replaceChildren(...data.rows.map(({cells:[address,...row],observed,dates})=>{
+  $('rows').replaceChildren(...data.rows.map(({cells:[address,...row],observed,dates,firstTx},pos)=>{
     const tr=node('tr');
+    const rank=node('td',(offset+pos+1)+'.');
+    rank.className='rank';
+    rank.dataset.label='#';
+    tr.append(rank);
     const addr=node('td'), a=node('a',address.slice(0,5)+'…'+address.slice(-5)+' ↗');
     a.href='https://tonviewer.com/'+address;
     a.title=address;
@@ -238,6 +249,10 @@ function render(data) {
       } else td.textContent=amount(value);
       tr.append(td);
     });
+    const firstCell=node('td',firstTx||'—');
+    firstCell.dataset.label=t('First transaction','Первая транзакция');
+    if (!firstTx) firstCell.className='unknown';
+    tr.append(firstCell);
     return tr;
   }));
   $('range').textContent=data.selected?num(offset+1)+'–'+num(offset+data.rows.length)+t(' of ',' из ')+num(data.selected):t('No matches. Lower a threshold.','Нет совпадений. Уменьшите порог.');
@@ -261,7 +276,7 @@ function start(restoreOnly) {
   $('progress').hidden=restoreOnly;
   $('status').textContent=restoreOnly ? '' : t('Loading…','Загрузка…');
   try {
-    worker=new Worker('site/wallet-worker.js?v=20261216h1');
+    worker=new Worker('site/wallet-worker.js?v=20261216h3');
     worker.onerror=e=>fail(e.message||'Worker');
     worker.onmessage=({data})=>{
       if (data.miss) {

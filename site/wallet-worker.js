@@ -195,10 +195,10 @@ function record(i, forCSV=false) {
   row.push(collections[i],chain[i]&32767);
   if (year) {
     const r=annual[annualIndex[i]-1];
-    row.push(r?.[1]??'',r?.[2]??'',r?.[3]??'');
+    row.push(r?.[2]??'',r?.[3]??'');
   } else if (tx[i]) {
-    row.push(coin(outflow[i]+inflow[i]),tx[i],activeDays[i],coin(outflow[i]),coin(inflow[i]));
-  } else row.push('','','','','');
+    row.push(coin(outflow[i]+inflow[i]),tx[i],activeDays[i]);
+  } else row.push('','','');
   return row;
 }
 // Compare the full 48-byte displayed addresses without decoding millions of strings.
@@ -210,6 +210,17 @@ function compareAddress(a,b) {
   }
   return a-b;
 }
+function addressMatches(i,needle) {
+  if (!needle.length) return true;
+  if (needle.length>48) return false;
+  const start=i*48;
+  for (let s=0;s<=48-needle.length;s++) {
+    let ok=true;
+    for (let j=0;j<needle.length;j++) if (addresses[start+s+j]!==needle[j]) { ok=false; break; }
+    if (ok) return true;
+  }
+  return false;
+}
 function filter(q) {
   const {key,desc,limits}=q;
   year=q.year;
@@ -218,17 +229,22 @@ function filter(q) {
   if (orderBy!==sortKey) {
     const snapshot=[balance,seq,kind,collections,chain];
     const value=key===4 ? i=>chain[i]&32767 : key<5 ? i=>snapshot[key][i] :
-      i=>Number(annual[annualIndex[i]-1][key-4]);
+      i=>Number(annual[annualIndex[i]-1][key-3]);
     if (key===-1) {
       order.sort(desc ? (a,b)=>compareAddress(b,a) : compareAddress);
+    } else if (key===(year ? 7 : 8)) {
+      order.sort((a,b)=>{
+        if (!first[a] || !first[b]) return Number(!first[a])-Number(!first[b]) || a-b;
+        const diff=first[a]-first[b];
+        return diff ? (desc?-diff:diff) : a-b;
+      });
     } else if (key>=1 && key<=2) {
       // Missing states sort last. A real seqno of zero is encoded as one.
       const column=snapshot[key];
       order.sort((a,b)=>Number(!column[a])-Number(!column[b]) ||
         (desc ? column[b]-column[a] : column[a]-column[b]) || a-b);
     } else if (key>=5 && !year) {
-      const amounts=key===5 ? i=>outflow[i]+inflow[i] :
-        key===8 ? i=>outflow[i] : i=>inflow[i];
+      const amounts=i=>outflow[i]+inflow[i];
       const values=key===6 ? tx : key===7 ? activeDays : new Float64Array(N);
       if (values instanceof Float64Array) {
         for (let i=0;i<N;i++) values[i]=Number(amounts(i));
@@ -253,16 +269,19 @@ function filter(q) {
     }
     orderBy=sortKey;
   }
-  const [bal,minSeq,,col,oc,vol,ops,days,sent=0,received=0]=limits;
+  const [bal,minSeq,,col,oc,activityA,activityB,activityC]=limits;
+  const vol=year?0:activityA, ops=year?activityA:activityB, days=year?activityB:activityC;
   const requireActivity=q.known || limits.slice(5).some(n=>n>0);
   const minBal=Math.round(bal*1e9);
-  const [minVol,minSent,minReceived]=[vol,sent,received].map(n=>BigInt(Math.round(n*1e9)));
+  const minVol=BigInt(Math.round(vol*1e9));
+  const needle=encode.encode(q.search||'');
   selected=0;
   let comparable=0, universe=0;
   for (const i of order) {
     if (!(q.csbt && (chain[i]&32768)) && !(q.sbt && (chain[i]&32767))) continue;
     if (requireActivity && !rowIndex[i]) continue;
     universe++;
+    if (!addressMatches(i,needle)) continue;
     if (minSeq && seq[i]<=minSeq) continue;
     if (q.kind==='known' && !seq[i]) continue;
     if (q.kind==='unknown' && (!stamp[i] || kind[i])) continue;
@@ -271,11 +290,10 @@ function filter(q) {
     if ((bal && balance[i]<=minBal) || collections[i]<col || (chain[i]&32767)<oc) continue;
     if (requireActivity && year) {
       const r=annual[annualIndex[i]-1];
-      if ((vol && Number(r[1])<=vol) || r[2]<ops || r[3]<days) continue;
+      if (r[2]<ops || r[3]<days) continue;
     } else if (requireActivity) {
       if (tx[i]<ops || activeDays[i]<days ||
-          (vol && outflow[i]+inflow[i]<=minVol) ||
-          (sent && outflow[i]<=minSent) || (received && inflow[i]<=minReceived)) continue;
+          (vol && outflow[i]+inflow[i]<=minVol)) continue;
     }
     if (rowIndex[i]) comparable++;
     selection[selected++]=i;
@@ -285,13 +303,13 @@ function filter(q) {
 }
 function page(offset) {
   postMessage({...last,offset,rows:Array.from(selection.subarray(offset,Math.min(selected,offset+size)),i=>({
-    cells:record(i),observed:times[stamp[i]],
+    cells:record(i),observed:times[stamp[i]],firstTx:first[i] ? iso(first[i]).slice(0,10) : '',
     dates:!year && first[i] ? [first[i],activated[i],latest[i]].map(iso) : null
   }))});
 }
 function exportRows() {
-  const columns=year ? 'outgoing_ton,transactions,active_days' :
-    'volume_ton,transactions,active_days,outgoing_ton,incoming_ton';
+  const columns=year ? 'transactions,active_days' :
+    'volume_ton,transactions,active_days';
   const blobs=['\ufeffaddress,balance_gram,seqno,wallet_type,last_transaction_lt,registry_collections,onchain_collections,'+
     columns+',period_utc,balance_date,csbt_estimated,onchain_sbt,status,is_wallet,last_transaction_hash,observed_at_utc,balance_nanoton'+
     (year?'':',activity_source,first_tx_utc,activation_utc,last_tx_utc')+'\r\n'];
