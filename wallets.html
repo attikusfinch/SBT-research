@@ -7,7 +7,7 @@
   <link rel="icon" href="site/favicon.svg">
   <link rel="stylesheet" href="site/landing.css?v=20261214r3">
   <link rel="stylesheet" href="site/study.css?v=20261214r3">
-  <link rel="stylesheet" href="site/wallets.css?v=20261216h2">
+  <link rel="stylesheet" href="site/wallets.css?v=20261216h3">
   <link rel="stylesheet" href="site/table-sort.css?v=20261214s1">
   <script defer src="site/table-sort.js?v=20261214s1"></script>
   <script defer src="site/wallets.js?v=20261216h3"></script>
@@ -60,7 +60,6 @@
     <button type="button" data-period="all" data-ru="Вся история">All history</button>
     <button type="button" data-period="year" data-ru="За год">One year</button>
   </div>
-  <label class="address-search"><span data-ru="Поиск по адресу">Address</span><input id="search" type="search" autocomplete="off" spellcheck="false"></label>
   <p id="scope-note"></p>
   <label class="wallet-kind"><span data-ru="Тип кошелька">Wallet type</span>
     <select id="kind">
@@ -84,7 +83,7 @@
       <span data-ru="Сбросить">Reset</span>
     </button>
   </div>
-  <div class="bar"><h2 data-ru="Результаты">Results</h2><label><span data-ru="Сначала">Sort by</span> <select id="order"></select></label><button id="direction" data-ru="По убыванию ↓">Descending ↓</button></div>
+  <div class="bar"><h2 data-ru="Результаты">Results</h2><label class="address-search"><span data-ru="Поиск по адресу">Address</span><input id="search" type="search" autocomplete="off" spellcheck="false"></label><label><span data-ru="Сначала">Sort by</span> <select id="order"></select></label><button id="direction" data-ru="По убыванию ↓">Descending ↓</button></div>
   <div id="grid"><table><thead><tr id="heading"></tr></thead><tbody id="rows"></tbody></table></div>
   <div class="bar"><span id="range"></span><button id="prev">←</button><button id="next">→</button></div>
 </section>

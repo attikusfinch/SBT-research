@@ -140,5 +140,7 @@ tbody tr:hover{background:var(--panel)}
 #dates dt{color:var(--secondary)}
 #dates dd{margin:0;font-variant-numeric:tabular-nums}
 .activity-download .jump{white-space:normal;line-height:1.45}
-.address-search{display:flex;align-items:center;gap:12px;margin:6px 0 18px;font-size:15px;color:var(--sky)}
+.address-search{display:flex;align-items:center;gap:12px;margin:0;font-size:15px;color:var(--sky)}
+.bar .address-search{flex:1;min-width:240px}
+@media(max-width:720px){.bar .address-search{flex-basis:100%}.bar .address-search input{width:100%}}
 .address-search input{flex:1;min-width:0;font:inherit;color:var(--ink);background:#101b2a;border:1px solid #304862;padding:9px;border-radius:10px}
