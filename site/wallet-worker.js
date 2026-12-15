@@ -276,7 +276,7 @@ function filter(q) {
   const minVol=BigInt(Math.round(vol*1e9));
   const needle=encode.encode(q.search||'');
   selected=0;
-  let comparable=0, universe=0;
+  let comparable=0, universe=0, collectionsTotal=0;
   for (const i of order) {
     if (!(q.csbt && (chain[i]&32768)) && !(q.sbt && (chain[i]&32767))) continue;
     if (requireActivity && !rowIndex[i]) continue;
@@ -296,9 +296,10 @@ function filter(q) {
           (vol && outflow[i]+inflow[i]<=minVol)) continue;
     }
     if (rowIndex[i]) comparable++;
+    collectionsTotal+=collections[i]+(chain[i]&32767);
     selection[selected++]=i;
   }
-  last={selected,comparable,year,universe,revision:q.revision};
+  last={selected,comparable,year,universe,collectionsTotal,revision:q.revision};
   page(0);
 }
 function page(offset) {

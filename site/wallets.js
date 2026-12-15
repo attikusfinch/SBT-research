@@ -221,7 +221,7 @@ function render(data) {
   offset=data.offset;
   $('matches').textContent=num(data.selected);
   $('basis').textContent=t('Of ','Из ')+num(data.universe)+t(' addresses',' адресов')+' · '+
-    num(+(100*data.selected/Math.max(1,data.universe)).toFixed(2))+'%';
+    num(+(100*data.selected/Math.max(1,data.universe)).toFixed(2))+'% · '+num(data.collectionsTotal||0)+' SBT';
   $('help').textContent=data.selected===data.comparable ? '' :
     t('With activity data · ','С данными об активности · ')+num(data.comparable);
   $('rows').replaceChildren(...data.rows.map(({cells:[address,...row],observed,dates,firstTx},pos)=>{
@@ -276,7 +276,7 @@ function start(restoreOnly) {
   $('progress').hidden=restoreOnly;
   $('status').textContent=restoreOnly ? '' : t('Loading…','Загрузка…');
   try {
-    worker=new Worker('site/wallet-worker.js?v=20261216h4');
+    worker=new Worker('site/wallet-worker.js?v=20261216h5');
     worker.onerror=e=>fail(e.message||'Worker');
     worker.onmessage=({data})=>{
       if (data.miss) {
