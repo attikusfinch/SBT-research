@@ -45,11 +45,8 @@ const fieldsForPeriod=()=>[
 ];
 let fields,limits,syncHeaders;
 let worker, offset=0, desc=true, timer, revision=0;
-const known=node('input');
-known.type='checkbox';
-known.setAttribute('role','switch');
 function query() {
-  return {revision,year,kind:kind.value,key:Number($('order').value),desc,csbt:$('compressed').checked,sbt:$('regular').checked,known:known.checked,search:$('search').value.trim(),limits};
+  return {revision,year,kind:kind.value,key:Number($('order').value),desc,csbt:$('compressed').checked,sbt:$('regular').checked,search:$('search').value.trim(),limits};
 }
 function update() {
   syncHeaders(Number($('order').value)+2,desc);
@@ -86,13 +83,8 @@ function buildFields() {
         scopeNote.textContent=year ?
           t('Dec 12, 2025 – Dec 11, 2026 · activity for 60,845 addresses',
             '12.12.2025 – 11.12.2026 · активность 60 845 адресов') :
-          t('2,038,325 addresses with activity data. Volume includes incoming and outgoing TON.',
-            'Данные об активности есть для 2 038 325 адресов. Объём включает входящие и исходящие TON.');
-      }
-      if(i===5) {
-        const label=node('label');
-        label.append(known,t(' Only with data',' Только с данными'));
-        intro.append(label);
+          t('Volume includes incoming and outgoing TON.',
+            'Объём включает входящие и исходящие TON.');
       }
       if (i===5) $('filters').append(stateNote);
       $('filters').append(intro);
@@ -175,7 +167,7 @@ function amount(value) {
 function direction() {
   $('direction').textContent=desc?t('Descending ↓','По убыванию ↓'):t('Ascending ↑','По возрастанию ↑');
 }
-kind.onchange=$('compressed').onchange=$('regular').onchange=known.onchange=$('order').onchange=update;
+kind.onchange=$('compressed').onchange=$('regular').onchange=$('order').onchange=update;
 $('search').placeholder=t('EQ… or full address','EQ… или адрес целиком');
 $('search').oninput=update;
 $('direction').onclick=()=>{desc=!desc;direction();update();};
@@ -183,7 +175,6 @@ $('reset').onclick=()=>{
   resets.forEach(fn=>fn());
   kind.value='';
   $('search').value='';
-  known.checked=false;
   $('compressed').checked=$('regular').checked=true;
   $('order').value='5';
   desc=true;
@@ -274,7 +265,7 @@ function start(restoreOnly) {
   $('progress').hidden=restoreOnly;
   $('status').textContent=restoreOnly ? '' : t('Loading…','Загрузка…');
   try {
-    worker=new Worker('site/wallet-worker.js?v=20261216h5');
+    worker=new Worker('site/wallet-worker.js?v=20261216h6');
     worker.onerror=e=>fail(e.message||'Worker');
     worker.onmessage=({data})=>{
       if (data.miss) {

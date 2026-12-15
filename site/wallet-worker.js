@@ -271,7 +271,7 @@ function filter(q) {
   }
   const [bal,minSeq,,col,oc,activityA,activityB,activityC]=limits;
   const vol=year?0:activityA, ops=year?activityA:activityB, days=year?activityB:activityC;
-  const requireActivity=q.known || limits.slice(5).some(n=>n>0);
+  const requireActivity=limits.slice(5).some(n=>n>0);
   const minBal=Math.round(bal*1e9);
   const minVol=BigInt(Math.round(vol*1e9));
   const needle=encode.encode(q.search||'');
