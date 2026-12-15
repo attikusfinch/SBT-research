@@ -40,7 +40,7 @@ const fieldsForPeriod=()=>[
   [t('Registry collections','Коллекции в реестре'),2756],
   [t('On-chain collections','Ончейн-коллекции'),747],
   [year?t('Outgoing · TON','Исходящие · TON'):t('Volume · TON','Объём · TON'),10000,true],
-  [t('Transactions','Транзакции'),year?10000:561134],
+  [t('Transactions','Транзакции'),year?10000:3560389],
   [t('Active days','Активные дни'),year?365:1710],
   ...(year ? [] : [
     [t('Outgoing · TON','Исходящие · TON'),10000,true],
@@ -90,8 +90,8 @@ function buildFields() {
         scopeNote.textContent=year ?
           t('Dec 12, 2025 – Dec 11, 2026 · outgoing activity for 60,845 addresses',
             '12.12.2025 – 11.12.2026 · исходящая активность 60 845 адресов') :
-          t('Activity of 78,267 SBT claimers. Volume includes incoming and outgoing TON.',
-            'Активность 78 267 адресов из реестра клеймов. Объём включает входящие и исходящие TON.');
+          t('2,038,325 addresses with activity data. Volume includes incoming and outgoing TON.',
+            'Данные об активности есть для 2 038 325 адресов. Объём включает входящие и исходящие TON.');
       }
       if(i===5) {
         const label=node('label');
@@ -191,6 +191,25 @@ $('save').onclick=()=>{
   $('save').disabled=true;
   worker.postMessage({csv:true});
 };
+const dateFormat=new Intl.DateTimeFormat(ru?'ru':'en-GB',{
+  timeZone:'UTC',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'
+});
+function datesButton(address,dates) {
+  const button=node('button',t('Dates','Даты'));
+  button.className='dates-button';
+  button.setAttribute('aria-haspopup','dialog');
+  button.setAttribute('aria-label',t('Activity dates for ','Даты активности ')+address);
+  button.onclick=()=>{
+    $('dates-address').textContent=address;
+    $('dates').querySelector('button').ariaLabel=t('Close','Закрыть');
+    $('dates').querySelectorAll('time').forEach((el,i)=>{
+      el.dateTime=dates[i];
+      el.textContent=dateFormat.format(new Date(dates[i]));
+    });
+    $('dates').showModal();
+  };
+  return button;
+}
 function render(data) {
   offset=data.offset;
   $('matches').textContent=num(data.selected);
@@ -198,7 +217,7 @@ function render(data) {
     num(+(100*data.selected/Math.max(1,data.universe)).toFixed(2))+'%';
   $('help').textContent=data.selected===data.comparable ? '' :
     t('With activity data · ','С данными об активности · ')+num(data.comparable);
-  $('rows').replaceChildren(...data.rows.map(({cells:[address,...row],observed})=>{
+  $('rows').replaceChildren(...data.rows.map(({cells:[address,...row],observed,dates})=>{
     const tr=node('tr');
     const addr=node('td'), a=node('a',address.slice(0,5)+'…'+address.slice(-5)+' ↗');
     a.href='https://tonviewer.com/'+address;
@@ -206,6 +225,7 @@ function render(data) {
     a.target='_blank';
     a.rel='noopener noreferrer';
     addr.append(a);
+    if (dates) addr.append(datesButton(address,dates));
     tr.append(addr);
     row.forEach((value,i)=>{
       const td=node('td');
@@ -241,7 +261,7 @@ function start(restoreOnly) {
   $('progress').hidden=restoreOnly;
   $('status').textContent=restoreOnly ? '' : t('Loading…','Загрузка…');
   try {
-    worker=new Worker('site/wallet-worker.js?v=20261214ws2');
+    worker=new Worker('site/wallet-worker.js?v=20261216h1');
     worker.onerror=e=>fail(e.message||'Worker');
     worker.onmessage=({data})=>{
       if (data.miss) {
