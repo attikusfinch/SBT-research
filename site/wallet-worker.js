@@ -3,7 +3,7 @@
 const N = 2038331, size = 25;
 const archive = ['SBT-balances.zip',87052397,'8abd9f7bb16b4693692d735849ee6a7514b5fb452d8ae7d11c2cc1d3eeef4387'];
 const metrics = ['SBT-metrics.gz',1427261,'b2148cb3c23d0ed0e930afe11e12e50c2c7b0278374c66bcfeda577c75eaf849'];
-const activity = ['SBT-history.gz',47518575,'95601597d7944e8fb130ac64a5c606ddfdfa80caffeb98cc25f2ce40ff28b339'];
+const activity = ['SBT-history.gz',47666219,'5080535dae3b79eb981feccc856f6696d5a9d1cb98ad500cde0a90b5c0d8db41'];
 const states = ['SBT-walletStates.gz',80391188,'c361190959259177add251c2b859d7420eacc3948fa873f1e9ee8972f2fce155'];
 const files = [metrics,archive,states,activity];
 const totalBytes = files.reduce((sum,spec)=>sum+spec[1],0);
@@ -15,7 +15,7 @@ let addresses, balance, collections, chain, annual, annualIndex, order, orderBy;
 let outflow, inflow, tx, first, activated, latest, activeDays, rowIndex, year;
 let selection, selected = 0, last;
 const exact = new Map();
-const cacheName = 'sbt-research-wallets-v1';
+const cacheName = 'sbt-research-wallets-v2';
 
 async function verifiedBytes(response, [file, length, digest]) {
   if (!response.ok) throw Error(file + ' · HTTP ' + response.status);
@@ -304,7 +304,7 @@ function filter(q) {
 function page(offset) {
   postMessage({...last,offset,rows:Array.from(selection.subarray(offset,Math.min(selected,offset+size)),i=>({
     cells:record(i),observed:times[stamp[i]],firstTx:first[i] ? iso(first[i]).slice(0,10) : '',
-    dates:!year && first[i] ? [first[i],activated[i],latest[i]].map(iso) : null
+    dates:!year && activated[i] ? [first[i],activated[i],latest[i]].map(iso) : null
   }))});
 }
 function exportRows() {
@@ -322,7 +322,7 @@ function exportRows() {
         ',active,'+(stamp[idx]?Number(!!kind[idx]):'')+','+hashAt(idx)+','+times[stamp[idx]]+','+
         (exact.get(idx) ?? balance[idx]);
       if (!year) {
-        const source=first[idx]?'toncenter_v3':tx[idx]?'cohort_tsv':'';
+        const source=activated[idx]?'toncenter_v3':first[idx]?'cohort_first_tx':tx[idx]?'cohort_tsv':'';
         chunk+=','+[source,iso(first[idx]),iso(activated[idx]),iso(latest[idx])].join(',');
       }
       chunk+='\r\n';

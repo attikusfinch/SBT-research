@@ -276,7 +276,7 @@ function start(restoreOnly) {
   $('progress').hidden=restoreOnly;
   $('status').textContent=restoreOnly ? '' : t('Loading…','Загрузка…');
   try {
-    worker=new Worker('site/wallet-worker.js?v=20261216h3');
+    worker=new Worker('site/wallet-worker.js?v=20261216h4');
     worker.onerror=e=>fail(e.message||'Worker');
     worker.onmessage=({data})=>{
       if (data.miss) {

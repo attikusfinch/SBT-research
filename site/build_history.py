@@ -4,6 +4,7 @@ import csv
 import gzip
 import hashlib
 import io
+import json
 import sqlite3
 import sys
 import zipfile
@@ -62,6 +63,23 @@ def build(path):
         first[i], activated[i], last[i] = start, act, end
     assert i+1 == N and next(rows, None) is None
     db.close()
+    # Cohort rows come from the claimer TSV and have no chain dates. When the
+    # local first-transaction file is present, fill only their first_tx;
+    # activation and latest stay unknown (0) for those rows.
+    overlay = FINAL.parent.parent / "o_data" / "wallet_first_transactions.jsonl.gz"
+    if overlay.exists():
+        first_tx = {}
+        with gzip.open(overlay, "rt", encoding="utf8") as stream:
+            for line in stream:
+                wallet = json.loads(line)
+                wc, account = wallet["w"].split(":")
+                key = bytes([int(wc) % 256]) + bytes.fromhex(account)
+                first_tx[key] = int(wallet["first_tx"]["utime"])
+        addresses = list(active_addresses())
+        for index, *_ in joined_rows():
+            key = base64.urlsafe_b64decode(addresses[index])[1:34]
+            if key in first_tx:
+                first[index] = first_tx[key]
     with OUTPUT.open("wb") as dest, gzip.GzipFile(fileobj=dest, mode="wb", mtime=0, compresslevel=6) as stream:
         for column in columns:
             stream.write(column)
@@ -74,14 +92,18 @@ def verify():
     sent, received, tx, first, activated, last, days = columns
     assert np.flatnonzero(tx == 0).tolist() == MISSING
     assert np.all((days > 0) == (tx > 0)) and np.all(days <= tx)
-    assert np.all(first <= activated) and np.all(activated <= last)
-    assert np.all((first > 0) == (last > 0))
-    assert np.count_nonzero(first) == 1960058
-    assert int(tx[first > 0].sum()) == 221077368
+    assert np.all(first[activated > 0] <= activated[activated > 0])
+    assert np.all(activated[activated > 0] <= last[activated > 0])
+    assert np.all((activated > 0) == (last > 0))
+    # First_tx is known for all but the six incomplete histories: 1,960,058
+    # Toncenter rows plus 78,267 cohort rows (activation/latest unknown).
+    assert np.count_nonzero(first) == 2038325
+    assert np.count_nonzero(activated) == 1960058
+    assert int(tx[activated > 0].sum()) == 221077368
     assert int(tx.sum()) == 279956919 and tx.max() == 3560389 and days.max() == 1710
     assert not any(c[MISSING].any() for c in columns)
     for i, _, count, span, outflow, inflow in joined_rows():
-        assert not first[i] and tx[i] == count and days[i] == span
+        assert not activated[i] and not last[i] and tx[i] == count and days[i] == span
         assert int(sent[i]) == int(Decimal(outflow)*10**9)
         assert int(received[i]) == int(Decimal(inflow)*10**9)
     print(OUTPUT.name, OUTPUT.stat().st_size, hashlib.sha256(OUTPUT.read_bytes()).hexdigest())
