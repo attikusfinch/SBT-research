@@ -51,7 +51,6 @@ function setLanguage(lang) {
   document.title = en ? enTitle : 'Исследование SBT в TON Society';
   document.querySelector('#report').href = pdf;
   document.querySelector('#scenarios').href = pdf + '#page=3';
-  for (const link of document.querySelectorAll('[data-atlas]')) link.href = en ? 'map.html' : 'map.html?lang=ru';
   for (const link of document.querySelectorAll('[data-tab],[data-route]')) {
     const target = new URL(link.href);
     if (!en) target.searchParams.set('lang', 'ru');
