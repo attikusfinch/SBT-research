@@ -1,0 +1,12 @@
+metric,count,nanoton,TON
+claims,226594,,
+sender_txs,226352,,
+outgoing_claim_payments_nanoton,,19261305000000,19261.305
+forward_remainder_nanoton,,872474385899,872.474385899
+downstream_net_debit_nanoton,,0,0
+fee_low_nanoton,,2173720090081,2173.720090081
+fee_high_nanoton,,2174195647564,2174.195647564
+fee_allocated_nanoton,,2173982745055,2173.982745055
+debit_min_nanoton,,22307499475980,22307.49947598
+debit_max_nanoton,,22307975033463,22307.975033463
+debit_allocated_nanoton,,22307762130954,22307.762130954
