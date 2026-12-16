@@ -1,0 +1,190 @@
+{
+  "all": {
+    "total": 2038331,
+    "groups": 5888,
+    "addresses": 12051,
+    "extra": 6163,
+    "acrossOnly": 0,
+    "classes": {
+      "same": 6,
+      "generation": 5803,
+      "revision": 79
+    },
+    "largest": 9,
+    "sameCollection": 2789,
+    "sameAddresses": 5815,
+    "keyCollectionPairs": 20967,
+    "holdings": 259680,
+    "distribution": [
+      [
+        2,
+        5649,
+        2558
+      ],
+      [
+        3,
+        211,
+        203
+      ],
+      [
+        4,
+        24,
+        24
+      ],
+      [
+        5,
+        3,
+        3
+      ],
+      [
+        9,
+        1,
+        1
+      ]
+    ],
+    "versions": [
+      [
+        "V4R2 + V5R1",
+        4461
+      ],
+      [
+        "V3R2 + V4R2",
+        507
+      ],
+      [
+        "V4R2 + V5Beta",
+        461
+      ],
+      [
+        "V3R1 + V3R2 + V4R2",
+        147
+      ]
+    ]
+  },
+  "onchain": {
+    "total": 78269,
+    "groups": 160,
+    "addresses": 329,
+    "extra": 169,
+    "acrossOnly": 746,
+    "classes": {
+      "same": 0,
+      "generation": 156,
+      "revision": 4
+    },
+    "largest": 4,
+    "sameCollection": 77,
+    "sameAddresses": 162,
+    "keyCollectionPairs": 415,
+    "holdings": 2964,
+    "distribution": [
+      [
+        2,
+        152,
+        69
+      ],
+      [
+        3,
+        7,
+        7
+      ],
+      [
+        4,
+        1,
+        1
+      ]
+    ],
+    "versions": [
+      [
+        "V4R2 + V5R1",
+        105
+      ],
+      [
+        "V3R2 + V4R2",
+        17
+      ],
+      [
+        "V4R2 + V5Beta",
+        16
+      ],
+      [
+        "V3R1 + V4R2",
+        8
+      ]
+    ]
+  },
+  "csbt": {
+    "total": 2002567,
+    "groups": 5620,
+    "addresses": 11514,
+    "extra": 5894,
+    "acrossOnly": 241,
+    "classes": {
+      "same": 6,
+      "generation": 5536,
+      "revision": 78
+    },
+    "largest": 9,
+    "sameCollection": 2625,
+    "sameAddresses": 5476,
+    "keyCollectionPairs": 20198,
+    "holdings": 247019,
+    "distribution": [
+      [
+        2,
+        5382,
+        2396
+      ],
+      [
+        3,
+        210,
+        202
+      ],
+      [
+        4,
+        24,
+        23
+      ],
+      [
+        5,
+        3,
+        3
+      ],
+      [
+        9,
+        1,
+        1
+      ]
+    ],
+    "versions": [
+      [
+        "V4R2 + V5R1",
+        4233
+      ],
+      [
+        "V3R2 + V4R2",
+        496
+      ],
+      [
+        "V4R2 + V5Beta",
+        443
+      ],
+      [
+        "V3R1 + V3R2 + V4R2",
+        147
+      ]
+    ]
+  },
+  "coverage": {
+    "active": 2038331,
+    "matched": 2038104,
+    "unique": 2031941,
+    "outside": 1537194,
+    "unknown": 227,
+    "observed": [
+      "2026-12-15T23:46:38.199963+00:00",
+      "2026-12-15T23:54:24.086054+00:00"
+    ],
+    "sourceSha256": "dad3f5234699cb5e5a78ec05714312c9c76236bb00bd0a6100390ba47a89508d"
+  }
+}

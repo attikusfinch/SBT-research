@@ -1,0 +1,4 @@
+﻿scope,active_addresses,shared_keys,grouped_addresses,extra_addresses,keys_sharing_collection,addresses_sharing_collection,key_collection_pairs,cross_generation,cross_revision_only,same_revision_only,linked_only_outside_scope
+all,2038331,5888,12051,6163,2789,5815,20967,5803,79,6,0
+onchain,78269,160,329,169,77,162,415,156,4,0,746
+csbt,2002567,5620,11514,5894,2625,5476,20198,5536,78,6,241
